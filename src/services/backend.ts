@@ -5,6 +5,7 @@ import { dataCacheKey, loadWithCache, readCachedData } from '@/lib/dataCache';
 import { AppUser, Couple, DateEvent, DateEventInput, DateCategoryOption } from '@/types/domain';
 import { localizeAuthError } from '@/utils/authErrors';
 import { getProfilePhotoUrls } from '@/services/profilePhotos';
+import { TERMS_VERSION, PRIVACY_VERSION } from '@/config/legal';
 
 const emailRedirectTo = 'https://duet.by/email-confirmed';
 
@@ -61,13 +62,21 @@ export async function signInRemote(email: string, password: string): Promise<voi
   await getClient().auth.startAutoRefresh();
 }
 
-export async function signUpRemote(displayName: string, email: string, password: string): Promise<boolean> {
+export async function signUpRemote(displayName: string, email: string, password: string, legalAccepted: boolean): Promise<boolean> {
+  if (!legalAccepted) throw new Error('Необходимо принять Условия использования и Политику конфиденциальности.');
   enableSession();
   const { data, error } = await getClient().auth.signUp({
     email,
     password,
     options: {
-      data: { display_name: displayName, welcome_pending: true },
+      data: {
+        display_name: displayName,
+        welcome_pending: true,
+        terms_accepted: legalAccepted,
+        terms_version: TERMS_VERSION,
+        privacy_accepted: legalAccepted,
+        privacy_version: PRIVACY_VERSION,
+      },
       emailRedirectTo,
     },
   });

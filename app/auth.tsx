@@ -28,6 +28,7 @@ export default function AuthScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [passwordVisible, setPasswordVisible] = useState(false);
+  const [legalAccepted, setLegalAccepted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [confirmationVisible, setConfirmationVisible] = useState(false);
   const [confirmationStatus, setConfirmationStatus] = useState<string | null>(null);
@@ -61,6 +62,8 @@ export default function AuthScreen() {
   };
 
   const submit = async () => {
+    if (mode === 'signup' && !legalAccepted) return;
+
     if (!email.includes('@') || password.length < 6 || (mode === 'signup' && name.trim().length < 2)) {
       showDialog({
         title: 'Проверьте данные',
@@ -75,7 +78,7 @@ export default function AuthScreen() {
       if (mode === 'signin') {
         await signIn(email, password);
       } else {
-        const signedIn = await signUp(name, email, password);
+        const signedIn = await signUp(name, email, password, legalAccepted);
         if (!signedIn) {
           setConfirmationStatus(null);
           setConfirmationVisible(true);
@@ -159,22 +162,45 @@ export default function AuthScreen() {
             </Pressable>
           }
         />
+        {mode === 'signup' ? (
+          <View style={styles.privacyNotice}>
+            <Pressable
+              accessibilityRole="checkbox"
+              accessibilityLabel="Я принимаю Условия использования и Политику конфиденциальности"
+              accessibilityState={{ checked: legalAccepted }}
+              onPress={() => setLegalAccepted((accepted) => !accepted)}
+              style={styles.privacyCheckboxTouch}
+            >
+              <View style={[styles.privacyCheckbox, legalAccepted && styles.privacyCheckboxChecked]}>
+                {legalAccepted ? <AppIcon name="checkmark" size={18} color={colors.onPrimary} /> : null}
+              </View>
+            </Pressable>
+            <View style={styles.privacyNoticeText}>
+              <Text style={styles.privacy}>Я принимаю</Text>
+              <Pressable
+                accessibilityRole="link"
+                accessibilityLabel="Открыть Условия использования"
+                onPress={() => router.push('/terms' as Href)}
+              >
+                <Text style={styles.privacyLink}>Условия использования</Text>
+              </Pressable>
+              <Text style={styles.privacy}>и</Text>
+              <Pressable
+                accessibilityRole="link"
+                accessibilityLabel="Открыть политику конфиденциальности"
+                onPress={() => router.push('/privacy' as Href)}
+              >
+                <Text style={styles.privacyLink}>Политику конфиденциальности</Text>
+              </Pressable>
+            </View>
+          </View>
+        ) : null}
         <AppButton
           label={mode === 'signin' ? 'Войти' : 'Создать аккаунт'}
           onPress={() => void submit()}
+          disabled={mode === 'signup' && !legalAccepted}
           loading={loading}
         />
-      </View>
-
-      <View style={styles.privacyNotice}>
-        <Text style={styles.privacy}>Создавая аккаунт, вы принимаете</Text>
-        <Pressable
-          accessibilityRole="link"
-          accessibilityLabel="Открыть политику конфиденциальности"
-          onPress={() => router.push('/privacy' as Href)}
-        >
-          <Text style={styles.privacyLink}>Политику конфиденциальности</Text>
-        </Pressable>
       </View>
 
       <Modal
@@ -264,19 +290,42 @@ const styles = createThemedStyles({
     borderRadius: radii.md,
   },
   privacyNotice: {
+    flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.xs,
-    paddingHorizontal: spacing.xl,
+    gap: spacing.sm,
+  },
+  privacyCheckboxTouch: {
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  privacyCheckbox: {
+    width: 24,
+    height: 24,
+    borderRadius: radii.sm,
+    borderWidth: 2,
+    borderColor: colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  privacyCheckboxChecked: {
+    backgroundColor: colors.primary,
+  },
+  privacyNoticeText: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    columnGap: spacing.xs,
   },
   privacy: {
     ...typography.caption,
-    color: colors.muted,
-    textAlign: 'center',
+    color: colors.text,
   },
   privacyLink: {
     ...typography.caption,
     color: colors.primary,
-    textAlign: 'center',
     textDecorationLine: 'underline',
   },
   modalBackdrop: {

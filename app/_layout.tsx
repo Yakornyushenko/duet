@@ -12,7 +12,7 @@ import { ThemeProvider, useTheme } from '@/context/ThemeContext';
 import { BackgroundProvider } from '@/context/BackgroundContext';
 import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
 
-const publicRoutes = new Set(['auth', 'privacy', 'delete-account', 'email-confirmed']);
+const publicRoutes = new Set(['auth', 'privacy', 'terms', 'delete-account', 'email-confirmed']);
 
 function RootNavigator() {
   const { initializing, user } = useApp();

@@ -42,7 +42,7 @@ type AppContextValue = AppState & {
   dismissWelcome: () => Promise<void>;
   initializing: boolean;
   signIn: (email: string, password: string) => Promise<void>;
-  signUp: (name: string, email: string, password: string) => Promise<boolean>;
+  signUp: (name: string, email: string, password: string, legalAccepted: boolean) => Promise<boolean>;
   resendSignUpConfirmation: (email: string) => Promise<void>;
   signOut: () => Promise<void>;
   deleteAccount: () => Promise<void>;
@@ -321,8 +321,8 @@ export function AppProvider({ children }: PropsWithChildren) {
       signIn: async (email, password) => {
         await signInRemote(email.trim(), password);
       },
-      signUp: async (name, email, password) => {
-        return signUpRemote(name.trim(), email.trim(), password);
+      signUp: async (name, email, password, legalAccepted) => {
+        return signUpRemote(name.trim(), email.trim(), password, legalAccepted);
       },
       resendSignUpConfirmation: async (email) => {
         await resendSignUpConfirmationRemote(email.trim());

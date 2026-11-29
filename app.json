@@ -9,7 +9,10 @@
     "scheme": "duet",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "app.duet.mobile"
+      "bundleIdentifier": "app.duet.mobile",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "allowBackup": false,
