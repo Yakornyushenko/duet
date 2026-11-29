@@ -53,6 +53,7 @@ const privacySections = [
     title: '5. Кто видит данные и кому они передаются',
     paragraphs: [
       'Содержимое общего пространства доступно пользователю и связанному с ним партнёру. Ответ на вопрос дня до раскрытия доступен только его автору и открывается партнёру после ответа обоих. Не передавайте код приглашения посторонним.',
+      'Пользователь сохраняет права на добавленные им материалы. Условия использования приложения определяют разрешение на техническую обработку материалов и их показ связанному партнёру. Материалы не публикуются для всех пользователей и не используются в рекламе без отдельного разрешения.',
       `Supabase используется для авторизации, базы данных, серверных функций и хранения фотографий. Resend используется как SMTP-поставщик для отправки служебных писем Supabase Auth; для этого он получает адрес получателя, содержимое письма со служебной ссылкой и технические сведения о результате доставки. Expo и Google Firebase Cloud Messaging используются для выдачи push-токена и доставки уведомлений на Android; на iOS в доставке может участвовать Apple Push Notification service. Cloudflare обслуживает публичные веб-страницы ${quotedAppName}.`,
       'Эти организации выступают поставщиками услуг и получают только сведения, необходимые для соответствующей функции. Оператор также может раскрыть данные, если этого требует применимый закон или действительный запрос уполномоченного органа.',
       'Оператор технически имеет административный доступ к облачному проекту. Он используется только для поддержки, безопасности, устранения ошибок, исполнения запроса пользователя или требования закона.',
@@ -132,7 +133,7 @@ export default function PrivacyScreen() {
         <Image source={duetLogo} resizeMode="contain" style={styles.logo} accessible={false} />
         <Text style={styles.brand}>{appName}</Text>
         <Text style={styles.title}>Политика конфиденциальности</Text>
-        <Text style={styles.updatedAt}>Обновлено 7 октября 2026 года</Text>
+        <Text style={styles.updatedAt}>Обновлено 29 ноября 2026 года</Text>
       </View>
 
       <View style={styles.introCard}>
@@ -141,6 +142,9 @@ export default function PrivacyScreen() {
         <Text style={styles.intro}>
           Эта политика объясняет, какие данные {quotedAppName} получает, как использует и защищает их, кому передаёт и как вы можете удалить свои данные.
         </Text>
+        <Pressable accessibilityRole="link" onPress={() => router.push('/terms' as Href)}>
+          <Text style={styles.termsLink}>Условия использования и права на ваши материалы</Text>
+        </Pressable>
       </View>
 
       {privacySections.map((section) => (
@@ -250,6 +254,11 @@ const styles = createThemedStyles({
   intro: {
     ...typography.body,
     color: colors.secondary,
+  },
+  termsLink: {
+    ...typography.body,
+    color: colors.primary,
+    textDecorationLine: 'underline',
   },
   section: {
     gap: spacing.md,
