@@ -5,6 +5,8 @@ import { BackButton } from '@/components/BackButton';
 import { AppScreen } from '@/components/AppScreen';
 import { appName, quotedAppName } from '@/config/app';
 import { supportEmail } from '@/config/support';
+import { useLocale } from '@/context/LocaleContext';
+import { privacySectionsEn } from '@/data/privacyEn';
 import { useThemeImage } from '@/theme/images';
 import { colors, createThemedStyles, radii, shadow, spacing, typography } from '@/theme/tokens';
 
@@ -120,10 +122,13 @@ const privacySections = [
 ] as const;
 
 export default function PrivacyScreen() {
+  const { language } = useLocale();
+  const en = language === 'en';
+  const sections = en ? privacySectionsEn : privacySections;
   const duetLogo = useThemeImage('birds');
   return (
     <AppScreen contentContainerStyle={styles.content}>
-      <Stack.Screen options={{ title: `Политика конфиденциальности ${quotedAppName}` }} />
+      <Stack.Screen options={{ title: `${en ? 'Privacy Policy' : 'Политика конфиденциальности'} ${quotedAppName}` }} />
 
       {Platform.OS !== 'web' ? (
         <BackButton onPress={() => router.canGoBack() ? router.back() : router.replace('/auth')} />
@@ -132,22 +137,22 @@ export default function PrivacyScreen() {
       <View style={styles.header}>
         <Image source={duetLogo} resizeMode="contain" style={styles.logo} accessible={false} />
         <Text style={styles.brand}>{appName}</Text>
-        <Text style={styles.title}>Политика конфиденциальности</Text>
-        <Text style={styles.updatedAt}>Обновлено 29 ноября 2026 года</Text>
+        <Text style={styles.title}>{en ? 'Privacy Policy' : 'Политика конфиденциальности'}</Text>
+        <Text style={styles.updatedAt}>{en ? 'Updated November 29, 2026' : 'Обновлено 29 ноября 2026 года'}</Text>
       </View>
 
       <View style={styles.introCard}>
         <View style={styles.introAccent} />
-        <Text style={styles.introLabel}>Коротко</Text>
+        <Text style={styles.introLabel}>{en ? 'In brief' : 'Коротко'}</Text>
         <Text style={styles.intro}>
-          Эта политика объясняет, какие данные {quotedAppName} получает, как использует и защищает их, кому передаёт и как вы можете удалить свои данные.
+          {en ? `This policy explains what data ${quotedAppName} receives, how it uses and protects it, who receives it and how you can delete your data.` : `Эта политика объясняет, какие данные ${quotedAppName} получает, как использует и защищает их, кому передаёт и как вы можете удалить свои данные.`}
         </Text>
         <Pressable accessibilityRole="link" onPress={() => router.push('/terms' as Href)}>
-          <Text style={styles.termsLink}>Условия использования и права на ваши материалы</Text>
+          <Text style={styles.termsLink}>{en ? 'Terms of Use and rights to your content' : 'Условия использования и права на ваши материалы'}</Text>
         </Pressable>
       </View>
 
-      {privacySections.map((section) => (
+      {sections.map((section) => (
         <View key={section.title} style={styles.section}>
           <Text style={styles.sectionTitle}>{section.title}</Text>
           {'paragraphs' in section
@@ -163,35 +168,35 @@ export default function PrivacyScreen() {
 
       <Pressable
         accessibilityRole="link"
-        accessibilityLabel="Открыть страницу удаления аккаунта"
+        accessibilityLabel={en ? 'Open account deletion page' : 'Открыть страницу удаления аккаунта'}
         onPress={() => router.push('/delete-account' as Href)}
         style={({ pressed }) => [styles.deletionLink, pressed && styles.pressed]}
       >
         <View style={styles.deletionLinkCopy}>
-          <Text style={styles.deletionLinkLabel}>Управление данными</Text>
-          <Text style={styles.deletionLinkText}>Удаление аккаунта и данных</Text>
+          <Text style={styles.deletionLinkLabel}>{en ? 'Manage data' : 'Управление данными'}</Text>
+          <Text style={styles.deletionLinkText}>{en ? 'Delete account and data' : 'Удаление аккаунта и данных'}</Text>
         </View>
         <Text style={styles.linkArrow}>→</Text>
       </Pressable>
 
       <View style={styles.contactCard}>
-        <Text style={styles.sectionTitle}>13. Контакты</Text>
+        <Text style={styles.sectionTitle}>{en ? '13. Contact' : '13. Контакты'}</Text>
         <Text style={styles.body}>
-          По вопросам конфиденциальности, обработки или удаления данных напишите разработчику приложения {quotedAppName}.
+          {en ? `For questions about privacy, data processing or deletion, contact the developer of ${quotedAppName}.` : `По вопросам конфиденциальности, обработки или удаления данных напишите разработчику приложения ${quotedAppName}.`}
         </Text>
         {supportEmail ? (
           <Pressable
             accessibilityRole="link"
-            accessibilityLabel={`Написать на ${supportEmail}`}
+            accessibilityLabel={en ? `Email ${supportEmail}` : `Написать на ${supportEmail}`}
             onPress={() => void Linking.openURL(`mailto:${supportEmail}`)}
             style={({ pressed }) => [styles.emailButton, pressed && styles.pressed]}
           >
-            <Text selectable style={styles.email}>Написать: {supportEmail}</Text>
+            <Text selectable style={styles.email}>{en ? 'Email' : 'Написать'}: {supportEmail}</Text>
             <Text style={styles.emailArrow}>→</Text>
           </Pressable>
         ) : (
           <Text style={styles.missingContact}>
-            Email поддержки будет указан до публикации приложения.
+            {en ? 'A support email address will be added before the app is published.' : 'Email поддержки будет указан до публикации приложения.'}
           </Text>
         )}
       </View>

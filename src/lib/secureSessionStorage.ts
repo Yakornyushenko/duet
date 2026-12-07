@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 export type KeyValueStorage = {
   getItem(key: string): Promise<string | null>;
   setItem(key: string, value: string): Promise<void>;
@@ -23,7 +24,7 @@ export function createSecureSessionStorage(secure: KeyValueStorage, legacy: KeyV
     if (value.deleted === true) return { deleted: true };
     if (typeof value.generation !== 'string' || !/^[a-zA-Z0-9-]+$/.test(value.generation)
       || !Number.isInteger(value.count) || value.count < 1 || value.count > 256) {
-      throw new Error('Повреждено защищённое хранилище сессии');
+      throw new Error(t("Повреждено защищённое хранилище сессии"));
     }
     return value;
   };
@@ -34,7 +35,7 @@ export function createSecureSessionStorage(secure: KeyValueStorage, legacy: KeyV
     }
   };
   const write = async (key: string, value: string) => {
-    if (value.length > 102400) throw new Error('Сессия слишком большая');
+    if (value.length > 102400) throw new Error(t("Сессия слишком большая"));
     const previous = await readManifest(key);
     const generation = randomId();
     const characters = Array.from(value);
@@ -45,7 +46,7 @@ export function createSecureSessionStorage(secure: KeyValueStorage, legacy: KeyV
         const chunkKey = `${manifestKey(key)}.${generation}.${i}`;
         const chunk = characters.slice(i * 400, (i + 1) * 400).join('');
         await secure.setItem(chunkKey, chunk);
-        if (await secure.getItem(chunkKey) !== chunk) throw new Error('Не удалось проверить сохранение сессии');
+        if (await secure.getItem(chunkKey) !== chunk) throw new Error(t("Не удалось проверить сохранение сессии"));
       }
       await secure.setItem(manifestKey(key), JSON.stringify(next));
     } catch (error) {
@@ -65,7 +66,7 @@ export function createSecureSessionStorage(secure: KeyValueStorage, legacy: KeyV
         let value = '';
         for (let i = 0; i < manifest.count; i++) {
           const chunk = await secure.getItem(`${manifestKey(key)}.${manifest.generation}.${i}`);
-          if (chunk === null) throw new Error('Не удалось прочитать защищённую сессию');
+          if (chunk === null) throw new Error(t("Не удалось прочитать защищённую сессию"));
           value += chunk;
         }
         return value;

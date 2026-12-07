@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t } from '@/i18n';
 import { AppIcon } from '@/components/AppIcon';
 import { AppButton } from '@/components/AppButton';
 import { AppScreen } from '@/components/AppScreen';
@@ -20,6 +22,7 @@ function DetailRow({ label, value }: { label: string; value: string }) {
 }
 
 export default function DateScreen() {
+  useLocale();
   const params = useLocalSearchParams<{ id?: string | string[] }>();
   const eventId = Array.isArray(params.id) ? params.id[0] : params.id;
   const { events, categories } = useApp();
@@ -30,28 +33,28 @@ export default function DateScreen() {
     return <AppScreen>
       <View style={styles.header}>
         <BackButton onPress={() => router.back()} />
-        <Text style={styles.headerTitle}>Дата</Text>
+        <Text style={styles.headerTitle}>{t("Дата")}</Text>
         <View style={styles.headerSpacer} />
       </View>
       <View style={styles.emptyCard}>
         <AppIcon name="calendar-outline" size={32} color={colors.primary} />
-        <Text style={styles.title}>Дата не найдена</Text>
-        <Text style={styles.muted}>Возможно, она уже была удалена.</Text>
-        <AppButton label="К списку дат" onPress={() => router.replace('/(tabs)/dates')} />
+        <Text style={styles.title}>{t("Дата не найдена")}</Text>
+        <Text style={styles.muted}>{t("Возможно, она уже была удалена.")}</Text>
+        <AppButton label={t("К списку дат")} onPress={() => router.replace('/(tabs)/dates')} />
       </View>
     </AppScreen>;
   }
 
-  const category = categories.find((item) => item.value === event.category)?.label ?? 'Без категории';
+  const category = t(categories.find((item) => item.value === event.category)?.label ?? 'Без категории');
   const reminder = getPlannedReminderLabel(plannedReminders, event.id);
 
   return <AppScreen>
     <View style={styles.header}>
       <BackButton onPress={() => router.back()} />
-      <Text style={styles.headerTitle}>Дата</Text>
+      <Text style={styles.headerTitle}>{t("Дата")}</Text>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Редактировать дату"
+        accessibilityLabel={t("Редактировать дату")}
         onPress={() => router.push({ pathname: '/date-form', params: { id: event.id } })}
         style={styles.iconButton}
       >
@@ -68,10 +71,10 @@ export default function DateScreen() {
     </View>
 
     <View style={styles.card}>
-      <DetailRow label="Дата" value={formatRelationshipDate(event.eventDate)} />
-      <DetailRow label="Повторение" value={event.recurrence === 'yearly' ? 'Каждый год' : 'Один раз'} />
-      <DetailRow label="Категория" value={category} />
-      {event.recurrence === 'yearly' ? <DetailRow label="Ближайшая" value={formatEventDate(event)} /> : null}
+      <DetailRow label={t("Дата")} value={formatRelationshipDate(event.eventDate)} />
+      <DetailRow label={t("Повторение")} value={event.recurrence === 'yearly' ? t("Каждый год") : t("Один раз")} />
+      <DetailRow label={t("Категория")} value={category} />
+      {event.recurrence === 'yearly' ? <DetailRow label={t("Ближайшая")} value={formatEventDate(event)} /> : null}
     </View>
 
     <View style={styles.reminderCard}>
@@ -79,16 +82,16 @@ export default function DateScreen() {
         <AppIcon name="notifications-outline" size={22} color={colors.primary} />
       </View>
       <View style={styles.reminderCopy}>
-        <Text style={styles.reminderTitle}>Напоминания</Text>
-        <Text style={styles.muted}>{reminder || 'Не настроены'}</Text>
+        <Text style={styles.reminderTitle}>{t("Напоминания")}</Text>
+        <Text style={styles.muted}>{reminder || t("Не настроены")}</Text>
       </View>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Настроить напоминания"
+        accessibilityLabel={t("Настроить напоминания")}
         onPress={() => router.push({ pathname: '/date-form', params: { id: event.id } })}
         style={styles.reminderAction}
       >
-        <Text style={styles.reminderActionText}>Изменить</Text>
+        <Text style={styles.reminderActionText}>{t("Изменить")}</Text>
       </Pressable>
     </View>
 

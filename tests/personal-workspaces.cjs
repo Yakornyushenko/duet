@@ -39,7 +39,10 @@ const { PGlite } = require('../.android-bootstrap/merge-test/node_modules/@elect
       '00000000-0000-4000-8000-000000000004',
       '00000000-0000-4000-8000-000000000005',
     ];
-    for (const id of ids) await db.query('insert into auth.users(id,email) values($1,$2)',[id,`${id}@test.invalid`]);
+    for (const id of ids) await db.query(
+      'insert into auth.users(id,email,raw_user_meta_data) values($1,$2,$3)',
+      [id, `${id}@test.invalid`, JSON.stringify({ terms_accepted: true, privacy_accepted: true, terms_version: '2026-11-29', privacy_version: '2026-11-29' })],
+    );
     const asUser = async id => {
       await db.exec('reset role');
       await db.query("select set_config('request.jwt.claim.sub',$1,false)",[id]);

@@ -1,4 +1,5 @@
 import { quotedAppName } from '@/config/app';
+import { isEnglish } from '@/i18n';
 
 // Confirmation is performed by Supabase before redirect. Never accept bearer
 // credentials from a deep link: an unsolicited link must not change accounts.
@@ -21,9 +22,13 @@ export function getEmailConfirmationError(value: string | null): string | null {
     if (!errorCode && !error) return null;
 
     if (errorCode === 'otp_expired') {
-      return `Ссылка устарела, уже была использована или относится к удалённому аккаунту. Запросите новое письмо в приложении ${quotedAppName} и откройте самую свежую ссылку.`;
+      return isEnglish()
+        ? `This link has expired, was already used, or belongs to a deleted account. Request a new email in ${quotedAppName} and open the latest link.`
+        : `Ссылка устарела, уже была использована или относится к удалённому аккаунту. Запросите новое письмо в приложении ${quotedAppName} и откройте самую свежую ссылку.`;
     }
-    return `Подтверждение не завершено. Вернитесь в приложение ${quotedAppName}, запросите новое письмо и попробуйте ещё раз.`;
+    return isEnglish()
+      ? `Verification was not completed. Return to ${quotedAppName}, request a new email and try again.`
+      : `Подтверждение не завершено. Вернитесь в приложение ${quotedAppName}, запросите новое письмо и попробуйте ещё раз.`;
   } catch {
     return null;
   }

@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t } from '@/i18n';
 import * as Haptics from 'expo-haptics';
 import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
@@ -16,6 +18,7 @@ type ProfilePhotoModalProps = {
 };
 
 export function ProfilePhotoModal({ visible, onClose }: ProfilePhotoModalProps) {
+  useLocale();
   const { user, updateProfilePhoto } = useApp();
   const { showDialog } = useDialog();
   const [saving, setSaving] = useState(false);
@@ -32,7 +35,7 @@ export function ProfilePhotoModal({ visible, onClose }: ProfilePhotoModalProps) 
       await updateProfilePhoto(uploadedPath);
       if (previousPath) {
         void removeProfilePhoto(previousPath).catch((error) =>
-          console.warn('Не удалось удалить предыдущее фото профиля', error));
+          console.warn(t("Не удалось удалить предыдущее фото профиля"), error));
       }
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       onClose();
@@ -41,8 +44,8 @@ export function ProfilePhotoModal({ visible, onClose }: ProfilePhotoModalProps) 
         void removeProfilePhoto(uploadedPath).catch(() => undefined);
       }
       showDialog({
-        title: 'Не получилось сохранить фото',
-        message: error instanceof Error ? error.message : 'Попробуйте ещё раз.',
+        title: t("Не получилось сохранить фото"),
+        message: error instanceof Error ? error.message : t("Попробуйте ещё раз."),
         tone: 'danger',
       });
     } finally {
@@ -55,24 +58,24 @@ export function ProfilePhotoModal({ visible, onClose }: ProfilePhotoModalProps) 
     const path = user.avatarPath;
     onClose();
     showDialog({
-      title: 'Удалить фото профиля?',
-      message: 'Вместо фото снова будет показываться первая буква имени.',
+      title: t("Удалить фото профиля?"),
+      message: t("Вместо фото снова будет показываться первая буква имени."),
       tone: 'warning',
       actions: [
         {
-          label: 'Удалить',
+          label: t("Удалить"),
           variant: 'danger',
           onPress: async () => {
             try {
               setSaving(true);
               await updateProfilePhoto(null);
               await removeProfilePhoto(path).catch((error) =>
-                console.warn('Не удалось удалить файл фото профиля', error));
+                console.warn(t("Не удалось удалить файл фото профиля"), error));
               await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
             } catch (error) {
               showDialog({
-                title: 'Не получилось удалить фото',
-                message: error instanceof Error ? error.message : 'Попробуйте ещё раз.',
+                title: t("Не получилось удалить фото"),
+                message: error instanceof Error ? error.message : t("Попробуйте ещё раз."),
                 tone: 'danger',
               });
             } finally {
@@ -80,7 +83,7 @@ export function ProfilePhotoModal({ visible, onClose }: ProfilePhotoModalProps) 
             }
           },
         },
-        { label: 'Отмена', variant: 'ghost' },
+        { label: t("Отмена"), variant: 'ghost' },
       ],
     });
   };
@@ -98,7 +101,7 @@ export function ProfilePhotoModal({ visible, onClose }: ProfilePhotoModalProps) 
       <SafeAreaView style={styles.backdrop}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Закрыть настройку фото профиля"
+          accessibilityLabel={t("Закрыть настройку фото профиля")}
           style={StyleSheet.absoluteFill}
           disabled={saving}
           onPress={onClose}
@@ -108,19 +111,19 @@ export function ProfilePhotoModal({ visible, onClose }: ProfilePhotoModalProps) 
             <PairAvatars firstName={user.displayName} firstPhotoUrl={user.avatarUrl} size={88} />
           </View>
           <AppButton
-            label={user.avatarPath ? 'Выбрать другое фото' : 'Добавить фото'}
+            label={user.avatarPath ? t("Выбрать другое фото") : t("Добавить фото")}
             onPress={() => void choosePhoto()}
             loading={saving}
           />
           {user.avatarPath ? (
             <AppButton
-              label="Удалить фото"
+              label={t("Удалить фото")}
               onPress={confirmRemoval}
               disabled={saving}
               variant="dangerOutline"
             />
           ) : null}
-          <AppButton label="Отмена" variant="ghost" disabled={saving} onPress={onClose} />
+          <AppButton label={t("Отмена")} variant="ghost" disabled={saving} onPress={onClose} />
         </View>
       </SafeAreaView>
     </Modal>

@@ -80,6 +80,21 @@ Deno.serve(async (request) => {
   return Response.json({ processed: claimed.length });
 });
 
+function englishActivityMessage(message: string): string {
+  const activity = message.match(/^(.*?) · (Новый комментарий к желанию|Желание удалено|Добавлено желание|Желание исполнилось|Желание обновлено|Добавлена дата): (.*)$/);
+  if (!activity) return message;
+  const translations: Record<string, string> = {
+    'Новый комментарий к желанию': 'New comment on a wish',
+    'Желание удалено': 'Wish deleted',
+    'Добавлено желание': 'Wish added',
+    'Желание исполнилось': 'Wish fulfilled',
+    'Желание обновлено': 'Wish updated',
+    'Добавлена дата': 'Date added',
+  };
+  const name = activity[1] === 'Партнёр' ? 'Partner' : activity[1];
+  return `${name} · ${translations[activity[2]]}: ${activity[3]}`;
+}
+
 async function sendPush(
   supabase: ReturnType<typeof createClient>,
   job: WishJob,
@@ -113,9 +128,16 @@ async function sendPush(
     return;
   }
 
+  const { data: recipientProfile, error: languageError } = await supabase
+    .from('profiles').select('preferred_language').eq('id', job.recipient_id).maybeSingle();
+  if (languageError) throw languageError;
+  const english = recipientProfile?.preferred_language === 'en';
+  if (english && body && !job.daily_question_id) body = englishActivityMessage(body);
+
   const messages = tokens.map((token: string) => ({
     to: token,
-    title: job.daily_question_id ? 'Duet · Вопрос дня' : job.date_event_id ? 'Duet · Новая дата' : 'Duet',
+    title: job.daily_question_id ? english ? 'Duet · Question of the day' : 'Duet · Вопрос дня'
+      : job.date_event_id ? english ? 'Duet · New date' : 'Duet · Новая дата' : 'Duet',
     body,
     sound: 'default',
     // Android needs a channel so the notification is grouped and vibrates.

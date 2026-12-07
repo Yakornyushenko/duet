@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t } from '@/i18n';
 import { useEffect, useRef } from 'react';
 import { ActivityIndicator, Animated, Easing, Image, StyleSheet, Text, View } from 'react-native';
 
@@ -6,6 +8,7 @@ import { useThemeImage } from '@/theme/images';
 import { colors, createThemedStyles, spacing, typography } from '@/theme/tokens';
 
 export function LoadingSplash() {
+  useLocale();
   const birds = useThemeImage('birds');
   const illustrationOpacity = useRef(new Animated.Value(0)).current;
   const illustrationScale = useRef(new Animated.Value(0.82)).current;
@@ -61,7 +64,7 @@ export function LoadingSplash() {
       />
       <Animated.View style={{ opacity: copyOpacity, transform: [{ translateY: copyOffset }] }}>
         <Text style={styles.title}>{appName}</Text>
-        <Text style={styles.subtitle}>Навстречу друг другу</Text>
+        <Text style={styles.subtitle}>{t("Навстречу друг другу")}</Text>
       </Animated.View>
       <ActivityIndicator color={colors.primary} style={styles.indicator} />
     </View>

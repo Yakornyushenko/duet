@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
@@ -12,17 +13,26 @@ const iconNames: Record<ThemeName, string | null> = {
   graphite: 'graphite',
 };
 
-export async function applyThemeAppIcon(theme: ThemeName, changeOnBackground = false): Promise<void> {
-  if (Platform.OS === 'web' || Constants.expoVersion) return;
+export async function applyThemeAppIcon(theme: ThemeName): Promise<boolean> {
+  if (Platform.OS === 'web' || Constants.expoVersion) return true;
 
   try {
-    const { getAppIcon, setAppIcon } = await import('expo-awesome-app-icon');
+    const { getAppIconState, getAvailableIcons, setAppIcon, supportsAlternateIcons } = await import('expo-awesome-app-icon');
     const nextIcon = iconNames[theme];
 
-    if (getAppIcon() === nextIcon) return;
+    if (!supportsAlternateIcons() || (nextIcon && !getAvailableIcons().includes(nextIcon))) {
+      console.warn('Alternate app icons are missing from this native build.');
+      return false;
+    }
+    const state = getAppIconState();
+    if (state.installed === nextIcon && !state.isPending) return true;
 
-    await setAppIcon(nextIcon, { deferUntilBackground: changeOnBackground });
+    // Android applies a deferred selection only after the app is backgrounded.
+    // Theme switching reloads the app, so apply the launcher alias immediately.
+    await setAppIcon(nextIcon);
+    return true;
   } catch (error) {
-    console.warn('Не удалось синхронизировать иконку приложения с темой.', error);
+    console.warn(t("Не удалось синхронизировать иконку приложения с темой."), error);
+    return false;
   }
 }

@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t } from '@/i18n';
 import { AppIcon } from '@/components/AppIcon';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
@@ -22,6 +24,7 @@ import { colors, createThemedStyles, radii, shadow, spacing, typography } from '
 import { formatRelationshipDate, getRelationshipDuration, getUpcomingEvents } from '@/utils/dates';
 
 export default function HomeScreen() {
+  useLocale();
   const wishesEnvelope = useThemeImage('wishesEnvelope');
   const { user, couple, events, welcomePending, dismissWelcome } = useApp();
   const { showDialog } = useDialog();
@@ -89,7 +92,7 @@ export default function HomeScreen() {
   const upcomingEvents = getUpcomingEvents(events);
   const nextEvent = upcomingEvents[0];
   const otherEvents = upcomingEvents.slice(1, 5);
-  const wishesTitle = couple?.partnerName ? 'Наши желания' : 'Желания';
+  const wishesTitle = couple?.partnerName ? t("Наши желания") : t("Желания");
 
   if (!user || !couple) {
     return null;
@@ -103,8 +106,8 @@ export default function HomeScreen() {
       <View style={styles.header}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Настроить фото профиля"
-          accessibilityHint="Открыть выбор фото профиля"
+          accessibilityLabel={t("Настроить фото профиля")}
+          accessibilityHint={t("Открыть выбор фото профиля")}
           onPress={() => setPhotoPickerVisible(true)}
           style={({ pressed }) => [styles.coupleIdentity, pressed && styles.identityPressed]}
         >
@@ -115,13 +118,13 @@ export default function HomeScreen() {
             secondPhotoUrl={couple.partnerAvatarUrl}
           />
           <View style={styles.identityCopy}>
-            <Text style={styles.eyebrow}>{couple.partnerName ? 'Наше пространство' : 'Моё пространство'}</Text>
+            <Text style={styles.eyebrow}>{couple.partnerName ? t("Наше пространство") : t("Моё пространство")}</Text>
             <Text style={styles.coupleName} numberOfLines={1} ellipsizeMode="tail">{user.displayName}{couple.partnerName ? ` + ${couple.partnerName}` : ''}</Text>
           </View>
         </Pressable>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Уведомления"
+          accessibilityLabel={t("Уведомления")}
           onPressIn={() => setBellPressed(true)}
           onPressOut={() => setBellPressed(false)}
           onPress={() => {
@@ -149,10 +152,10 @@ export default function HomeScreen() {
       <View style={styles.hero}>
         <View style={[styles.daySummary, isDesktop && styles.desktopDaySummary]}>
         {couple.relationshipStartedAt && relationshipDuration ? <>
-        <Text style={styles.eyebrow}>Мы вместе уже</Text>
+        <Text style={styles.eyebrow}>{t("Мы вместе уже")}</Text>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Изменить дату начала отношений"
+          accessibilityLabel={t("Изменить дату начала отношений")}
           onPress={() => setRelationshipDateEditorVisible(true)}
           style={({ pressed }) => pressed && styles.pressed}
         >
@@ -164,13 +167,13 @@ export default function HomeScreen() {
           </Text>
           {relationshipDuration.detailLabel ? <Text style={styles.durationDetail}>{relationshipDuration.detailLabel}</Text> : null}
         </Pressable>
-        <Text style={styles.heroDate}>С {formatRelationshipDate(couple.relationshipStartedAt)}</Text>
-        </> : <AppButton label="Добавить дату начала отношений" variant="ghost" onPress={() => setRelationshipDateEditorVisible(true)} />}
+        <Text style={styles.heroDate}>{"" + t("С") + " "}{formatRelationshipDate(couple.relationshipStartedAt)}</Text>
+        </> : <AppButton label={t("Добавить дату начала отношений")} variant="ghost" onPress={() => setRelationshipDateEditorVisible(true)} />}
         </View>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={wishesTitle}
-          accessibilityHint="Открыть общие и личные списки желаний"
+          accessibilityHint={t("Открыть общие и личные списки желаний")}
           onPress={() => router.push('/wishlists')}
           style={({ pressed }) => [styles.wishlists, isDesktop && styles.desktopWishlists, pressed && styles.pressed]}
         >
@@ -196,10 +199,10 @@ export default function HomeScreen() {
         <View style={styles.emptyCard}>
           <AppIcon name="calendar-outline" size={28} color={colors.primary} />
           <View style={styles.emptyCopy}>
-            <Text style={styles.cardTitle}>Добавьте вашу первую дату</Text>
-            <Text style={styles.muted}>Годовщина, поездка или любой важный для вас день.</Text>
+            <Text style={styles.cardTitle}>{t("Добавьте вашу первую дату")}</Text>
+            <Text style={styles.muted}>{t("Годовщина, поездка или любой важный для вас день.")}</Text>
           </View>
-          <AppButton label="Добавить дату" onPress={() => router.push('/date-form')} />
+          <AppButton label={t("Добавить дату")} onPress={() => router.push('/date-form')} />
         </View>
       )}
       </View>
@@ -208,9 +211,9 @@ export default function HomeScreen() {
       {otherEvents.length ? (
         <View style={[styles.section, isDesktop && styles.desktopSection]}>
           <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Ближайшие</Text>
+            <Text style={styles.sectionTitle}>{t("Ближайшие")}</Text>
             <Pressable accessibilityRole="button" onPress={() => router.push('/(tabs)/dates')}>
-              <Text style={styles.link}>Все даты</Text>
+              <Text style={styles.link}>{t("Все даты")}</Text>
             </Pressable>
           </View>
           <View style={styles.eventList}>
@@ -226,7 +229,7 @@ export default function HomeScreen() {
         </View>
       ) : nextEvent ? (
         <View style={[styles.addDateAction, isDesktop && styles.desktopAddDateAction]}>
-          <AppButton label="Добавить ещё одну дату" variant="secondary" onPress={() => router.push('/date-form')} />
+          <AppButton label={t("Добавить ещё одну дату")} variant="secondary" onPress={() => router.push('/date-form')} />
         </View>
       ) : null}
       </View>

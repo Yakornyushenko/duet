@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 type AuthErrorLike = {
   code?: unknown;
   message?: unknown;
@@ -31,8 +32,8 @@ export function localizeAuthError(error: unknown): Error & { code?: string } {
   const localizedMessage = (code && authErrorMessages[code])
     || (normalizedMessage?.includes('email not confirmed') ? authErrorMessages.email_not_confirmed : undefined)
     || (message && /[А-Яа-яЁё]/.test(message) ? message : undefined)
-    || 'Не удалось выполнить запрос. Проверьте данные и попробуйте ещё раз.';
-  return Object.assign(new Error(localizedMessage), { code });
+    || t("Не удалось выполнить запрос. Проверьте данные и попробуйте ещё раз.");
+  return Object.assign(new Error(t(localizedMessage)), { code });
 }
 
 export function isEmailNotConfirmedError(error: unknown): boolean {

@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import { Session } from '@supabase/supabase-js';
 import * as Linking from 'expo-linking';
 import { AppState as NativeAppState } from 'react-native';
@@ -87,10 +88,10 @@ export function AppProvider({ children }: PropsWithChildren) {
     clearWorkspace();
     void supabase?.removeAllChannels();
     await clearLocalSession().catch((error) => {
-      console.warn('Не удалось полностью очистить недействительную сессию', error);
+      console.warn(t("Не удалось полностью очистить недействительную сессию"), error);
     });
     await AsyncStorage.clear().catch((error) => {
-      console.warn('Не удалось полностью очистить локальные данные удалённого аккаунта', error);
+      console.warn(t("Не удалось полностью очистить локальные данные удалённого аккаунта"), error);
     });
   }, [clearWorkspace]);
 
@@ -183,7 +184,7 @@ export function AppProvider({ children }: PropsWithChildren) {
       try {
         await verifyAccountSession();
       } catch (error) {
-        console.error('Не удалось восстановить сессию', error);
+        console.error(t("Не удалось восстановить сессию"), error);
         // A network/secure-storage failure must not destroy a migratable session.
         clearWorkspace();
       } finally {
@@ -206,7 +207,7 @@ export function AppProvider({ children }: PropsWithChildren) {
       }
       if (event !== 'TOKEN_REFRESHED') {
         void applyRemoteWorkspace(nextSession).catch((error) => {
-          console.error('Не удалось обновить данные аккаунта', error);
+          console.error(t("Не удалось обновить данные аккаунта"), error);
         });
       }
     });
@@ -220,7 +221,7 @@ export function AppProvider({ children }: PropsWithChildren) {
     const foreground = NativeAppState.addEventListener('change', state => {
       if (state !== 'active') return;
       void verifyAccountSession().catch((error) => {
-        console.warn('Не удалось проверить аккаунт при возврате в приложение', error);
+        console.warn(t("Не удалось проверить аккаунт при возврате в приложение"), error);
       });
     });
     return () => foreground.remove();
@@ -234,8 +235,8 @@ export function AppProvider({ children }: PropsWithChildren) {
     const handleAuthUrl = (url: string) => {
       if (!isAuthConfirmationLink(url)) return;
       showDialog({
-        title: 'Подтверждение почты',
-        message: 'Если почта подтверждена, войдите с вашим email и паролем. Открытие ссылки не меняет текущий аккаунт.',
+        title: t("Подтверждение почты"),
+        message: t("Если почта подтверждена, войдите с вашим email и паролем. Открытие ссылки не меняет текущий аккаунт."),
       });
     };
 
@@ -265,7 +266,7 @@ export function AppProvider({ children }: PropsWithChildren) {
     const scheduleRefresh = () => {
       if (refreshTimer) clearTimeout(refreshTimer);
       refreshTimer = setTimeout(() => {
-        void refreshWorkspace().catch((error) => console.warn('Не удалось обновить данные пары', error));
+        void refreshWorkspace().catch((error) => console.warn(t("Не удалось обновить данные пары"), error));
       }, 150);
     };
     const channel = client
@@ -329,7 +330,7 @@ export function AppProvider({ children }: PropsWithChildren) {
       },
       signOut: async () => {
         if (!supabase) {
-          throw new Error('Supabase не настроен');
+          throw new Error(t("Supabase не настроен"));
         }
         const token = await AsyncStorage.getItem('duet:wish-push-token').catch(() => null);
         const accessToken = await clearLocalSession();
@@ -341,10 +342,10 @@ export function AppProvider({ children }: PropsWithChildren) {
       deleteAccount: async () => {
         await deleteAccountRemote();
         await clearLocalSession().catch((error) => {
-          console.warn('Аккаунт удалён, но локальная сессия очищена не полностью', error);
+          console.warn(t("Аккаунт удалён, но локальная сессия очищена не полностью"), error);
         });
         await AsyncStorage.clear().catch((error) => {
-          console.warn('Аккаунт удалён, но локальные данные очищены не полностью', error);
+          console.warn(t("Аккаунт удалён, но локальные данные очищены не полностью"), error);
         });
         clearWorkspace();
         void supabase?.removeAllChannels();
@@ -359,14 +360,14 @@ export function AppProvider({ children }: PropsWithChildren) {
       },
       updateDisplayName: async (displayName) => {
         if (!user) {
-          throw new Error('Сначала войдите в аккаунт');
+          throw new Error(t("Сначала войдите в аккаунт"));
         }
         const updatedDisplayName = await updateDisplayNameRemote(user.id, displayName.trim());
         setUser((current) => current ? { ...current, displayName: updatedDisplayName } : current);
       },
       updateProfilePhoto: async (avatarPath) => {
         if (!user) {
-          throw new Error('Сначала войдите в аккаунт');
+          throw new Error(t("Сначала войдите в аккаунт"));
         }
         const avatarUrl = await updateProfilePhotoRemote(user.id, avatarPath);
         setUser((current) => current ? { ...current, avatarPath, avatarUrl } : current);
@@ -382,7 +383,7 @@ export function AppProvider({ children }: PropsWithChildren) {
       refreshWorkspace,
       addEvent: async (input) => {
         if (!couple) {
-          throw new Error('Сначала создайте пару');
+          throw new Error(t("Сначала создайте пару"));
         }
         const created = await addEventRemote(couple.id, input);
         setEvents((current) => current.some((event) => event.id === created.id) ? current : [...current, created]);
@@ -407,7 +408,7 @@ export function AppProvider({ children }: PropsWithChildren) {
 export function useApp() {
   const context = useContext(AppContext);
   if (!context) {
-    throw new Error('useApp должен использоваться внутри AppProvider');
+    throw new Error(t("useApp должен использоваться внутри AppProvider"));
   }
   return context;
 }

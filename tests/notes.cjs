@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const ts = require('typescript');
+const { createI18nStub } = require('./helpers/i18n.cjs');
 
 let args;
 let rpcError = null;
@@ -11,6 +12,7 @@ vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/services/notes.ts', '
 }).outputText, {
   exports: exportsObject,
   require(name) {
+    if (name === '@/i18n') return createI18nStub();
     if (name === '@/lib/dataCache') return {
       dataCacheKey: (...parts) => parts.join(':'),
       loadWithCache: (_key, load) => load(),

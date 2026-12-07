@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -5,6 +6,7 @@ import { useEffect } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { AppProvider, useApp } from '@/context/AppContext';
+import { LocaleProvider, useLocale } from '@/context/LocaleContext';
 import { DesktopHeader } from '@/components/DesktopHeader';
 import { DialogProvider } from '@/context/DialogContext';
 import { ReminderProvider } from '@/context/ReminderContext';
@@ -15,6 +17,7 @@ import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
 const publicRoutes = new Set(['auth', 'privacy', 'terms', 'delete-account', 'email-confirmed']);
 
 function RootNavigator() {
+  useLocale();
   const { initializing, user } = useApp();
   const { colors, theme, themeTransitioning } = useTheme();
   const { isDesktop } = useResponsiveLayout();
@@ -42,12 +45,12 @@ function RootNavigator() {
       {themeTransitioning ? (
         <View
           accessibilityRole="progressbar"
-          accessibilityLabel="Применяем тему"
+          accessibilityLabel={t("Применяем тему")}
           accessibilityViewIsModal
           style={[styles.themeLoader, { backgroundColor: colors.background }]}
         >
           <ActivityIndicator size="large" color={colors.primary} />
-          <Text style={[styles.themeLoaderText, { color: colors.secondary }]}>Применяем тему…</Text>
+          <Text style={[styles.themeLoaderText, { color: colors.secondary }]}>{t("Применяем тему…")}</Text>
         </View>
       ) : null}
     </>
@@ -61,9 +64,11 @@ export default function RootLayout() {
         <BackgroundProvider>
           <DialogProvider>
             <AppProvider>
+              <LocaleProvider>
               <ReminderProvider>
                 <RootNavigator />
               </ReminderProvider>
+              </LocaleProvider>
             </AppProvider>
           </DialogProvider>
         </BackgroundProvider>

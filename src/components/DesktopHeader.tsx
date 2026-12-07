@@ -1,8 +1,10 @@
+import { useLocale } from '@/context/LocaleContext';
 import { router, usePathname } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
 import { appName } from '@/config/app';
+import { t, isEnglish, translatePair } from '@/i18n';
 import { colors, createThemedStyles, radii, spacing, typography } from '@/theme/tokens';
 
 type DesktopSection = 'home' | 'calendar' | 'more';
@@ -20,6 +22,7 @@ function getActiveSection(pathname: string): DesktopSection {
 }
 
 export function DesktopHeader() {
+  useLocale();
   const pathname = usePathname();
   const activeSection = getActiveSection(pathname);
   const { horizontalPadding, wideContentMaxWidth } = useResponsiveLayout();
@@ -29,7 +32,7 @@ export function DesktopHeader() {
       <View style={[styles.content, { maxWidth: wideContentMaxWidth, paddingHorizontal: horizontalPadding }]}>
         <Pressable
           accessibilityRole="link"
-          accessibilityLabel={`${appName} — на главную`}
+          accessibilityLabel={`${appName} — ${translatePair("на главную", "go to home")}`}
           onPress={() => router.replace('/(tabs)')}
           style={({ pressed }) => [styles.brand, pressed && styles.pressed]}
         >
@@ -48,7 +51,7 @@ export function DesktopHeader() {
                 onPress={() => router.replace(item.href)}
                 style={({ pressed }) => [styles.item, selected && styles.selectedItem, pressed && styles.pressed]}
               >
-                <Text style={[styles.itemText, selected && styles.selectedItemText]}>{item.label}</Text>
+                <Text style={[styles.itemText, selected && styles.selectedItemText]}>{t(item.label)}</Text>
               </Pressable>
             );
           })}

@@ -1,3 +1,5 @@
+import { showNotificationPermissionDialog } from '@/utils/notificationPermissionDialog';
+import { t, isEnglish, translatePair } from '@/i18n';
 import { AppIcon } from '@/components/AppIcon';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
@@ -18,6 +20,7 @@ import { ProfilePhotoModal } from '@/components/ProfilePhotoModal';
 import { IntimateQuestionSettings } from '@/components/IntimateQuestionSettings';
 import { RelationshipDateEditor } from '@/components/RelationshipDateEditor';
 import { useApp } from '@/context/AppContext';
+import { useLocale } from '@/context/LocaleContext';
 import { type BackgroundPattern, useBackground } from '@/context/BackgroundContext';
 import { useDialog } from '@/context/DialogContext';
 import { useReminders } from '@/context/ReminderContext';
@@ -62,10 +65,11 @@ let profileScrollOffsetToRestore: number | null = null;
 const PROFILE_THEME_SCROLL_STORAGE_KEY = 'duet:profile-theme-scroll-offset';
 
 function ThemeOptionButton({ label, palette, selected, disabled, onPress }: ThemeOptionButtonProps) {
+  useLocale();
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`Выбрать тему «${label}»`}
+      accessibilityLabel={isEnglish() ? `Select ${label} theme` : `Выбрать тему «${label}»`}
       accessibilityState={{ selected, disabled }}
       disabled={disabled}
       onPress={onPress}
@@ -82,10 +86,11 @@ function ThemeOptionButton({ label, palette, selected, disabled, onPress }: Them
 }
 
 function BackgroundOptionButton({ label, pattern, selected, disabled, onPress }: BackgroundOptionButtonProps) {
+  useLocale();
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`Выбрать фон «${label}»`}
+      accessibilityLabel={isEnglish() ? `Select ${label} background` : `Выбрать фон «${label}»`}
       accessibilityState={{ selected, disabled }}
       disabled={disabled}
       onPress={onPress}
@@ -106,9 +111,10 @@ function BackgroundOptionButton({ label, pattern, selected, disabled, onPress }:
 }
 
 export default function ProfileScreen() {
+  const { language, setLanguage, storageWarning } = useLocale();
   const { user, couple, signOut, deleteAccount, updateDisplayName } = useApp();
   const { showDialog } = useDialog();
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, iconSyncFailed } = useTheme();
   const { backgroundPattern, setBackgroundPattern } = useBackground();
   const {
     enabled: remindersEnabled,
@@ -164,8 +170,8 @@ export default function ProfileScreen() {
     const normalizedName = displayName.trim();
     if (!normalizedName) {
       showDialog({
-        title: 'Проверьте имя',
-        message: 'Имя не может быть пустым.',
+        title: t("Проверьте имя"),
+        message: t("Имя не может быть пустым."),
         tone: 'warning',
       });
       return;
@@ -180,8 +186,8 @@ export default function ProfileScreen() {
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     } catch (error) {
       showDialog({
-        title: 'Не получилось изменить имя',
-        message: error instanceof Error ? error.message : 'Попробуйте ещё раз.',
+        title: t("Не получилось изменить имя"),
+        message: error instanceof Error ? error.message : t("Попробуйте ещё раз."),
         tone: 'danger',
       });
     } finally {
@@ -192,15 +198,7 @@ export default function ProfileScreen() {
   const changeRemindersEnabled = async (enabled: boolean) => {
     const updated = await setRemindersEnabled(enabled);
     if (!updated) {
-      showDialog({
-        title: 'Разрешите уведомления',
-        message: `Включите уведомления для приложения ${quotedAppName} в настройках телефона.`,
-        tone: 'warning',
-        actions: [
-          { label: 'Открыть настройки', onPress: openSystemSettings },
-          { label: 'Отмена', variant: 'ghost' },
-        ],
-      });
+      showNotificationPermissionDialog(showDialog, openSystemSettings);
     }
   };
 
@@ -220,8 +218,8 @@ export default function ProfileScreen() {
       profileScrollOffsetToRestore = null;
       void AsyncStorage.removeItem(PROFILE_THEME_SCROLL_STORAGE_KEY);
       showDialog({
-        title: 'Не получилось изменить тему',
-        message: error instanceof Error ? error.message : 'Попробуйте ещё раз.',
+        title: t("Не получилось изменить тему"),
+        message: error instanceof Error ? error.message : t("Попробуйте ещё раз."),
         tone: 'danger',
       });
     } finally {
@@ -242,8 +240,8 @@ export default function ProfileScreen() {
       setBackgroundPickerVisible(false);
     } catch (error) {
       showDialog({
-        title: 'Не получилось изменить фон',
-        message: error instanceof Error ? error.message : 'Попробуйте ещё раз.',
+        title: t("Не получилось изменить фон"),
+        message: error instanceof Error ? error.message : t("Попробуйте ещё раз."),
         tone: 'danger',
       });
     } finally {
@@ -261,15 +259,15 @@ export default function ProfileScreen() {
       onScrollOffsetChange={(offset) => { profileScrollOffset.current = offset; }}
     >
       <View style={styles.header}>
-        <BackButton accessibilityLabel="Назад в Ещё"
+        <BackButton accessibilityLabel={t("Назад в Ещё")}
           onPress={() => router.canGoBack() ? router.back() : router.replace('/more')} />
-        <Text style={styles.title}>Профиль</Text>
+        <Text style={styles.title}>{t("Профиль")}</Text>
       </View>
 
       <View style={styles.coupleCard}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Настроить фото профиля"
+          accessibilityLabel={t("Настроить фото профиля")}
           accessibilityState={{ expanded: photoPickerVisible }}
           onPress={() => setPhotoPickerVisible(true)}
           style={({ pressed }) => pressed && styles.pressed}
@@ -286,7 +284,7 @@ export default function ProfileScreen() {
           <Text style={styles.coupleName}>{user.displayName}{couple.partnerName ? ` + ${couple.partnerName}` : ''}</Text>
           <View style={styles.connectedRow}>
             <AppIcon name="checkmark-circle" size={18} color={colors.success} />
-            <Text style={styles.connected}>{couple.partnerName ? 'Вы связаны' : 'Личное пространство'}</Text>
+            <Text style={styles.connected}>{couple.partnerName ? t("Вы связаны") : t("Личное пространство")}</Text>
           </View>
         </View>
       </View>
@@ -297,11 +295,11 @@ export default function ProfileScreen() {
         </View>
       )}
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>О паре</Text>
+        <Text style={styles.sectionTitle}>{t("О паре")}</Text>
         <View style={styles.detailsCard}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Изменить дату начала отношений"
+            accessibilityLabel={t("Изменить дату начала отношений")}
             onPress={() => setRelationshipDateEditorVisible(true)}
             style={({ pressed }) => [styles.detailRow, pressed && styles.pressed]}
           >
@@ -309,8 +307,8 @@ export default function ProfileScreen() {
               <AppIcon name="heart-outline" size={20} color={colors.primary} />
             </View>
             <View style={styles.detailCopy}>
-              <Text style={styles.detailLabel}>Вместе с</Text>
-              <Text style={styles.detailValue}>{couple.relationshipStartedAt ? formatRelationshipDate(couple.relationshipStartedAt) : 'Добавить дату'}</Text>
+              <Text style={styles.detailLabel}>{t("Вместе с")}</Text>
+              <Text style={styles.detailValue}>{couple.relationshipStartedAt ? formatRelationshipDate(couple.relationshipStartedAt) : t("Добавить дату")}</Text>
             </View>
             <AppIcon name="chevron-forward" size={20} color={colors.muted} />
           </Pressable>
@@ -323,10 +321,10 @@ export default function ProfileScreen() {
       />
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Ваш профиль</Text>
+        <Text style={styles.sectionTitle}>{t("Ваш профиль")}</Text>
         <View style={styles.profileForm}>
           <AppInput
-            label="Имя"
+            label={t("Имя")}
             value={displayName}
             onChangeText={setDisplayName}
             maxLength={50}
@@ -335,7 +333,7 @@ export default function ProfileScreen() {
             onSubmitEditing={() => void saveDisplayName()}
           />
           <AppButton
-            label="Сохранить имя"
+            label={t("Сохранить имя")}
             onPress={() => void saveDisplayName()}
             loading={nameSaving}
             disabled={displayName.trim() === user.displayName}
@@ -344,12 +342,33 @@ export default function ProfileScreen() {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Оформление</Text>
+        <Text style={styles.sectionTitle}>{t("Оформление")}</Text>
         <View style={styles.detailsCard}>
+          <View style={styles.detailRow}>
+            <View style={styles.detailIcon}><AppIcon name="language-outline" size={20} color={colors.primary} /></View>
+            <View style={styles.detailCopy}>
+              <Text style={styles.detailValue}>{language === 'en' ? 'Language' : t("Язык")}</Text>
+              <Text style={styles.detailLabel}>{language === 'en' ? 'English' : t("Русский")}</Text>
+            </View>
+          </View>
+          <View style={styles.detailRow}>
+            {(['ru', 'en'] as const).map((option) => (
+              <Pressable key={option} accessibilityRole="button" accessibilityState={{ selected: language === option }}
+                onPress={() => void setLanguage(option)} style={{ paddingHorizontal: spacing.lg, paddingVertical: spacing.sm }}>
+                <Text style={{ color: language === option ? colors.primary : colors.text }}>
+                  {option === 'ru' ? t("Русский") : 'English'}{language === option ? ' ✓' : ''}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+          {storageWarning ? <Text accessibilityRole="alert" style={styles.detailLabel}>
+            {translatePair("Язык изменён, но настройку не удалось сохранить. После перезапуска она может сброситься.", "Language changed, but could not be saved. It may reset when you reopen the app.")}
+          </Text> : null}
+          <View style={styles.separator} />
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Фото профиля"
-            accessibilityHint="Открыть настройку фото профиля"
+            accessibilityLabel={t("Фото профиля")}
+            accessibilityHint={t("Открыть настройку фото профиля")}
             accessibilityState={{ expanded: photoPickerVisible }}
             onPress={() => setPhotoPickerVisible(true)}
             style={({ pressed }) => [styles.detailRow, pressed && styles.pressed]}
@@ -358,16 +377,16 @@ export default function ProfileScreen() {
               <AppIcon name="camera-outline" size={20} color={colors.primary} />
             </View>
             <View style={styles.detailCopy}>
-              <Text style={styles.detailValue}>Фото профиля</Text>
-              <Text style={styles.detailLabel}>{user.avatarPath ? 'Фото добавлено' : 'Добавить фото'}</Text>
+              <Text style={styles.detailValue}>{t("Фото профиля")}</Text>
+              <Text style={styles.detailLabel}>{user.avatarPath ? t("Фото добавлено") : t("Добавить фото")}</Text>
             </View>
             <AppIcon name="chevron-forward" size={20} color={colors.muted} />
           </Pressable>
           <View style={styles.separator} />
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Тема приложения"
-            accessibilityHint="Открыть выбор темы"
+            accessibilityLabel={t("Тема приложения")}
+            accessibilityHint={t("Открыть выбор темы")}
             accessibilityState={{ expanded: themePickerVisible }}
             onPress={() => setThemePickerVisible(true)}
             style={({ pressed }) => [styles.detailRow, pressed && styles.pressed]}
@@ -376,16 +395,16 @@ export default function ProfileScreen() {
               <AppIcon name="sparkles-outline" size={20} color={colors.primary} />
             </View>
             <View style={styles.detailCopy}>
-              <Text style={styles.detailValue}>Тема приложения</Text>
-              <Text style={styles.detailLabel}>{themeLabels[theme]}</Text>
+              <Text style={styles.detailValue}>{t("Тема приложения")}</Text>
+              <Text style={styles.detailLabel}>{t(themeLabels[theme])}</Text>
             </View>
             <AppIcon name="chevron-forward" size={20} color={colors.muted} />
           </Pressable>
           <View style={styles.separator} />
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Фон приложения"
-            accessibilityHint="Открыть выбор фонового узора"
+            accessibilityLabel={t("Фон приложения")}
+            accessibilityHint={t("Открыть выбор фонового узора")}
             accessibilityState={{ expanded: backgroundPickerVisible }}
             onPress={() => setBackgroundPickerVisible(true)}
             style={({ pressed }) => [styles.detailRow, pressed && styles.pressed]}
@@ -394,8 +413,8 @@ export default function ProfileScreen() {
               <AppIcon name="image-outline" size={20} color={colors.primary} />
             </View>
             <View style={styles.detailCopy}>
-              <Text style={styles.detailValue}>Фон приложения</Text>
-              <Text style={styles.detailLabel}>{backgroundLabels[backgroundPattern]}</Text>
+              <Text style={styles.detailValue}>{t("Фон приложения")}</Text>
+              <Text style={styles.detailLabel}>{t(backgroundLabels[backgroundPattern])}</Text>
             </View>
             <AppIcon name="chevron-forward" size={20} color={colors.muted} />
           </Pressable>
@@ -416,60 +435,62 @@ export default function ProfileScreen() {
         <SafeAreaView style={styles.themeModalBackdrop}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Закрыть выбор темы"
+            accessibilityLabel={t("Закрыть выбор темы")}
             style={StyleSheet.absoluteFill}
             disabled={themeSaving}
             onPress={() => setThemePickerVisible(false)}
           />
           <View style={styles.themeModalCard}>
             <View style={styles.themeModalHeader}>
-              <Text style={styles.themeModalTitle}>Тема приложения</Text>
-              <Text style={styles.themeModalSubtitle}>Выберите настроение интерфейса</Text>
+              <Text style={styles.themeModalTitle}>{t("Тема приложения")}</Text>
+              <Text style={styles.themeModalSubtitle}>{t("Выберите настроение интерфейса")}</Text>
             </View>
             <View style={styles.themeRestartNote}>
               <AppIcon name="refresh-outline" size={20} color={colors.secondary} />
               <Text style={styles.themeRestartNoteText}>
-                После смены темы приложение перезапустится
-              </Text>
+                {t("После смены темы приложение перезапустится")}</Text>
             </View>
+            {iconSyncFailed ? <Text style={[styles.themeRestartNoteText, { color: colors.danger }]}>
+              {translatePair('Тема изменена, но иконку не удалось обновить. Установите новую версию приложения и попробуйте снова.', 'The theme changed, but the app icon could not be updated. Install the latest version and try again.')}
+            </Text> : null}
             <View style={styles.themeOptions}>
               <ThemeOptionButton
-                label="Розовая"
+                label={t("Розовая")}
                 palette={themePalettes.rose}
                 selected={theme === 'rose'}
                 disabled={themeSaving}
                 onPress={() => void changeTheme('rose')}
               />
               <ThemeOptionButton
-                label="Изумрудная"
+                label={t("Изумрудная")}
                 palette={themePalettes.emerald}
                 selected={theme === 'emerald'}
                 disabled={themeSaving}
                 onPress={() => void changeTheme('emerald')}
               />
               <ThemeOptionButton
-                label="Медовая"
+                label={t("Медовая")}
                 palette={themePalettes.honey}
                 selected={theme === 'honey'}
                 disabled={themeSaving}
                 onPress={() => void changeTheme('honey')}
               />
               <ThemeOptionButton
-                label="Сапфировая"
+                label={t("Сапфировая")}
                 palette={themePalettes.sapphire}
                 selected={theme === 'sapphire'}
                 disabled={themeSaving}
                 onPress={() => void changeTheme('sapphire')}
               />
               <ThemeOptionButton
-                label="Терракотовая"
+                label={t("Терракотовая")}
                 palette={themePalettes.terracotta}
                 selected={theme === 'terracotta'}
                 disabled={themeSaving}
                 onPress={() => void changeTheme('terracotta')}
               />
               <ThemeOptionButton
-                label="Графитовая"
+                label={t("Графитовая")}
                 palette={themePalettes.graphite}
                 selected={theme === 'graphite'}
                 disabled={themeSaving}
@@ -477,7 +498,7 @@ export default function ProfileScreen() {
               />
             </View>
             <AppButton
-              label="Отмена"
+              label={t("Отмена")}
               variant="ghost"
               disabled={themeSaving}
               onPress={() => setThemePickerVisible(false)}
@@ -498,21 +519,21 @@ export default function ProfileScreen() {
         <SafeAreaView style={styles.themeModalBackdrop}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Закрыть выбор фона"
+            accessibilityLabel={t("Закрыть выбор фона")}
             style={StyleSheet.absoluteFill}
             disabled={backgroundSaving}
             onPress={() => setBackgroundPickerVisible(false)}
           />
           <View style={styles.themeModalCard}>
             <View style={styles.themeModalHeader}>
-              <Text style={styles.themeModalTitle}>Фон приложения</Text>
-              <Text style={styles.themeModalSubtitle}>Выберите декоративный узор</Text>
+              <Text style={styles.themeModalTitle}>{t("Фон приложения")}</Text>
+              <Text style={styles.themeModalSubtitle}>{t("Выберите декоративный узор")}</Text>
             </View>
             <View style={styles.themeOptions}>
               {(Object.entries(backgroundLabels) as [BackgroundPattern, string][]).map(([pattern, label]) => (
                 <BackgroundOptionButton
                   key={pattern}
-                  label={label}
+                  label={t(label)}
                   pattern={pattern}
                   selected={backgroundPattern === pattern}
                   disabled={backgroundSaving}
@@ -521,7 +542,7 @@ export default function ProfileScreen() {
               ))}
             </View>
             <AppButton
-              label="Отмена"
+              label={t("Отмена")}
               variant="ghost"
               disabled={backgroundSaving}
               onPress={() => setBackgroundPickerVisible(false)}
@@ -531,7 +552,7 @@ export default function ProfileScreen() {
       </Modal>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Настройки аккаунта</Text>
+        <Text style={styles.sectionTitle}>{t("Настройки аккаунта")}</Text>
         <IntimateQuestionSettings />
         <View style={styles.detailsCard}>
           <View style={styles.detailRow}>
@@ -539,13 +560,13 @@ export default function ProfileScreen() {
               <AppIcon name="notifications-outline" size={20} color={colors.primary} />
             </View>
             <View style={styles.detailCopy}>
-              <Text style={styles.detailValue}>Напоминания</Text>
+              <Text style={styles.detailValue}>{t("Напоминания")}</Text>
               <Text style={styles.detailLabel}>
-                {remindersEnabled ? 'Включены для выбранных дат' : 'Выключены'}
+                {remindersEnabled ? t("Включены для выбранных дат") : t("Выключены")}
               </Text>
             </View>
             <Switch
-              accessibilityLabel="Напоминания"
+              accessibilityLabel={t("Напоминания")}
               value={remindersEnabled}
               disabled={remindersInitializing}
               onValueChange={(value) => void changeRemindersEnabled(value)}
@@ -556,7 +577,7 @@ export default function ProfileScreen() {
           <View style={styles.separator} />
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Открыть системные настройки уведомлений"
+            accessibilityLabel={t("Открыть системные настройки уведомлений")}
             onPress={() => void openSystemSettings()}
             style={({ pressed }) => [styles.detailRow, pressed && styles.pressed]}
           >
@@ -564,15 +585,15 @@ export default function ProfileScreen() {
               <AppIcon name="volume-medium-outline" size={20} color={colors.primary} />
             </View>
             <View style={styles.detailCopy}>
-              <Text style={styles.detailValue}>Настройки уведомлений</Text>
-              <Text style={styles.detailLabel}>Звук и вибрация настраиваются в системе</Text>
+              <Text style={styles.detailValue}>{t("Настройки уведомлений")}</Text>
+              <Text style={styles.detailLabel}>{t("Звук и вибрация настраиваются в системе")}</Text>
             </View>
             <AppIcon name="chevron-forward" size={20} color={colors.muted} />
           </Pressable>
           <View style={styles.separator} />
           <Pressable
             accessibilityRole="link"
-            accessibilityLabel="Открыть политику конфиденциальности"
+            accessibilityLabel={language === 'en' ? 'Open Privacy Policy' : t("Открыть политику конфиденциальности")}
             onPress={() => router.push('/privacy' as Href)}
             style={({ pressed }) => [styles.detailRow, pressed && styles.pressed]}
           >
@@ -580,8 +601,8 @@ export default function ProfileScreen() {
               <AppIcon name="shield-checkmark-outline" size={20} color={colors.primary} />
             </View>
             <View style={styles.detailCopy}>
-              <Text style={styles.detailValue}>Конфиденциальность</Text>
-              <Text style={styles.detailLabel}>Обработка и защита ваших данных</Text>
+              <Text style={styles.detailValue}>{language === 'en' ? 'Privacy Policy' : t("Конфиденциальность")}</Text>
+              <Text style={styles.detailLabel}>{language === 'en' ? 'How your data is used and protected' : t("Обработка и защита ваших данных")}</Text>
             </View>
             <AppIcon name="chevron-forward" size={20} color={colors.muted} />
           </Pressable>
@@ -590,17 +611,17 @@ export default function ProfileScreen() {
 
       <View style={styles.logoutButton}>
         <AppButton
-          label="Удалить аккаунт и данные"
+          label={t("Удалить аккаунт и данные")}
           variant="dangerOutline"
           loading={accountDeleting}
           onPress={() =>
             showDialog({
-              title: 'Удалить аккаунт навсегда?',
-              message: 'Аккаунт, профиль, ваши ответы, даты, желания, комментарии, push-токены и загруженные фотографии будут удалены. Совместные материалы без однозначного автора могут остаться у партнёра без связи с вашим аккаунтом. Это действие нельзя отменить.',
+              title: t("Удалить аккаунт навсегда?"),
+              message: t("Аккаунт, профиль, ваши ответы, даты, желания, комментарии, push-токены и загруженные фотографии будут удалены. Совместные материалы без однозначного автора могут остаться у партнёра без связи с вашим аккаунтом. Это действие нельзя отменить."),
               tone: 'danger',
               actions: [
                 {
-                  label: 'Удалить навсегда',
+                  label: t("Удалить навсегда"),
                   variant: 'danger',
                   onPress: async () => {
                     try {
@@ -609,8 +630,8 @@ export default function ProfileScreen() {
                       router.replace('/auth');
                     } catch (error) {
                       showDialog({
-                        title: 'Не получилось удалить аккаунт',
-                        message: error instanceof Error ? error.message : 'Проверьте подключение и попробуйте ещё раз.',
+                        title: t("Не получилось удалить аккаунт"),
+                        message: error instanceof Error ? error.message : t("Проверьте подключение и попробуйте ещё раз."),
                         tone: 'danger',
                       });
                     } finally {
@@ -618,27 +639,27 @@ export default function ProfileScreen() {
                     }
                   },
                 },
-                { label: 'Отмена', variant: 'ghost' },
+                { label: t("Отмена"), variant: 'ghost' },
               ],
             })
           }
         />
         <AppButton
-          label="Как удаляются данные"
+          label={t("Как удаляются данные")}
           variant="ghost"
           onPress={() => router.push('/delete-account' as Href)}
         />
         <AppButton
-          label="Выйти из аккаунта"
+          label={t("Выйти из аккаунта")}
           variant="secondary"
           onPress={() =>
             showDialog({
-              title: 'Выйти из аккаунта?',
-              message: 'Общие даты останутся сохранены.',
+              title: t("Выйти из аккаунта?"),
+              message: t("Общие даты останутся сохранены."),
               tone: 'danger',
               actions: [
                 {
-                  label: 'Выйти',
+                  label: t("Выйти"),
                   variant: 'danger',
                   onPress: async () => {
                     try {
@@ -646,14 +667,14 @@ export default function ProfileScreen() {
                       router.replace('/');
                     } catch (error) {
                       showDialog({
-                        title: 'Не получилось выйти',
-                        message: error instanceof Error ? error.message : 'Попробуйте ещё раз.',
+                        title: t("Не получилось выйти"),
+                        message: error instanceof Error ? error.message : t("Попробуйте ещё раз."),
                         tone: 'danger',
                       });
                     }
                   },
                 },
-                { label: 'Отмена', variant: 'ghost' },
+                { label: t("Отмена"), variant: 'ghost' },
               ],
             })
           }

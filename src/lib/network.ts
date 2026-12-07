@@ -1,8 +1,9 @@
+import { t } from '@/i18n';
 export const networkTimeoutMs = 12_000;
 
 export class RequestTimeoutError extends Error {
   constructor() {
-    super('Сервер не ответил вовремя. Проверьте подключение и попробуйте ещё раз.');
+    super(t("Сервер не ответил вовремя. Проверьте подключение и попробуйте ещё раз."));
     this.name = 'TimeoutError';
   }
 }

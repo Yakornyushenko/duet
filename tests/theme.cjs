@@ -2,6 +2,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const ts = require('typescript');
+const { normalizeLocalizedSource } = require('./helpers/source.cjs');
+const { createI18nStub } = require('./helpers/i18n.cjs');
 
 const exportsObject = {};
 vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/theme/tokens.ts', 'utf8'), {
@@ -103,7 +105,13 @@ assert.equal(themePalettes.graphite.dangerSoft, '#3A2022');
 setActiveTheme('rose');
 assert.equal(styles.card.color, '#E85D75');
 
-const profileSource = fs.readFileSync('app/profile.tsx', 'utf8');
+const profileSource = normalizeLocalizedSource(fs.readFileSync('app/profile.tsx', 'utf8'));
+const locale = createI18nStub();
+assert.equal(locale.t('Оформление'), 'Оформление');
+locale.setTranslationLanguage('en');
+assert.equal(locale.t('Оформление'), 'Appearance');
+assert.equal(locale.t('Розовая'), 'Pink');
+assert.equal(locale.t('Без узора'), 'No pattern');
 assert.match(profileSource, />Оформление</);
 assert.match(profileSource, /<Modal[\s\S]*?visible=\{themePickerVisible\}/);
 assert.match(profileSource, /label="Розовая"[\s\S]*?palette=\{themePalettes\.rose\}/);
@@ -125,13 +133,13 @@ assert.match(appScreenSource, /contentOffset=\{initialScrollOffset === undefined
 assert.doesNotMatch(appScreenSource, /scrollTo\(\{ y: initialScrollOffset/);
 assert.match(appScreenSource, /<AppBackground \/>/);
 
-const themeContextSource = fs.readFileSync('src/context/ThemeContext.tsx', 'utf8');
+const themeContextSource = normalizeLocalizedSource(fs.readFileSync('src/context/ThemeContext.tsx', 'utf8'));
 assert.match(themeContextSource, /themeTransitioning: boolean/);
 assert.match(themeContextSource, /setTimeout\(resolve, 1000\)/);
-assert.match(themeContextSource, /applyThemeAppIcon\(nextTheme, true\)/);
+assert.match(themeContextSource, /applyThemeAppIcon\(nextTheme\)/);
 assert.match(themeContextSource, /reloadAppAsync\('Тема приложения изменена'\)/);
 
-const rootLayoutSource = fs.readFileSync('app/_layout.tsx', 'utf8');
+const rootLayoutSource = normalizeLocalizedSource(fs.readFileSync('app/_layout.tsx', 'utf8'));
 assert.match(rootLayoutSource, /themeTransitioning \? \(/);
 assert.match(rootLayoutSource, />Применяем тему…</);
 assert.match(rootLayoutSource, /<BackgroundProvider>/);
@@ -200,9 +208,9 @@ assert.match(appIconSource, /honey: 'honey'/);
 assert.match(appIconSource, /sapphire: 'sapphire'/);
 assert.match(appIconSource, /terracotta: 'terracotta'/);
 assert.match(appIconSource, /graphite: 'graphite'/);
-assert.match(appIconSource, /await setAppIcon\(nextIcon, \{ deferUntilBackground: changeOnBackground \}\)/);
-assert.match(themeContextSource, /applyThemeAppIcon\(nextTheme, true\)/);
-assert.doesNotMatch(themeContextSource, /await applyThemeAppIcon\(nextTheme\);/);
+assert.match(appIconSource, /await setAppIcon\(nextIcon\)/);
+assert.match(themeContextSource, /applyThemeAppIcon\(nextTheme\)/);
+assert.match(themeContextSource, /setIconSyncFailed\(!\(await applyThemeAppIcon\(nextTheme\)\)\)/);
 
 const themeImagesSource = fs.readFileSync('src/theme/images.ts', 'utf8');
 for (const file of [

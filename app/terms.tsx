@@ -6,6 +6,7 @@ import { BackButton } from '@/components/BackButton';
 import { appName } from '@/config/app';
 import { supportEmail } from '@/config/support';
 import { TERMS_VERSION } from '@/config/legal';
+import { useLocale } from '@/context/LocaleContext';
 import { colors, createThemedStyles, radii, spacing, typography } from '@/theme/tokens';
 
 const sections = [
@@ -31,23 +32,48 @@ const sections = [
   },
 ] as const;
 
+const sectionsEn = [
+  {
+    title: '1. About the app',
+    text: `${appName} lets two connected users store dates, notes, wishes, answers and photos. By creating an account, you accept these Terms of Use. The Privacy Policy separately explains how personal data is processed.`,
+  },
+  {
+    title: '2. Your content and rights',
+    text: 'You retain the rights to the photos, text and other content you upload. You confirm that you created the content or have permission to post it and share it with your partner. If necessary, obtain consent from the people pictured and permission from other rights holders. Do not post content that infringes the rights of others.',
+  },
+  {
+    title: '3. Permission to process content',
+    text: `When you upload or send content, you give the operator of ${appName} a nonexclusive, free permission to use that content during its storage solely to operate the app: store and display it on servers and devices, create technical and backup copies, resize images for app features, transmit it for storage and technical processing, and display it to your partner in the ${appName} interface. This permission lasts while the content remains available in your account or shared space. After deletion, it lasts only for temporary technical and backup copies within the periods stated in the Privacy Policy. Ownership of your content does not transfer to us.`,
+  },
+  {
+    title: '4. How we do not use your content',
+    text: `Without your permission, we do not publish your content for other users, use it in ${appName} advertising or social media, or transfer it outside the app for publication. We ask for separate permission for such uses. How your partner can access your content is described in the Privacy Policy.`,
+  },
+  {
+    title: '5. Deletion and contact',
+    text: `You can delete content available in the app using its deletion features. Shared content may remain available to your partner after you leave, within the periods stated in the Privacy Policy. For questions about content rights or account deletion, contact ${supportEmail || 'the support address shown in the app'}.`,
+  },
+] as const;
+
 export default function TermsScreen() {
+  const { language } = useLocale();
+  const en = language === 'en';
   return (
     <AppScreen contentContainerStyle={styles.content}>
-      <Stack.Screen options={{ title: 'Условия использования' }} />
+      <Stack.Screen options={{ title: en ? 'Terms of Use' : 'Условия использования' }} />
       {Platform.OS !== 'web' ? (
         <BackButton onPress={() => router.canGoBack() ? router.back() : router.replace('/auth')} />
       ) : null}
-      <Text style={styles.title}>Условия использования {appName}</Text>
-      <Text style={styles.version}>Редакция от 29 ноября 2026 года · {TERMS_VERSION}</Text>
-      {sections.map((section) => (
+      <Text style={styles.title}>{en ? 'Terms of Use' : 'Условия использования'} {appName}</Text>
+      <Text style={styles.version}>{en ? 'Updated November 29, 2026' : 'Редакция от 29 ноября 2026 года'} · {TERMS_VERSION}</Text>
+      {(en ? sectionsEn : sections).map((section) => (
         <View key={section.title} style={styles.section}>
           <Text style={styles.sectionTitle}>{section.title}</Text>
           <Text style={styles.body}>{section.text}</Text>
         </View>
       ))}
       <Pressable accessibilityRole="link" onPress={() => router.push('/privacy' as Href)}>
-        <Text style={styles.link}>Политика конфиденциальности</Text>
+        <Text style={styles.link}>{en ? 'Privacy Policy' : 'Политика конфиденциальности'}</Text>
       </Pressable>
     </AppScreen>
   );

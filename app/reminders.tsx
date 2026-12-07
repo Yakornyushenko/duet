@@ -1,3 +1,6 @@
+import { showNotificationPermissionDialog } from '@/utils/notificationPermissionDialog';
+import { useLocale } from '@/context/LocaleContext';
+import { t, isEnglish, translatePair } from '@/i18n';
 import { AppIcon } from '@/components/AppIcon';
 import { Href, router } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -20,10 +23,11 @@ import { formatEventDate } from '@/utils/dates';
 import { entityIcons } from '@/utils/entityIcons';
 
 function EventReminderCard({ group }: { group: PlannedEventReminders }) {
+  useLocale();
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`Открыть напоминания события: ${group.event.title}`}
+      accessibilityLabel={`${translatePair("Открыть напоминания события:", "Open reminders for")} ${group.event.title}`}
       onPress={() => router.push(`/event-reminders?id=${encodeURIComponent(group.event.id)}` as Href)}
       style={({ pressed }) => [styles.reminderCard, pressed && styles.pressed]}
     >
@@ -41,6 +45,7 @@ function EventReminderCard({ group }: { group: PlannedEventReminders }) {
 }
 
 export default function RemindersScreen() {
+  useLocale();
   const [returning, setReturning] = useState(false);
   const focused = useIsFocused();
 
@@ -71,15 +76,7 @@ export default function RemindersScreen() {
   const enableReminders = async () => {
     const permissionGranted = await setEnabled(true);
     if (!permissionGranted) {
-      showDialog({
-        title: 'Разрешите уведомления',
-        message: `Включите уведомления для приложения ${quotedAppName} в настройках телефона.`,
-        tone: 'warning',
-        actions: [
-          { label: 'Открыть настройки', onPress: openSystemSettings },
-          { label: 'Отмена', variant: 'ghost' },
-        ],
-      });
+      showNotificationPermissionDialog(showDialog, openSystemSettings);
     }
   };
 
@@ -87,7 +84,7 @@ export default function RemindersScreen() {
     <AppScreen>
       <View style={styles.header}>
         <BackButton disabled={returning} onPress={() => setReturning(true)} />
-        <Text style={styles.headerTitle}>Напоминания</Text>
+        <Text style={styles.headerTitle}>{t("Напоминания")}</Text>
         <View style={styles.headerSpacer} />
       </View>
 
@@ -98,16 +95,16 @@ export default function RemindersScreen() {
           </View>
           <View style={styles.emptyCopy}>
             <Text style={styles.emptyTitle}>
-              {permissionStatus === 'denied' ? 'Уведомления запрещены' : 'Не пропускайте важные даты'}
+              {permissionStatus === 'denied' ? t("Уведомления запрещены") : t("Не пропускайте важные даты")}
             </Text>
             <Text style={styles.emptyText}>
               {permissionStatus === 'denied'
-                ? `Разрешите уведомления для приложения ${quotedAppName} в настройках телефона.`
-                : `Выберите даты и время — ${appName} напомнит заранее.`}
+                ? isEnglish() ? `Allow notifications for ${quotedAppName} in your phone settings.` : `Разрешите уведомления для приложения ${quotedAppName} в настройках телефона.`
+                : isEnglish() ? `Choose dates and times — ${appName} will remind you in advance.` : `Выберите даты и время — ${appName} напомнит заранее.`}
             </Text>
           </View>
           <AppButton
-            label={permissionStatus === 'denied' ? 'Открыть настройки' : 'Включить напоминания'}
+            label={permissionStatus === 'denied' ? t("Открыть настройки") : t("Включить напоминания")}
             onPress={permissionStatus === 'denied'
               ? () => void openSystemSettings()
               : () => void enableReminders()}
@@ -117,7 +114,7 @@ export default function RemindersScreen() {
       ) : eventReminderGroups.length ? (
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>События с напоминаниями</Text>
+            <Text style={styles.sectionTitle}>{t("События с напоминаниями")}</Text>
             <Text style={styles.count}>{eventReminderGroups.length}</Text>
           </View>
           <View style={styles.list}>
@@ -135,15 +132,15 @@ export default function RemindersScreen() {
             <AppIcon name="calendar-outline" size={30} color={colors.primary} />
           </View>
           <View style={styles.emptyCopy}>
-            <Text style={styles.emptyTitle}>Пока ничего не запланировано</Text>
-            <Text style={styles.emptyText}>Откройте важную дату и включите для неё напоминание.</Text>
+            <Text style={styles.emptyTitle}>{t("Пока ничего не запланировано")}</Text>
+            <Text style={styles.emptyText}>{t("Откройте важную дату и включите для неё напоминание.")}</Text>
           </View>
-          <AppButton label="Выбрать дату" onPress={() => router.push('/(tabs)/dates')} />
+          <AppButton label={t("Выбрать дату")} onPress={() => router.push('/(tabs)/dates')} />
         </View>
       )}
 
       {enabled && plannedReminders.length ? (
-        <AppButton label="Настроить даты" variant="secondary" onPress={() => router.push('/(tabs)/dates')} />
+        <AppButton label={t("Настроить даты")} variant="secondary" onPress={() => router.push('/(tabs)/dates')} />
       ) : null}
     </AppScreen>
   );

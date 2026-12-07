@@ -2,12 +2,14 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const ts = require('typescript');
+const { createI18nStub } = require('./helpers/i18n.cjs');
 
 function load(path, dependencies = {}) {
   const exports = {};
   vm.runInNewContext(ts.transpileModule(fs.readFileSync(path, 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS },
   }).outputText, { exports, require: (name) => {
+    if (name === '@/i18n') return createI18nStub();
     assert.ok(dependencies[name], `Unexpected dependency: ${name}`);
     return dependencies[name];
   } });

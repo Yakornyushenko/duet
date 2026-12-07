@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { reloadAppAsync } from 'expo';
 import { createContext, PropsWithChildren, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
@@ -17,6 +18,7 @@ type ThemeContextValue = {
   theme: ThemeName;
   colors: AppColors;
   themeTransitioning: boolean;
+  iconSyncFailed: boolean;
   setTheme: (theme: ThemeName) => Promise<void>;
 };
 
@@ -25,6 +27,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 export function ThemeProvider({ children }: PropsWithChildren) {
   const [theme, setThemeState] = useState<ThemeName>('rose');
   const [themeTransitioning, setThemeTransitioning] = useState(false);
+  const [iconSyncFailed, setIconSyncFailed] = useState(false);
   const [ready, setReady] = useState(false);
   const themeRef = useRef<ThemeName>('rose');
 
@@ -45,7 +48,9 @@ export function ThemeProvider({ children }: PropsWithChildren) {
         themeRef.current = nextTheme;
         setActiveTheme(nextTheme);
         setThemeState(nextTheme);
-        void applyThemeAppIcon(nextTheme, true);
+        void applyThemeAppIcon(nextTheme).then((applied) => {
+          if (!cancelled) setIconSyncFailed(!applied);
+        });
       })
       .catch(() => undefined)
       .finally(() => {
@@ -67,19 +72,19 @@ export function ThemeProvider({ children }: PropsWithChildren) {
       themeRef.current = nextTheme;
       setActiveTheme(nextTheme);
       setThemeState(nextTheme);
-      await applyThemeAppIcon(nextTheme, true);
+      setIconSyncFailed(!(await applyThemeAppIcon(nextTheme)));
       await new Promise((resolve) => setTimeout(resolve, 1000));
-      await reloadAppAsync('Тема приложения изменена');
+      await reloadAppAsync(t("Тема приложения изменена"));
     } catch {
-      throw new Error('Не удалось сохранить тему. Попробуйте ещё раз.');
+      throw new Error(t("Не удалось сохранить тему. Попробуйте ещё раз."));
     } finally {
       setThemeTransitioning(false);
     }
   }, []);
 
   const value = useMemo<ThemeContextValue>(
-    () => ({ theme, colors, themeTransitioning, setTheme }),
-    [setTheme, theme, themeTransitioning],
+    () => ({ theme, colors, themeTransitioning, iconSyncFailed, setTheme }),
+    [setTheme, theme, themeTransitioning, iconSyncFailed],
   );
 
   if (!ready) return <View style={{ flex: 1, backgroundColor: colors.background }} />;

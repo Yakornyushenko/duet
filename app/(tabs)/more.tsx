@@ -1,29 +1,32 @@
 import { AppIcon } from '@/components/AppIcon';
+import { t, translatePair } from '@/i18n';
 import { router } from 'expo-router';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppScreen } from '@/components/AppScreen';
 import { NotesIcon } from '@/components/NotesIcon';
+import { useLocale } from '@/context/LocaleContext';
 import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
 import { useThemeImage } from '@/theme/images';
 import { colors, createThemedStyles, radii, spacing, typography } from '@/theme/tokens';
 
 export default function MoreScreen() {
+  useLocale();
   const wishesEnvelope = useThemeImage('wishesEnvelope');
   const { isDesktop } = useResponsiveLayout();
 
   return (
     <AppScreen wide>
       <View style={[styles.grid, isDesktop && styles.desktopGrid]}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Открыть вопрос дня" onPress={() => router.push('/daily-question')}
+      <Pressable accessibilityRole="button" accessibilityLabel={t("Открыть вопрос дня")} onPress={() => router.push('/daily-question')}
         style={({ pressed }) => [styles.card, isDesktop && styles.desktopCard, pressed && styles.pressed]}>
         <View style={styles.icon}><AppIcon name="chatbubbles-outline" size={24} color={colors.primary} /></View>
-        <View style={styles.copy}><Text style={styles.label}>Вопрос дня</Text><Text style={styles.description}>Один вопрос — два взгляда</Text></View>
+        <View style={styles.copy}><Text style={styles.label}>{t("Вопрос дня")}</Text><Text style={styles.description}>{t("Один вопрос — два взгляда")}</Text></View>
         <AppIcon name="chevron-forward" size={20} color={colors.muted} />
       </Pressable>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Открыть даты"
+        accessibilityLabel={t("Открыть даты")}
         onPress={() => router.push('/(tabs)/dates')}
         style={({ pressed }) => [styles.card, isDesktop && styles.desktopCard, pressed && styles.pressed]}
       >
@@ -31,14 +34,14 @@ export default function MoreScreen() {
           <AppIcon name="calendar-outline" size={24} color={colors.primary} />
         </View>
         <View style={styles.copy}>
-          <Text style={styles.label}>Даты</Text>
-          <Text style={styles.description}>Важные события и годовщины</Text>
+          <Text style={styles.label}>{t("Даты")}</Text>
+          <Text style={styles.description}>{translatePair('Важные события и годовщины', 'Special days and anniversaries')}</Text>
         </View>
         <AppIcon name="chevron-forward" size={20} color={colors.muted} />
       </Pressable>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Открыть напоминания"
+        accessibilityLabel={t("Открыть напоминания")}
         onPress={() => router.push('/reminders')}
         style={({ pressed }) => [styles.card, isDesktop && styles.desktopCard, pressed && styles.pressed]}
       >
@@ -46,14 +49,14 @@ export default function MoreScreen() {
           <AppIcon name="notifications-outline" size={24} color={colors.primary} />
         </View>
         <View style={styles.copy}>
-          <Text style={styles.label}>Напоминания</Text>
-          <Text style={styles.description}>О наших предстоящих датах</Text>
+          <Text style={styles.label}>{t("Напоминания")}</Text>
+          <Text style={styles.description}>{translatePair('О наших предстоящих датах', 'Our upcoming special days')}</Text>
         </View>
         <AppIcon name="chevron-forward" size={20} color={colors.muted} />
       </Pressable>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Открыть желания"
+        accessibilityLabel={t("Открыть желания")}
         onPress={() => router.push('/wishlists')}
         style={({ pressed }) => [styles.card, isDesktop && styles.desktopCard, pressed && styles.pressed]}
       >
@@ -66,8 +69,8 @@ export default function MoreScreen() {
           />
         </View>
         <View style={styles.copy}>
-          <Text style={styles.label}>Желания</Text>
-          <Text style={styles.description}>Наши мечты и планы вместе</Text>
+          <Text style={styles.label}>{t("Желания")}</Text>
+          <Text style={styles.description}>{t("Наши мечты и планы вместе")}</Text>
         </View>
         <AppIcon name="chevron-forward" size={20} color={colors.muted} />
       </Pressable>
@@ -75,15 +78,15 @@ export default function MoreScreen() {
         style={({ pressed }) => [styles.card, isDesktop && styles.desktopCard, pressed && styles.pressed]}
         accessible
         accessibilityRole="button"
-        accessibilityLabel="Статистика"
+        accessibilityLabel={t("Статистика")}
         onPress={() => router.push('/statistics')}
       >
         <View style={styles.icon}>
           <AppIcon name="stats-chart-outline" size={24} color={colors.primary} />
         </View>
         <View style={styles.copy}>
-          <Text style={styles.label}>Статистика</Text>
-          <Text style={styles.description}>Наша история в цифрах</Text>
+          <Text style={styles.label}>{t("Статистика")}</Text>
+          <Text style={styles.description}>{translatePair('Наша история в цифрах', 'Our story in numbers')}</Text>
         </View>
         <AppIcon name="chevron-forward" size={20} color={colors.muted} />
       </Pressable>
@@ -91,21 +94,21 @@ export default function MoreScreen() {
         style={({ pressed }) => [styles.card, isDesktop && styles.desktopCard, pressed && styles.pressed]}
         accessible
         accessibilityRole="button"
-        accessibilityLabel="Заметки"
+        accessibilityLabel={t("Заметки")}
         onPress={() => router.push('/notes')}
       >
         <View style={styles.icon}>
           <NotesIcon />
         </View>
         <View style={styles.copy}>
-          <Text style={styles.label}>Заметки</Text>
-          <Text style={styles.description}>Наши идеи и важные мелочи</Text>
+          <Text style={styles.label}>{t("Заметки")}</Text>
+          <Text style={styles.description}>{translatePair('Наши идеи и важные мелочи', 'Our ideas and little things that matter')}</Text>
         </View>
         <AppIcon name="chevron-forward" size={20} color={colors.muted} />
       </Pressable>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Открыть профиль"
+        accessibilityLabel={t("Открыть профиль")}
         onPress={() => router.push('/profile')}
         style={({ pressed }) => [styles.card, isDesktop && styles.desktopCard, pressed && styles.pressed]}
       >
@@ -113,8 +116,8 @@ export default function MoreScreen() {
           <AppIcon name="person-outline" size={24} color={colors.primary} />
         </View>
         <View style={styles.copy}>
-          <Text style={styles.label}>Профиль</Text>
-          <Text style={styles.description}>Наша пара и настройки</Text>
+          <Text style={styles.label}>{t("Профиль")}</Text>
+          <Text style={styles.description}>{translatePair('Наша пара и настройки', 'Our relationship and settings')}</Text>
         </View>
         <AppIcon name="chevron-forward" size={20} color={colors.muted} />
       </Pressable>

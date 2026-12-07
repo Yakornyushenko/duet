@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import * as Notifications from 'expo-notifications';
 import Constants from 'expo-constants';
 import { Linking, Platform } from 'react-native';
@@ -69,8 +70,8 @@ export async function requestNotificationPermission(): Promise<NotificationPermi
 
 export async function configureReminderChannel(): Promise<void> {
   await Notifications.setNotificationChannelAsync(channelId, {
-    name: 'Важные даты',
-    description: 'Напоминания о важных датах вашей пары',
+    name: t("Важные даты"),
+    description: t("Напоминания о важных датах вашей пары"),
     importance: Notifications.AndroidImportance.HIGH,
     enableVibrate: true,
     vibrationPattern: [0, 250, 180, 250],
@@ -81,8 +82,8 @@ export async function configureReminderChannel(): Promise<void> {
 
 export async function configureWishChannel(): Promise<void> {
   await Notifications.setNotificationChannelAsync(wishChannelId, {
-    name: 'Желания',
-    description: 'Уведомления о новых и изменённых желаниях партнёра',
+    name: t("Желания"),
+    description: t("Уведомления о новых и изменённых желаниях партнёра"),
     importance: Notifications.AndroidImportance.HIGH,
     enableVibrate: true,
     vibrationPattern: [0, 250, 180, 250],
@@ -93,8 +94,8 @@ export async function configureWishChannel(): Promise<void> {
 
 export async function configureDateUpdatesChannel(): Promise<void> {
   await Notifications.setNotificationChannelAsync('date-updates', {
-    name: 'Новые даты',
-    description: 'Уведомления о датах, добавленных партнёром',
+    name: t("Новые даты"),
+    description: t("Уведомления о датах, добавленных партнёром"),
     importance: Notifications.AndroidImportance.HIGH,
     enableVibrate: true,
     vibrationPattern: [0, 250, 180, 250],
@@ -104,8 +105,8 @@ export async function configureDateUpdatesChannel(): Promise<void> {
 
 export async function configureQuestionChannel(): Promise<void> {
   await Notifications.setNotificationChannelAsync('daily-questions', {
-    name: 'Вопрос дня',
-    description: 'Ежедневный вопрос для вашей пары',
+    name: t("Вопрос дня"),
+    description: t("Ежедневный вопрос для вашей пары"),
     importance: Notifications.AndroidImportance.HIGH,
     enableVibrate: true,
     lightColor: '#E85D75',
@@ -223,7 +224,7 @@ export async function getExpoPushToken(devicePushToken?: Notifications.DevicePus
     // Android native builds need FCM (google-services.json + EAS credentials).
     // Local date reminders still work without a push token.
     console.warn(
-      'Push-токен недоступен: для Android нужен FCM, для iOS — APNs.',
+      t("Push-токен недоступен: для Android нужен FCM, для iOS — APNs."),
       error instanceof Error ? error.message : error,
     );
     return null;

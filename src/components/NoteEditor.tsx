@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t, isEnglish, translatePair } from '@/i18n';
 import { AppIcon } from '@/components/AppIcon';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -17,6 +19,7 @@ import { colors, createThemedStyles, radii, spacing, typography } from '@/theme/
 type Props = { initial: Note; remote?: Note; onSaved: (note: Note) => void; onClose: () => void };
 
 export function NoteEditor({ initial, remote, onSaved, onClose }: Props) {
+  useLocale();
   const { user } = useApp();
   const { showDialog } = useDialog();
   const [draft, setDraft] = useState(initial);
@@ -53,11 +56,11 @@ export function NoteEditor({ initial, remote, onSaved, onClose }: Props) {
           setDraft(recovered);
           if (recovered.version !== initial.version) {
             blocked.current = true; setConflict(true);
-            setError('Найден ваш черновик, но общая заметка уже изменилась. Сохраните черновик отдельной копией или загрузите общую версию.');
+            setError(t("Найден ваш черновик, но общая заметка уже изменилась. Сохраните черновик отдельной копией или загрузите общую версию."));
           }
         }
       }
-    }).catch(() => { if (alive.current) setError('Не удалось восстановить локальный черновик.'); })
+    }).catch(() => { if (alive.current) setError(t("Не удалось восстановить локальный черновик.")); })
       .finally(() => { if (alive.current) setReady(true); });
     return () => { alive.current = false; };
   }, [backupKey, initial, trashView]);
@@ -97,8 +100,8 @@ export function NoteEditor({ initial, remote, onSaved, onClose }: Props) {
           const isConflict = (failure as { code?: string }).code === '40001';
           setConflict(isConflict);
           setError(isConflict
-            ? 'Партнёр уже изменил эту заметку. Ваш текст не перезаписан: сохраните его копией или загрузите общую версию.'
-            : 'Изменения пока не отправлены. Проверьте интернет и повторите сохранение.');
+            ? t("Партнёр уже изменил эту заметку. Ваш текст не перезаписан: сохраните его копией или загрузите общую версию.")
+            : t("Изменения пока не отправлены. Проверьте интернет и повторите сохранение."));
         }
         return false;
       } finally { if (alive.current) setSaving(false); }
@@ -125,7 +128,7 @@ export function NoteEditor({ initial, remote, onSaved, onClose }: Props) {
       }
       onClose();
     } catch {
-      setError('Не удалось сохранить черновик на устройстве. Скопируйте текст перед закрытием.');
+      setError(t("Не удалось сохранить черновик на устройстве. Скопируйте текст перед закрытием."));
     }
   };
 
@@ -133,10 +136,10 @@ export function NoteEditor({ initial, remote, onSaved, onClose }: Props) {
     if (saving || pending.current) return;
     if (trashView || !ready) { onClose(); return; }
     if (!dirty) { onClose(); return; }
-    showDialog({ title: 'Выйти без сохранения?',
-      message: 'Изменения не сохранятся. Чтобы сохранить заметку, вернитесь к ней и нажмите «Сохранить».',
-      actions: [{ label: 'Продолжить редактирование', variant: 'ghost' },
-        { label: 'Выйти без сохранения', variant: 'danger', onPress: async () => {
+    showDialog({ title: t("Выйти без сохранения?"),
+      message: t("Изменения не сохранятся. Чтобы сохранить заметку, вернитесь к ней и нажмите «Сохранить»."),
+      actions: [{ label: t("Продолжить редактирование"), variant: 'ghost' },
+        { label: t("Выйти без сохранения"), variant: 'danger', onPress: async () => {
           await AsyncStorage.removeItem(backupKey);
           onClose();
         } }],
@@ -151,7 +154,7 @@ export function NoteEditor({ initial, remote, onSaved, onClose }: Props) {
       onSaved(result);
       onClose();
     } catch {
-      setError('Не удалось восстановить заметку. Возможно, партнёр уже изменил её. Вернитесь в список и попробуйте снова.');
+      setError(t("Не удалось восстановить заметку. Возможно, партнёр уже изменил её. Вернитесь в список и попробуйте снова."));
     } finally { if (alive.current) setSaving(false); }
   };
 
@@ -160,11 +163,11 @@ export function NoteEditor({ initial, remote, onSaved, onClose }: Props) {
     setSaving(true);
     try {
       const result = await saveNote({ ...current.current, id: '', version: 0, deleted_at: null,
-        title: `${current.current.title || 'Без названия'} — копия`.slice(0, 120) });
+        title: `${current.current.title || t("Без названия")}${translatePair(" — копия", " — copy")}`.slice(0, 120) });
       await storageQueue.current.catch(() => {});
       await AsyncStorage.removeItem(backupKey);
       onSaved(result); onClose();
-    } catch { setError('Не удалось сохранить копию. Ваш текст остаётся здесь — попробуйте ещё раз.'); }
+    } catch { setError(t("Не удалось сохранить копию. Ваш текст остаётся здесь — попробуйте ещё раз.")); }
     finally { if (alive.current) setSaving(false); }
   };
 
@@ -177,7 +180,7 @@ export function NoteEditor({ initial, remote, onSaved, onClose }: Props) {
       onSaved(result);
       onClose();
     } catch {
-      setError('Не удалось переместить заметку в корзину. Попробуйте ещё раз.');
+      setError(t("Не удалось переместить заметку в корзину. Попробуйте ещё раз."));
     } finally {
       if (alive.current) setSaving(false);
     }
@@ -187,12 +190,12 @@ export function NoteEditor({ initial, remote, onSaved, onClose }: Props) {
     <Modal visible animationType="slide" onRequestClose={() => void close()}>
       <AppScreen>
         <View style={styles.header}>
-          <BackButton accessibilityLabel="Закрыть заметку" onPress={() => void close()} />
-          <Text style={styles.status}>{trashView ? 'Заметка в корзине' : !ready ? 'Загрузка…' : saving ? 'Сохраняем…' : error ? 'Не синхронизировано' : dirty ? 'Есть изменения' : 'Сохранено'}</Text>
+          <BackButton accessibilityLabel={t("Закрыть заметку")} onPress={() => void close()} />
+          <Text style={styles.status}>{trashView ? t("Заметка в корзине") : !ready ? t("Загрузка…") : saving ? t("Сохраняем…") : error ? t("Не синхронизировано") : dirty ? t("Есть изменения") : t("Сохранено")}</Text>
           {!trashView ? <Pressable
             disabled={!ready || saving || conflict}
             accessibilityRole="button"
-            accessibilityLabel={draft.pinned ? 'Открепить заметку' : 'Закрепить заметку'}
+            accessibilityLabel={draft.pinned ? t("Открепить заметку") : t("Закрепить заметку")}
             accessibilityState={{ disabled: !ready || saving || conflict, selected: draft.pinned }}
             onPress={() => change({ pinned: !draft.pinned })}
             style={({ pressed }) => [styles.icon, (!ready || saving || conflict) && styles.disabled, pressed && styles.pressed]}
@@ -202,13 +205,13 @@ export function NoteEditor({ initial, remote, onSaved, onClose }: Props) {
           {!trashView && saved.current.id ? <Pressable
             disabled={!ready || saving || conflict}
             accessibilityRole="button"
-            accessibilityLabel="Переместить заметку в корзину"
+            accessibilityLabel={t("Переместить заметку в корзину")}
             onPress={() => showDialog({
-              title: 'Переместить в корзину?',
-              message: 'Сохранённая версия заметки исчезнет из общего списка у вас обоих. Несохранённые изменения будут потеряны. Заметку можно будет восстановить.',
+              title: t("Переместить в корзину?"),
+              message: t("Сохранённая версия заметки исчезнет из общего списка у вас обоих. Несохранённые изменения будут потеряны. Заметку можно будет восстановить."),
               actions: [
-                { label: 'В корзину', variant: 'danger', onPress: () => void moveToTrash() },
-                { label: 'Отмена', variant: 'ghost' },
+                { label: t("В корзину"), variant: 'danger', onPress: () => void moveToTrash() },
+                { label: t("Отмена"), variant: 'ghost' },
               ],
             })}
             style={styles.icon}
@@ -216,25 +219,25 @@ export function NoteEditor({ initial, remote, onSaved, onClose }: Props) {
             <AppIcon name="trash-outline" size={23} color={colors.danger} />
           </Pressable> : null}
         </View>
-        {trashView && <Text style={styles.trashHint}>Здесь можно посмотреть удалённую заметку. Чтобы изменить её, сначала восстановите.</Text>}
+        {trashView && <Text style={styles.trashHint}>{t("Здесь можно посмотреть удалённую заметку. Чтобы изменить её, сначала восстановите.")}</Text>}
         {trashView && error ? <Text style={styles.error}>{error}</Text> : null}
         {!trashView && error ? <View style={styles.notice}>
           <Text style={styles.error}>{error}</Text>
-          {!conflict && <AppButton label="Повторить сохранение" variant="ghost" disabled={saving} onPress={() => { blocked.current = false; void flush(); }} />}
+          {!conflict && <AppButton label={t("Повторить сохранение")} variant="ghost" disabled={saving} onPress={() => { blocked.current = false; void flush(); }} />}
           {conflict && <>
-            <AppButton label="Сохранить мой вариант копией" loading={saving} onPress={() => void copy()} />
-            <AppButton label="Загрузить общую версию" variant="ghost" onPress={() => showDialog({
-              title: 'Заменить ваш черновик?', message: 'Несохранённые изменения будут заменены общей версией заметки.',
-              actions: [{ label: 'Заменить', onPress: () => {
+            <AppButton label={t("Сохранить мой вариант копией")} loading={saving} onPress={() => void copy()} />
+            <AppButton label={t("Загрузить общую версию")} variant="ghost" onPress={() => showDialog({
+              title: t("Заменить ваш черновик?"), message: t("Несохранённые изменения будут заменены общей версией заметки."),
+              actions: [{ label: t("Заменить"), onPress: () => {
                 if (!remote) return;
                 saved.current = remote; current.current = remote; setDraft(remote);
                 blocked.current = false; setConflict(false); setError('');
-              } }, { label: 'Отмена', variant: 'ghost' }],
+              } }, { label: t("Отмена"), variant: 'ghost' }],
             })} />
           </>}
-          <AppButton label="Закрыть и оставить черновик" variant="ghost" disabled={saving} onPress={() => void persistAndClose()} />
+          <AppButton label={t("Закрыть и оставить черновик")} variant="ghost" disabled={saving} onPress={() => void persistAndClose()} />
         </View> : null}
-        <AppInput label="Название" placeholder="Без названия" value={draft.title} maxLength={120} editable={ready && !saving && !trashView && !draft.deleted_at} onChangeText={(title) => change({ title })} />
+        <AppInput label={t("Название")} placeholder={t("Без названия")} value={draft.title} maxLength={120} editable={ready && !saving && !trashView && !draft.deleted_at} onChangeText={(title) => change({ title })} />
         <EntityIconPicker
           kind="note"
           value={draft.icon}
@@ -242,21 +245,21 @@ export function NoteEditor({ initial, remote, onSaved, onClose }: Props) {
           onChange={(icon) => change({ icon })}
         />
         <View style={styles.content}>
-          {draft.kind === 'text' ? <AppInput label="" accessibilityLabel="Текст заметки" placeholder="Что хочется записать?" multiline textAlignVertical="top" style={styles.body}
+          {draft.kind === 'text' ? <AppInput label="" accessibilityLabel={t("Текст заметки")} placeholder={t("Что хочется записать?")} multiline textAlignVertical="top" style={styles.body}
             value={draft.body} maxLength={20000} editable={ready && !saving && !trashView && !draft.deleted_at} onChangeText={(body) => change({ body })} /> : <>
             {draft.items.map((item) => <View key={item.id} style={styles.row}>
-              <Pressable disabled={!ready || saving || trashView || !!draft.deleted_at} accessibilityRole="checkbox" accessibilityState={{ checked: item.done }} accessibilityLabel={item.text || 'Пункт списка'}
+              <Pressable disabled={!ready || saving || trashView || !!draft.deleted_at} accessibilityRole="checkbox" accessibilityState={{ checked: item.done }} accessibilityLabel={item.text || t("Пункт списка")}
                 onPress={() => change({ items: draft.items.map((entry) => entry.id === item.id ? { ...entry, done: !entry.done } : entry) })} style={styles.check}>
                 <AppIcon name={item.done ? 'checkbox' : 'square-outline'} size={25} color={colors.primary} />
               </Pressable>
-              <View style={styles.itemInput}><AppInput label="" accessibilityLabel="Текст пункта" placeholder="Новый пункт" value={item.text} maxLength={500}
+              <View style={styles.itemInput}><AppInput label="" accessibilityLabel={t("Текст пункта")} placeholder={t("Новый пункт")} value={item.text} maxLength={500}
                 autoFocus={item.id === focusedItemId}
                 editable={ready && !saving && !trashView && !draft.deleted_at} style={item.done ? styles.done : undefined}
                 onChangeText={(text) => change({ items: draft.items.map((entry) => entry.id === item.id ? { ...entry, text } : entry) })} /></View>
-              {!trashView && !draft.deleted_at && <Pressable disabled={saving} accessibilityRole="button" accessibilityLabel="Удалить пункт" style={styles.check}
+              {!trashView && !draft.deleted_at && <Pressable disabled={saving} accessibilityRole="button" accessibilityLabel={t("Удалить пункт")} style={styles.check}
                 onPress={() => change({ items: draft.items.filter((entry) => entry.id !== item.id) })}><AppIcon name="close" size={20} color={colors.muted} /></Pressable>}
             </View>)}
-            {!trashView && !draft.deleted_at && draft.items.length < 100 && <AppButton label="Добавить пункт" variant="ghost" disabled={!ready || saving} onPress={() => {
+            {!trashView && !draft.deleted_at && draft.items.length < 100 && <AppButton label={t("Добавить пункт")} variant="ghost" disabled={!ready || saving} onPress={() => {
               const item = { id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, text: '', done: false };
               setFocusedItemId(item.id);
               change({ items: [...draft.items, item] });
@@ -264,10 +267,10 @@ export function NoteEditor({ initial, remote, onSaved, onClose }: Props) {
           </>}
         </View>
         {trashView || draft.deleted_at ? <View style={styles.footer}>
-          <AppButton label="Восстановить заметку" disabled={!ready || saving || conflict} onPress={() => void restore()} />
+          <AppButton label={t("Восстановить заметку")} disabled={!ready || saving || conflict} onPress={() => void restore()} />
         </View> : <View style={styles.footer}>
           <AppButton
-            label="Сохранить"
+            label={t("Сохранить")}
             loading={saving}
             disabled={!ready || conflict || (!dirty && !error)}
             onPress={() => {

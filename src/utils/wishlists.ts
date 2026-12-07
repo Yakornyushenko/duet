@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import { AppUser, Couple } from '@/types/domain';
 
 const wishlists = [
@@ -18,8 +19,8 @@ export function getWishlists(user: AppUser | null, couple: Couple | null) {
   return wishlists.filter((list) => couple?.partnerName || list.value === 'together'
     || (list.value === 'creator') === isCreator).map((list) => ({
     ...list,
-    label: list.value === 'together' ? list.label
-      : (list.value === 'creator') === isCreator ? (couple?.partnerName ? user?.displayName ?? 'Мои' : 'Мои')
-        : couple?.partnerName ?? 'Партнёр',
+    label: list.value === 'together' ? t(list.label)
+      : (list.value === 'creator') === isCreator ? (couple?.partnerName ? user?.displayName ?? t("Мои") : t("Мои"))
+        : couple?.partnerName ?? t("Партнёр"),
   }));
 }

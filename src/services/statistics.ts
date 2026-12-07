@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import { dataCacheKey, loadWithCache } from '@/lib/dataCache';
 import { supabase } from '@/lib/supabase';
 import type { DateCompletion } from '@/services/dateCompletions';
@@ -11,7 +12,7 @@ export type StatisticsData = {
 
 // Fetch only the fields needed for counts, including every page rather than silently truncating at 1000.
 async function readStatisticsRows<T>(table: string, columns: string, coupleId: string, signal: AbortSignal): Promise<T[]> {
-  if (!supabase) throw new Error('Supabase не настроен');
+  if (!supabase) throw new Error(t("Supabase не настроен"));
   const rows: T[] = [];
   for (let offset = 0; ; offset += 500) {
     const { data, error } = await supabase.from(table).select(columns).eq('couple_id', coupleId)

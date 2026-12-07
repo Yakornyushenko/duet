@@ -2,6 +2,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const ts = require('typescript');
+const { normalizeLocalizedSource } = require('./helpers/source.cjs');
+const { createI18nStub } = require('./helpers/i18n.cjs');
 
 const exportsObject = {};
 vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/utils/calendar.ts', 'utf8'), {
@@ -35,10 +37,15 @@ assert.equal(eventOccursOnDate(yearly, new Date(2030, 9, 17, 12)), true);
 assert.equal(eventOccursOnDate(oneTime, new Date(2026, 9, 17, 12)), true);
 assert.equal(eventOccursOnDate(oneTime, new Date(2027, 9, 17, 12)), false);
 
-const tabs = fs.readFileSync('app/(tabs)/_layout.tsx', 'utf8');
+const tabs = normalizeLocalizedSource(fs.readFileSync('app/(tabs)/_layout.tsx', 'utf8'));
 const more = fs.readFileSync('app/(tabs)/more.tsx', 'utf8');
-const calendarScreen = fs.readFileSync('app/(tabs)/calendar.tsx', 'utf8');
-const dateForm = fs.readFileSync('app/date-form.tsx', 'utf8');
+const calendarScreen = normalizeLocalizedSource(fs.readFileSync('app/(tabs)/calendar.tsx', 'utf8'));
+const dateForm = normalizeLocalizedSource(fs.readFileSync('app/date-form.tsx', 'utf8'));
+const locale = createI18nStub();
+assert.match(fs.readFileSync('app/(tabs)/_layout.tsx', 'utf8'), /title: t\("Календарь"\)/);
+assert.equal(locale.t('Открыть дату'), 'Открыть дату');
+locale.setTranslationLanguage('en');
+assert.equal(locale.t('Открыть дату'), 'Open date');
 assert.match(tabs, /name="dates"[\s\S]*href: null/);
 assert.match(tabs, /name="calendar"[\s\S]*title: 'Календарь'/);
 assert.ok(more.indexOf('Открыть вопрос дня') < more.indexOf('Открыть даты'));

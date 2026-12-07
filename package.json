@@ -10,6 +10,7 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.cjs && node scripts/check-translation-keys.cjs && node scripts/audit-translations.cjs",
     "export:web": "expo export --platform web",
     "admin:delete-account": "node scripts/delete-account-by-email.mjs"
   },

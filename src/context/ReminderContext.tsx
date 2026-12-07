@@ -1,10 +1,12 @@
+import { t } from '@/i18n';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Href, router } from 'expo-router';
+import { router } from 'expo-router';
 import { AppState, Platform } from 'react-native';
 import { createContext, PropsWithChildren, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useApp } from '@/context/AppContext';
 import { DailyQuestionState, questionRequest } from '@/services/dailyQuestions';
+import { useLocale } from '@/context/LocaleContext';
 import {
   addNotificationResponseListener,
   addPushTokenListener,
@@ -50,10 +52,14 @@ function getStorageKey(userId: string): string {
 }
 
 export function ReminderProvider({ children }: PropsWithChildren) {
-  const { user, couple, events } = useApp();
+  const { language } = useLocale();
+  const { user, couple, events, initializing: appInitializing } = useApp();
   const [preferences, setPreferences] = useState<ReminderPreferences>(defaultReminderPreferences);
   const preferencesRef = useRef(defaultReminderPreferences);
   const syncQueueRef = useRef(Promise.resolve());
+  const pendingOpenTarget = useRef<{ type: 'event' | 'wish' | 'question'; id: string } | null>(null);
+  const lastOpenedTarget = useRef<{ key: string; at: number } | null>(null);
+  const [openTargetRevision, setOpenTargetRevision] = useState(0);
   const [permissionStatus, setPermissionStatus] = useState<ReminderPermissionStatus>('undetermined');
   const [initializing, setInitializing] = useState(true);
 
@@ -115,7 +121,7 @@ export function ReminderProvider({ children }: PropsWithChildren) {
           await refreshPermissionStatus();
         }
       } catch (error) {
-        console.error('Не удалось загрузить настройки напоминаний', error);
+        console.error(t("Не удалось загрузить настройки напоминаний"), error);
         if (active) {
           preferencesRef.current = defaultReminderPreferences;
           setPreferences(defaultReminderPreferences);
@@ -153,39 +159,58 @@ export function ReminderProvider({ children }: PropsWithChildren) {
     syncQueueRef.current = syncQueueRef.current
       .then(() => syncScheduledReminders(events, preferences))
       .catch((error) => {
-        console.error('Не удалось обновить напоминания', error);
+        console.error(t("Не удалось обновить напоминания"), error);
       });
-  }, [events, initializing, preferences]);
+  }, [events, initializing, preferences, language]);
+
+  useEffect(() => {
+    if (Platform.OS === 'web') return;
+    void Promise.all([
+      configureWishChannel(),
+      configureDateUpdatesChannel(),
+      configureQuestionChannel(),
+    ]).catch((error) => console.warn('Could not configure notification channels:', error));
+  }, [language]);
 
   useEffect(() => {
     if (Platform.OS === 'web') {
       return;
     }
 
-    const openTarget = (target: { type: 'event' | 'wish' | 'question'; id: string }) => {
-      if (target.type === 'question') {
-        router.push({ pathname: '/daily-question', params: { id: target.id } });
-        return;
-      }
-      if (target.type === 'wish') {
-        router.push(`/wish?id=${target.id}` as Href);
-        return;
-      }
-      router.push({ pathname: '/date', params: { id: target.id } });
+    const queueTarget = (target: { type: 'event' | 'wish' | 'question'; id: string }) => {
+      pendingOpenTarget.current = target;
+      setOpenTargetRevision((revision) => revision + 1);
     };
 
     let active = true;
-    const subscription = addNotificationResponseListener(openTarget);
+    const subscription = addNotificationResponseListener(queueTarget);
     void getLastNotificationResponseTarget().then((target) => {
       if (active && target) {
-        openTarget(target);
+        queueTarget(target);
       }
-    });
+    }).catch((error) => console.warn('Could not read notification response:', error));
     return () => {
       active = false;
       subscription.remove();
     };
   }, []);
+
+  useEffect(() => {
+    const target = pendingOpenTarget.current;
+    if (!target || appInitializing || !user || !couple) return;
+    pendingOpenTarget.current = null;
+    const key = `${target.type}:${target.id}`;
+    const previous = lastOpenedTarget.current;
+    if (previous?.key === key && Date.now() - previous.at < 1500) return;
+    lastOpenedTarget.current = { key, at: Date.now() };
+    if (target.type === 'question') {
+      router.push({ pathname: '/daily-question', params: { id: target.id } });
+    } else if (target.type === 'wish') {
+      router.push({ pathname: '/wish', params: { id: target.id, fromNotification: '1' } });
+    } else {
+      router.push({ pathname: '/date', params: { id: target.id } });
+    }
+  }, [appInitializing, couple?.id, openTargetRevision, user?.id]);
 
   useEffect(() => {
     if (Platform.OS === 'web' || !user) {
@@ -194,9 +219,6 @@ export function ReminderProvider({ children }: PropsWithChildren) {
 
     let active = true;
     const register = async () => {
-      await configureWishChannel().catch(() => undefined);
-      await configureDateUpdatesChannel().catch(() => undefined);
-      await configureQuestionChannel().catch(() => undefined);
       const permission = await getNotificationPermission();
       if (!active || !permission.granted) {
         return;
@@ -208,15 +230,15 @@ export function ReminderProvider({ children }: PropsWithChildren) {
       try {
         await registerWishPushDevice(token);
       } catch (error) {
-        console.warn('Не удалось зарегистрировать устройство для желаний', error);
+        console.warn(t("Не удалось зарегистрировать устройство для желаний"), error);
       }
     };
 
     // Register immediately, then keep the device token in sync when it rotates.
-    void register().catch((error) => console.warn('Не удалось подготовить push-уведомления', error));
+    void register().catch((error) => console.warn(t("Не удалось подготовить push-уведомления"), error));
     const tokenSubscription = addPushTokenListener((token) => {
       void registerWishPushDevice(token).catch((error) => {
-        console.warn('Не удалось обновить push-токен для желаний', error);
+        console.warn(t("Не удалось обновить push-токен для желаний"), error);
       });
     });
 
@@ -276,7 +298,7 @@ export function ReminderProvider({ children }: PropsWithChildren) {
 export function useReminders() {
   const context = useContext(ReminderContext);
   if (!context) {
-    throw new Error('useReminders должен использоваться внутри ReminderProvider');
+    throw new Error(t("useReminders должен использоваться внутри ReminderProvider"));
   }
   return context;
 }

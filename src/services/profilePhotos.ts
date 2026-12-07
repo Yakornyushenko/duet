@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import { fetchWithTimeout } from '@/lib/network';
 import { supabase } from '@/lib/supabase';
 
@@ -5,7 +6,7 @@ const bucket = 'profile-photos';
 
 function getClient() {
   if (!supabase) {
-    throw new Error('Supabase не настроен');
+    throw new Error(t("Supabase не настроен"));
   }
   return supabase;
 }
@@ -24,7 +25,7 @@ export async function pickAndUploadProfilePhoto(userId: string): Promise<string 
   const ImagePicker = await import('expo-image-picker');
   const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
   if (!permission.granted) {
-    throw new Error('Разрешите доступ к фотографиям в настройках телефона.');
+    throw new Error(t("Разрешите доступ к фотографиям в настройках телефона."));
   }
 
   const result = await ImagePicker.launchImageLibraryAsync({
