@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t } from '@/i18n';
 import * as Haptics from 'expo-haptics';
 
 import { AppDatePicker } from '@/components/AppDatePicker';
@@ -11,6 +13,7 @@ type RelationshipDateEditorProps = {
 };
 
 export function RelationshipDateEditor({ visible, onClose }: RelationshipDateEditorProps) {
+  useLocale();
   const { couple, updateRelationshipDate } = useApp();
   const { showDialog } = useDialog();
 
@@ -28,8 +31,8 @@ export function RelationshipDateEditor({ visible, onClose }: RelationshipDateEdi
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     } catch (error) {
       showDialog({
-        title: 'Не получилось изменить дату',
-        message: error instanceof Error ? error.message : 'Попробуйте ещё раз.',
+        title: t("Не получилось изменить дату"),
+        message: error instanceof Error ? error.message : t("Попробуйте ещё раз."),
         tone: 'danger',
       });
     }
@@ -39,7 +42,7 @@ export function RelationshipDateEditor({ visible, onClose }: RelationshipDateEdi
     <AppDatePicker
       visible={visible}
       value={couple.relationshipStartedAt ?? toDateOnly(new Date())}
-      title="Дата начала отношений"
+      title={t("Дата начала отношений")}
       maximumDate={toDateOnly(new Date())}
       onSelect={(relationshipDate) => void saveRelationshipDate(relationshipDate)}
       onClose={onClose}

@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import { dataCacheKey, loadWithCache, updateCachedData } from '@/lib/dataCache';
 import { supabase } from '@/lib/supabase';
 
@@ -7,7 +8,7 @@ const completionsCacheKey = (eventId: string) => dataCacheKey('date-completions'
 
 export async function listDateCompletions(eventId: string, signal: AbortSignal): Promise<DateCompletion[]> {
   return loadWithCache(completionsCacheKey(eventId), async () => {
-    if (!supabase) throw new Error('Supabase не настроен');
+    if (!supabase) throw new Error(t("Supabase не настроен"));
     const { data, error } = await supabase.from('date_completions').select('id,event_id,happened_on')
       .eq('event_id', eventId).order('happened_on', { ascending: false }).abortSignal(signal);
     if (error) throw error;
@@ -16,7 +17,7 @@ export async function listDateCompletions(eventId: string, signal: AbortSignal):
 }
 
 export async function setDateCompletion(eventId: string, date: string, complete: boolean) {
-  if (!supabase) throw new Error('Supabase не настроен');
+  if (!supabase) throw new Error(t("Supabase не настроен"));
   const { error } = await supabase.rpc('set_date_completion', { p_event_id: eventId, p_date: date, p_complete: complete });
   if (error) throw error;
   await updateCachedData<DateCompletion[]>(completionsCacheKey(eventId), (current) => {

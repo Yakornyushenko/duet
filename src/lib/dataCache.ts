@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const cachePrefix = 'duet:data:v1:';
@@ -17,7 +18,7 @@ export async function readCachedData<T>(key: string): Promise<T | undefined> {
     if (!raw) return undefined;
     return (JSON.parse(raw) as CacheEnvelope<T>).data;
   } catch (error) {
-    console.warn('Не удалось прочитать сохранённые данные', error);
+    console.warn(t("Не удалось прочитать сохранённые данные"), error);
     return undefined;
   }
 }
@@ -27,7 +28,7 @@ export async function writeCachedData<T>(key: string, data: T): Promise<void> {
     const envelope: CacheEnvelope<T> = { savedAt: new Date().toISOString(), data };
     await AsyncStorage.setItem(key, JSON.stringify(envelope));
   } catch (error) {
-    console.warn('Не удалось сохранить резервную копию данных', error);
+    console.warn(t("Не удалось сохранить резервную копию данных"), error);
   }
 }
 
@@ -38,7 +39,7 @@ export async function updateCachedData<T>(key: string, update: (current: T) => T
 
 export async function removeCachedData(key: string): Promise<void> {
   await AsyncStorage.removeItem(key).catch((error) => {
-    console.warn('Не удалось удалить сохранённые данные', error);
+    console.warn(t("Не удалось удалить сохранённые данные"), error);
   });
 }
 
@@ -47,7 +48,7 @@ export async function clearDataCache(): Promise<void> {
     const keys = (await AsyncStorage.getAllKeys()).filter((key) => key.startsWith(cachePrefix));
     if (keys.length) await AsyncStorage.multiRemove(keys);
   } catch (error) {
-    console.warn('Не удалось очистить сохранённые данные', error);
+    console.warn(t("Не удалось очистить сохранённые данные"), error);
   }
 }
 
@@ -95,7 +96,7 @@ export async function loadWithCache<T>(
     if (!canUseCachedData(error, signal)) throw error;
     const cached = await readCachedData<T>(key);
     if (cached === undefined) throw error;
-    console.warn('Не удалось обновить данные, используются сохранённые данные', error);
+    console.warn(t("Не удалось обновить данные, используются сохранённые данные"), error);
     return cached;
   }
 }

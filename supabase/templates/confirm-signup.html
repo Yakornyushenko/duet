@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="ru">
+<html lang="{{ if eq .Data.language "en" }}en{{ else }}ru{{ end }}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
     <meta name="supported-color-schemes" content="light" />
-    <title>Подтвердите почту — Duet</title>
+    <title>{{ if eq .Data.language "en" }}Confirm your email — Duet{{ else }}Подтвердите почту — Duet{{ end }}</title>
   </head>
   <body style="margin: 0; padding: 0; background: #fff8f3; color: #201a1b;">
     <div
       style="display: none; max-height: 0; overflow: hidden; opacity: 0; color: transparent;"
     >
-      Остался один шаг: подтвердите почту, чтобы начать пользоваться Duet.
+      {{ if eq .Data.language "en" }}One more step: confirm your email to start using Duet.{{ else }}Остался один шаг: подтвердите почту, чтобы начать пользоваться Duet.{{ end }}
     </div>
 
     <table
@@ -76,7 +76,7 @@
                       align="center"
                       style="padding-top: 24px; font-family: Arial, Helvetica, sans-serif; font-size: 30px; line-height: 37px; font-weight: 700; letter-spacing: -0.5px; color: #201a1b;"
                     >
-                      Подтвердите почту
+                      {{ if eq .Data.language "en" }}Confirm your email{{ else }}Подтвердите почту{{ end }}
                     </td>
                   </tr>
                   <tr>
@@ -84,8 +84,9 @@
                       align="center"
                       style="padding-top: 14px; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 24px; color: #73686b;"
                     >
-                      Нажмите кнопку ниже, чтобы завершить регистрацию и начать пользоваться Duet.
-                      Если вы запрашивали письмо несколько раз, используйте самое новое.
+                      {{ if eq .Data.language "en" }}Tap the button below to complete your registration and start using Duet.
+                      If you requested this email more than once, use the most recent one.{{ else }}Нажмите кнопку ниже, чтобы завершить регистрацию и начать пользоваться Duet.
+                      Если вы запрашивали письмо несколько раз, используйте самое новое.{{ end }}
                     </td>
                   </tr>
                   <tr>
@@ -93,7 +94,7 @@
                       <a
                         href="{{ .ConfirmationURL }}"
                         style="display: inline-block; padding: 15px 28px; border-radius: 16px; background: #e85d75; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 20px; font-weight: 700; color: #ffffff; text-decoration: none;"
-                      >Подтвердить почту</a>
+                      >{{ if eq .Data.language "en" }}Confirm email{{ else }}Подтвердить почту{{ end }}</a>
                     </td>
                   </tr>
                   <tr>
@@ -101,7 +102,7 @@
                       align="center"
                       style="padding-top: 28px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 19px; color: #73686b;"
                     >
-                      Если кнопка не работает, скопируйте эту ссылку в браузер:
+                      {{ if eq .Data.language "en" }}If the button does not work, copy this link into your browser:{{ else }}Если кнопка не работает, скопируйте эту ссылку в браузер:{{ end }}
                     </td>
                   </tr>
                   <tr>
@@ -124,7 +125,7 @@
                       align="center"
                       style="padding-top: 20px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 19px; color: #73686b;"
                     >
-                      Если вы не регистрировались в Duet, просто проигнорируйте это письмо.
+                      {{ if eq .Data.language "en" }}If you did not sign up for Duet, you can ignore this email.{{ else }}Если вы не регистрировались в Duet, просто проигнорируйте это письмо.{{ end }}
                     </td>
                   </tr>
                 </table>
@@ -136,7 +137,7 @@
                 align="center"
                 style="padding: 22px 16px 0; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 18px; color: #73686b;"
               >
-                Duet · пространство для ваших совместных планов
+                Duet · {{ if eq .Data.language "en" }}a space for your plans together{{ else }}пространство для ваших совместных планов{{ end }}
               </td>
             </tr>
           </table>

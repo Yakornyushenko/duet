@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const ts = require('typescript');
+const { createI18nStub } = require('./helpers/i18n.cjs');
 
 const storage = new Map();
 const AsyncStorage = {
@@ -23,6 +24,7 @@ vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/lib/dataCache.ts', 'u
   JSON,
   encodeURIComponent,
   require(name) {
+    if (name === '@/i18n') return createI18nStub();
     if (name === '@react-native-async-storage/async-storage') return AsyncStorage;
     throw new Error('Unexpected import: ' + name);
   },

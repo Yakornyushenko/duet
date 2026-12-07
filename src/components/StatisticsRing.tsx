@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t, isEnglish, translatePair } from '@/i18n';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
@@ -48,6 +50,7 @@ function ringPath(start: number, end: number) {
 }
 
 export function StatisticsRing({ segments }: { segments: Segment[] }) {
+  useLocale();
   const [selection, setSelection] = useState<number | null>(null);
   const [ringSize, setRingSize] = useState(300);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -63,7 +66,7 @@ export function StatisticsRing({ segments }: { segments: Segment[] }) {
   let cursor = -Math.PI / 2;
 
   return <View style={styles.card}>
-    <Text style={styles.title}>Моменты вместе</Text>
+    <Text style={styles.title}>{t("Моменты вместе")}</Text>
     <Pressable style={styles.ring} accessible={false}
       onLayout={(event) => setRingSize(event.nativeEvent.layout.width)}
       onPress={(event) => {
@@ -87,15 +90,15 @@ export function StatisticsRing({ segments }: { segments: Segment[] }) {
         })}
       </View>
       <Pressable style={styles.center} accessibilityRole="button" accessibilityLiveRegion="polite"
-        accessibilityLabel={`${selected === null ? 'Моментов вместе' : segments[selected].label}: ${selected === null ? total : segments[selected].count}. Показать общий итог`}
+        accessibilityLabel={`${selected === null ? t("Моментов вместе") : segments[selected].label}: ${selected === null ? total : segments[selected].count}. ${translatePair("Показать общий итог", "Show total")}`}
         onPress={() => setSelection(null)}>
         <View pointerEvents="none" style={styles.centerContent}>
           <Text style={styles.number}>{selected === null ? total : segments[selected].count}</Text>
-          <Text style={styles.centerLabel} numberOfLines={3}>{selected === null ? 'Моментов вместе' : segments[selected].label}</Text>
+          <Text style={styles.centerLabel} numberOfLines={3}>{selected === null ? t("Моментов вместе") : segments[selected].label}</Text>
         </View>
       </Pressable>
     </Pressable>
-    {total === 0 && <Text style={styles.empty}>В этом периоде пока нет завершённых событий и желаний.</Text>}
+    {total === 0 && <Text style={styles.empty}>{t("В этом периоде пока нет завершённых событий и желаний.")}</Text>}
     <View style={styles.legend}>
       {segments.map((segment, index) => <Pressable key={segment.label + index} accessibilityRole="button"
         accessibilityLabel={`${segment.label}: ${segment.count}`} accessibilityState={{ selected: selected === index, disabled: segment.count === 0 }}

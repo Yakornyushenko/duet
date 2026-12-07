@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t, localizedDateLocale, isEnglish } from '@/i18n';
 import { AppIcon } from '@/components/AppIcon';
 import { router, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
@@ -14,21 +16,21 @@ import { entityIcons } from '@/utils/entityIcons';
 
 function getOffsetLabel(offset: number): string {
   if (offset === 0) {
-    return 'В день события';
+    return t("В день события");
   }
   if (offset === 1) {
-    return 'За день до события';
+    return t("За день до события");
   }
-  return `За ${offset} дней до события`;
+  return isEnglish() ? `${offset} days before the event` : `За ${offset} дней до события`;
 }
 
 function formatReminderDate(date: Date): string {
-  const day = new Intl.DateTimeFormat('ru-RU', {
+  const day = new Intl.DateTimeFormat(localizedDateLocale(), {
     weekday: 'short',
     day: 'numeric',
     month: 'long',
   }).format(date);
-  const time = new Intl.DateTimeFormat('ru-RU', {
+  const time = new Intl.DateTimeFormat(localizedDateLocale(), {
     hour: '2-digit',
     minute: '2-digit',
   }).format(date);
@@ -36,6 +38,7 @@ function formatReminderDate(date: Date): string {
 }
 
 export default function EventRemindersScreen() {
+  useLocale();
   const params = useLocalSearchParams<{ id?: string | string[] }>();
   const eventId = Array.isArray(params.id) ? params.id[0] : params.id;
   const { events } = useApp();
@@ -47,7 +50,7 @@ export default function EventRemindersScreen() {
     <AppScreen>
       <View style={styles.header}>
         <BackButton onPress={() => router.back()} />
-        <Text style={styles.headerTitle}>Напоминания</Text>
+        <Text style={styles.headerTitle}>{t("Напоминания")}</Text>
         <View style={styles.headerSpacer} />
       </View>
 
@@ -65,7 +68,7 @@ export default function EventRemindersScreen() {
 
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
-              <Text style={styles.sectionTitle}>Все уведомления</Text>
+              <Text style={styles.sectionTitle}>{t("Все уведомления")}</Text>
               <Text style={styles.count}>{formatReminderCount(eventReminders.length)}</Text>
             </View>
             <View style={styles.list}>
@@ -84,7 +87,7 @@ export default function EventRemindersScreen() {
           </View>
 
           <AppButton
-            label="Изменить уведомления"
+            label={t("Изменить уведомления")}
             variant="secondary"
             onPress={() => router.push({ pathname: '/date-form', params: { id: event.id } })}
           />
@@ -94,8 +97,8 @@ export default function EventRemindersScreen() {
           <View style={styles.eventIcon}>
             <AppIcon name="calendar-outline" size={26} color={colors.primary} />
           </View>
-          <Text style={styles.eventTitle}>Событие не найдено</Text>
-          <AppButton label="Вернуться" onPress={() => router.back()} />
+          <Text style={styles.eventTitle}>{t("Событие не найдено")}</Text>
+          <AppButton label={t("Вернуться")} onPress={() => router.back()} />
         </View>
       )}
     </AppScreen>

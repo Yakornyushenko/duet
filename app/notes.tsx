@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t, localizedDateLocale } from '@/i18n';
 import { AppIcon } from '@/components/AppIcon';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
@@ -19,6 +21,7 @@ import { colors, createThemedStyles, radii, spacing, typography } from '@/theme/
 import { entityIcons } from '@/utils/entityIcons';
 
 export default function NotesScreen() {
+  useLocale();
   const { user, couple } = useApp();
   const { showDialog } = useDialog();
   const [clearing, setClearing] = useState(false);
@@ -44,7 +47,7 @@ export default function NotesScreen() {
         const result = await listNotes(couple.id, request.signal);
         if (active && !request.signal.aborted) { setNotes(result); setError(''); }
       } catch {
-        if (active && !request.signal.aborted) setError('Не удалось загрузить заметки. Проверьте подключение и настройку базы.');
+        if (active && !request.signal.aborted) setError(t("Не удалось загрузить заметки. Проверьте подключение и настройку базы."));
       } finally {
         if (active && !request.signal.aborted) setLoading(false);
       }
@@ -80,58 +83,58 @@ export default function NotesScreen() {
     <AppScreen scroll={false}>
       <View style={styles.header}>
         <BackButton onPress={() => router.back()} />
-        <Text style={styles.title}>Заметки</Text>
-        <Pressable accessibilityRole="button" accessibilityLabel={trash ? 'Все заметки' : 'Корзина'} onPress={() => setTrash(!trash)} style={styles.icon}>
+        <Text style={styles.title}>{t("Заметки")}</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel={trash ? t("Все заметки") : t("Корзина")} onPress={() => setTrash(!trash)} style={styles.icon}>
           {trash ? <NotesIcon /> : <AppIcon name="trash-outline" size={23} color={colors.primary} />}
         </Pressable>
       </View>
-      <AppInput label="" accessibilityLabel="Поиск заметок" placeholder="Найти в наших заметках" value={search} onChangeText={setSearch} />
-      {trash ? <Text style={styles.section}>Корзина · можно восстановить</Text> : (
+      <AppInput label="" accessibilityLabel={t("Поиск заметок")} placeholder={t("Найти в наших заметках")} value={search} onChangeText={setSearch} />
+      {trash ? <Text style={styles.section}>{t("Корзина · можно восстановить")}</Text> : (
         <View style={styles.actions}>
-          <AppButton label="＋ Заметка" fullWidth={false} variant="secondary" disabled={creating} onPress={() => void create('text')} />
-          <AppButton label="＋ Чек-лист" fullWidth={false} variant="secondary" disabled={creating} onPress={() => void create('checklist')} />
+          <AppButton label={t("＋ Заметка")} fullWidth={false} variant="secondary" disabled={creating} onPress={() => void create('text')} />
+          <AppButton label={t("＋ Чек-лист")} fullWidth={false} variant="secondary" disabled={creating} onPress={() => void create('checklist')} />
         </View>
       )}
-      {error ? <View><Text style={styles.error}>{error}</Text><AppButton label="Повторить" variant="ghost" onPress={() => setRevision((v) => v + 1)} /></View> : null}
+      {error ? <View><Text style={styles.error}>{error}</Text><AppButton label={t("Повторить")} variant="ghost" onPress={() => setRevision((v) => v + 1)} /></View> : null}
       {loading ? <ActivityIndicator color={colors.primary} /> : null}
       <FlatList
         data={visibleNotes} keyExtractor={(note) => note.id} style={styles.list}
         contentContainerStyle={styles.listContent}
         keyboardDismissMode="on-drag"
         keyboardShouldPersistTaps="handled"
-        ListEmptyComponent={!loading && !error ? <Text style={styles.empty}>{search ? 'Ничего не найдено' : trash ? 'В корзине пока пусто' : 'Здесь будут наши идеи, списки и важные мелочи.'}</Text> : null}
+        ListEmptyComponent={!loading && !error ? <Text style={styles.empty}>{search ? t("Ничего не найдено") : trash ? t("В корзине пока пусто") : t("Здесь будут наши идеи, списки и важные мелочи.")}</Text> : null}
         renderItem={({ item }) => (
           <Pressable accessibilityRole="button" onPress={() => setEditor(item)} style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
             <View style={styles.cardHeader}>
               <AppIcon name={entityIcons[item.icon] ?? (item.kind === 'checklist' ? 'checkbox-outline' : 'document-text-outline')} size={21} color={colors.primary} />
               {item.kind === 'checklist' && isChecklistComplete(item) ? <AppIcon name="checkmark-circle" size={16} color={colors.primary} /> : null}
-              <Text style={styles.cardTitle} numberOfLines={2}>{item.title.trim() || 'Без названия'}</Text>
+              <Text style={styles.cardTitle} numberOfLines={2}>{item.title.trim() || t("Без названия")}</Text>
               {item.pinned && <NotePinIcon pinned size={22} />}
             </View>
-            <Text style={styles.preview} numberOfLines={3}>{item.kind === 'text' ? item.body || 'Пока без текста' : item.items.slice(0, 3).map((entry) => `${entry.done ? '☑' : '☐'} ${entry.text}`).join('\n') || 'Пока без пунктов'}</Text>
-            <Text style={styles.meta}>{item.updated_by === user?.id ? user?.displayName : couple?.partnerName || 'Партнёр'} · {new Date(item.updated_at).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</Text>
+            <Text style={styles.preview} numberOfLines={3}>{item.kind === 'text' ? item.body || t("Пока без текста") : item.items.slice(0, 3).map((entry) => `${entry.done ? '☑' : '☐'} ${entry.text}`).join('\n') || t("Пока без пунктов")}</Text>
+            <Text style={styles.meta}>{item.updated_by === user?.id ? user?.displayName : couple?.partnerName || t("Партнёр")} · {new Date(item.updated_at).toLocaleString(localizedDateLocale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</Text>
           </Pressable>
         )}
       />
-      {trash && <AppButton label="Очистить корзину" variant="danger" loading={clearing}
+      {trash && <AppButton label={t("Очистить корзину")} variant="danger" loading={clearing}
         disabled={loading || !couple || !notes.some((note) => note.deleted_at)}
         onPress={() => {
           const targets = notes.filter((note) => note.deleted_at);
           showDialog({
-            title: 'Очистить корзину?',
-            message: 'Все заметки в корзине, включая скрытые поиском, будут удалены навсегда у вас обоих. Восстановить их не получится.',
+            title: t("Очистить корзину?"),
+            message: t("Все заметки в корзине, включая скрытые поиском, будут удалены навсегда у вас обоих. Восстановить их не получится."),
             tone: 'danger',
-            actions: [{ label: 'Удалить навсегда', variant: 'danger', onPress: async () => {
+            actions: [{ label: t("Удалить навсегда"), variant: 'danger', onPress: async () => {
               if (!couple || clearing) return;
               setClearing(true);
               try {
                 const removed = new Set(await emptyNotesTrash(couple.id, targets));
                 setNotes((current) => current.filter((note) => !removed.has(note.id)));
                 setRevision((value) => value + 1);
-                if (removed.size < targets.length) showDialog({ title: 'Корзина обновилась', message: 'Часть заметок уже изменена или восстановлена. Они не удалены.' });
-              } catch { showDialog({ title: 'Не удалось очистить корзину', message: 'Проверьте подключение и попробуйте снова.', tone: 'danger' }); }
+                if (removed.size < targets.length) showDialog({ title: t("Корзина обновилась"), message: t("Часть заметок уже изменена или восстановлена. Они не удалены.") });
+              } catch { showDialog({ title: t("Не удалось очистить корзину"), message: t("Проверьте подключение и попробуйте снова."), tone: 'danger' }); }
               finally { setClearing(false); }
-            } }, { label: 'Отмена', variant: 'ghost' }],
+            } }, { label: t("Отмена"), variant: 'ghost' }],
           });
         }} />}
       {editor && <NoteEditor key={editor.id} initial={editor} remote={notes.find((note) => note.id === editor.id)}

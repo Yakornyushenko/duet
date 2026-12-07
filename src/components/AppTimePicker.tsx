@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t } from '@/i18n';
 import { useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -14,6 +16,7 @@ type AppTimePickerProps = {
 };
 
 export function AppTimePicker({ visible, value, onSelect, onClose }: AppTimePickerProps) {
+  useLocale();
   const [draft, setDraft] = useState(value);
   const { modalMaxWidth } = useResponsiveLayout();
 
@@ -28,12 +31,12 @@ export function AppTimePicker({ visible, value, onSelect, onClose }: AppTimePick
   return (
     <Modal transparent animationType="fade" visible={visible} statusBarTranslucent onRequestClose={onClose}>
       <SafeAreaView style={styles.backdrop}>
-        <Pressable style={StyleSheet.absoluteFill} accessibilityRole="button" accessibilityLabel="Отмена" onPress={onClose} />
+        <Pressable style={StyleSheet.absoluteFill} accessibilityRole="button" accessibilityLabel={t("Отмена")} onPress={onClose} />
         <View style={[styles.card, { maxWidth: modalMaxWidth }]} accessibilityViewIsModal>
-          <Text style={styles.title}>Время напоминания</Text>
+          <Text style={styles.title}>{t("Время напоминания")}</Text>
           <Text style={styles.preview}>{draft}</Text>
           <View style={styles.columns}>
-            {(['Часы', 'Минуты'] as const).map((label, column) => (
+            {([t("Часы"), t("Минуты")] as const).map((label, column) => (
               <View key={label} style={styles.column}>
                 <Text style={styles.label}>{label}</Text>
                 <ScrollView
@@ -61,8 +64,8 @@ export function AppTimePicker({ visible, value, onSelect, onClose }: AppTimePick
               </View>
             ))}
           </View>
-          <AppButton label="Готово" onPress={() => { onSelect(draft); onClose(); }} />
-          <AppButton label="Отмена" variant="ghost" onPress={onClose} />
+          <AppButton label={t("Готово")} onPress={() => { onSelect(draft); onClose(); }} />
+          <AppButton label={t("Отмена")} variant="ghost" onPress={onClose} />
         </View>
       </SafeAreaView>
     </Modal>

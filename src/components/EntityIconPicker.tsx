@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t } from '@/i18n';
 import { AppIcon } from '@/components/AppIcon';
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -13,6 +15,7 @@ export function EntityIconPicker({ kind, value, onChange, disabled = false }: {
   onChange: (value: EntityIcon) => void;
   disabled?: boolean;
 }) {
+  useLocale();
   const { isTablet } = useResponsiveLayout();
   const [expanded, setExpanded] = useState(false);
   const [extraHeight, setExtraHeight] = useState(0);
@@ -49,7 +52,7 @@ export function EntityIconPicker({ kind, value, onChange, disabled = false }: {
     <View key={icon} style={styles.cell}>
       <Pressable
         accessibilityRole="radio"
-        accessibilityLabel={entityIconLabels[icon]}
+        accessibilityLabel={t(entityIconLabels[icon])}
         accessibilityState={{ checked: value === icon, disabled }}
         disabled={disabled}
         onPress={() => onChange(icon)}
@@ -61,7 +64,7 @@ export function EntityIconPicker({ kind, value, onChange, disabled = false }: {
   );
 
   return <View style={styles.field}>
-    <Text style={styles.label}>Иконка</Text>
+    <Text style={styles.label}>{t("Иконка")}</Text>
     <View>
       <View style={[styles.grid, isTablet && styles.wideGrid]}>{firstRow.map(renderIcon)}</View>
       <Animated.View
@@ -88,7 +91,7 @@ export function EntityIconPicker({ kind, value, onChange, disabled = false }: {
       onPress={() => setExpanded((current) => !current)}
       style={[styles.toggle, isTablet && styles.wideToggle]}
     >
-      <Text style={styles.toggleText}>{expanded ? 'Скрыть иконки' : 'Ещё иконки'}</Text>
+      <Text style={styles.toggleText}>{expanded ? t("Скрыть иконки") : t("Ещё иконки")}</Text>
       <AppIcon name={expanded ? 'chevron-up' : 'chevron-down'} size={18} color={colors.primary} />
     </Pressable>
   </View>;

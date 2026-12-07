@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t, localizedDateLocale, isEnglish, translatePair } from '@/i18n';
 import { AppIcon, type AppIconName } from '@/components/AppIcon';
 import { AppButton } from '@/components/AppButton';
 import { AppInput } from '@/components/AppInput';
@@ -6,6 +8,7 @@ import { BackButton } from '@/components/BackButton';
 import { useApp } from '@/context/AppContext';
 import { useDialog } from '@/context/DialogContext';
 import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
+import { retryNotificationLookup } from '@/lib/retryNotificationLookup';
 import {
   addWishComment,
   deleteWishComment,
@@ -26,10 +29,12 @@ import { ActivityIndicator, Image, Modal, Pressable, StyleSheet, Switch, Text, V
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function WishScreen() {
-  const params = useLocalSearchParams<{ id?: string | string[] }>();
+  useLocale();
+  const params = useLocalSearchParams<{ id?: string | string[]; fromNotification?: string }>();
   const wishId = Array.isArray(params.id) ? params.id[0] : params.id;
+  const fromNotification = params.fromNotification === '1';
   const isFocused = useIsFocused();
-  const { user, couple } = useApp();
+  const { user, couple, initializing } = useApp();
   const { showDialog } = useDialog();
   const { largeModalMaxWidth } = useResponsiveLayout();
   const [wish, setWish] = useState<Wish | null>(null);
@@ -52,16 +57,21 @@ export default function WishScreen() {
   useFocusEffect(useCallback(() => {
     let active = true;
     const controller = new AbortController();
+    if (initializing) {
+      setLoading(true);
+      return () => { active = false; controller.abort(); };
+    }
     if (!couple || !wishId) {
       setLoading(false);
       setError(true);
-      return;
+      return () => { active = false; controller.abort(); };
     }
     setLoading(true);
     setError(false);
     setCommentsLoading(true);
     setCommentsError(false);
-    void getWish(couple.id, wishId, controller.signal).then((nextWish) => {
+    const lookup = () => getWish(couple.id, wishId, controller.signal);
+    void (fromNotification ? retryNotificationLookup(lookup, controller.signal) : lookup()).then((nextWish) => {
       if (!active) return;
       setWish(nextWish);
       setError(!nextWish);
@@ -81,7 +91,7 @@ export default function WishScreen() {
       active = false;
       controller.abort();
     };
-  }, [couple?.id, wishId, revision]));
+  }, [couple?.id, initializing, wishId, fromNotification, revision]));
 
   useEffect(() => {
     if (!isFocused || !wish?.photos.length) {
@@ -104,7 +114,7 @@ export default function WishScreen() {
       setComment('');
       setReplyingToId(null);
     } catch {
-      showDialog({ title: 'Не удалось отправить', message: 'Комментарий не сохранился. Попробуйте ещё раз.', tone: 'danger' });
+      showDialog({ title: t("Не удалось отправить"), message: t("Комментарий не сохранился. Попробуйте ещё раз."), tone: 'danger' });
     } finally {
       setCommentMutationId(null);
     }
@@ -139,7 +149,7 @@ export default function WishScreen() {
       setEditingCommentId(null);
       setEditingComment('');
     } catch {
-      showDialog({ title: 'Не удалось изменить комментарий', message: 'Проверьте подключение и попробуйте ещё раз.', tone: 'danger' });
+      showDialog({ title: t("Не удалось изменить комментарий"), message: t("Проверьте подключение и попробуйте ещё раз."), tone: 'danger' });
     } finally {
       setCommentMutationId(null);
     }
@@ -149,11 +159,11 @@ export default function WishScreen() {
     if (commentMutationId) return;
     setCommentMenuId(null);
     showDialog({
-      title: 'Удалить комментарий?',
-      message: 'Его больше не увидит никто из вас.',
+      title: t("Удалить комментарий?"),
+      message: t("Его больше не увидит никто из вас."),
       tone: 'warning',
       actions: [
-        { label: 'Удалить', variant: 'danger', onPress: async () => {
+        { label: t("Удалить"), variant: 'danger', onPress: async () => {
           setCommentMutationId(item.id);
           try {
             await deleteWishComment(item.id, item.wishId);
@@ -161,12 +171,12 @@ export default function WishScreen() {
               .map((commentItem) => commentItem.replyToId === item.id ? { ...commentItem, replyToId: null } : commentItem));
             setReplyingToId((current) => current === item.id ? null : current);
           } catch {
-            showDialog({ title: 'Не удалось удалить', message: 'Попробуйте ещё раз чуть позже.', tone: 'danger' });
+            showDialog({ title: t("Не удалось удалить"), message: t("Попробуйте ещё раз чуть позже."), tone: 'danger' });
           } finally {
             setCommentMutationId(null);
           }
         } },
-        { label: 'Отмена', variant: 'ghost' },
+        { label: t("Отмена"), variant: 'ghost' },
       ],
     });
   };
@@ -187,8 +197,8 @@ export default function WishScreen() {
       setWish(updated);
     } catch {
       showDialog({
-        title: 'Не удалось изменить статус',
-        message: 'Проверьте подключение и попробуйте ещё раз.',
+        title: t("Не удалось изменить статус"),
+        message: t("Проверьте подключение и попробуйте ещё раз."),
         tone: 'danger',
       });
     } finally {
@@ -199,21 +209,21 @@ export default function WishScreen() {
   if (loading) {
     return <AppScreen><View style={styles.header}>
       <BackButton onPress={() => router.back()} />
-      <Text style={styles.heading}>Желание</Text>
-    </View><Text style={styles.muted}>Загружаем…</Text></AppScreen>;
+      <Text style={styles.heading}>{t("Желание")}</Text>
+    </View><Text style={styles.muted}>{t("Загружаем…")}</Text></AppScreen>;
   }
 
   if (error || !wish) {
     return <AppScreen><View style={styles.header}>
       <BackButton onPress={() => router.back()} />
-      <Text style={styles.heading}>Желание</Text>
+      <Text style={styles.heading}>{t("Желание")}</Text>
     </View><View style={styles.card}>
-      <Text style={styles.body}>Не удалось открыть желание.</Text>
-      <AppButton label="Повторить" onPress={() => setRevision((current) => current + 1)} />
+      <Text style={styles.body}>{t("Не удалось открыть желание.")}</Text>
+      <AppButton label={t("Повторить")} onPress={() => setRevision((current) => current + 1)} />
     </View></AppScreen>;
   }
 
-  const listLabel = getWishlists(user, couple).find((item) => item.value === wish.list)?.label ?? 'Список';
+  const listLabel = getWishlists(user, couple).find((item) => item.value === wish.list)?.label ?? t("Список");
   const canEdit = canManageWishlist(user, couple, wish.list);
   const photoUrl = wish.photos[0] ? photoUrls[wish.photos[0]] : undefined;
   const replyingTo = comments.find((item) => item.id === replyingToId);
@@ -223,12 +233,12 @@ export default function WishScreen() {
       <View style={styles.header}>
         <BackButton onPress={() => router.back()} />
         <View style={styles.headerCopy}>
-          <Text style={styles.heading}>Желание</Text>
+          <Text style={styles.heading}>{t("Желание")}</Text>
           <Text style={styles.listLabel}>{listLabel}</Text>
         </View>
         {canEdit ? <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Редактировать желание"
+          accessibilityLabel={t("Редактировать желание")}
           onPress={() => router.push(`/wish-edit?id=${wish.id}` as Href)}
           style={styles.iconButton}
         >
@@ -247,8 +257,8 @@ export default function WishScreen() {
       </View>
 
       {wish.photos.length ? <View style={styles.card}>
-        <Text style={styles.sectionTitle}>Фотография</Text>
-        {photoUrl ? <Pressable accessibilityRole="button" accessibilityLabel="Открыть фото" onPress={() => setPreviewUrl(photoUrl)}>
+        <Text style={styles.sectionTitle}>{t("Фотография")}</Text>
+        {photoUrl ? <Pressable accessibilityRole="button" accessibilityLabel={t("Открыть фото")} onPress={() => setPreviewUrl(photoUrl)}>
           <Image source={{ uri: photoUrl }} style={styles.photo} resizeMode="cover" resizeMethod="resize" />
         </Pressable> : <View style={[styles.photo, styles.photoPlaceholder]}>
           <AppIcon name="image-outline" size={28} color={colors.muted} />
@@ -257,8 +267,8 @@ export default function WishScreen() {
 
       <Pressable
         accessibilityRole={canEdit ? 'switch' : undefined}
-        accessibilityLabel={`Статус желания: ${wish.fulfilled ? 'исполнено' : 'не исполнено'}`}
-        accessibilityHint={canEdit ? 'Изменить статус желания' : undefined}
+        accessibilityLabel={`${t("Статус желания")}: ${wish.fulfilled ? t("исполнено") : t("не исполнено")}`}
+        accessibilityHint={canEdit ? t("Изменить статус желания") : undefined}
         accessibilityState={{ checked: wish.fulfilled, disabled: !canEdit || busy }}
         disabled={!canEdit || busy}
         onPress={() => void toggleFulfilled()}
@@ -273,10 +283,10 @@ export default function WishScreen() {
         <AppIcon name={wish.fulfilled ? 'checkmark-circle' : 'ellipse-outline'} size={28}
           color={wish.fulfilled ? colors.primary : canEdit ? colors.secondary : colors.muted} />
         <View style={styles.statusCopy}>
-          <Text style={styles.statusLabel}>Статус желания</Text>
+          <Text style={styles.statusLabel}>{t("Статус желания")}</Text>
           <Text style={[styles.statusValue, wish.fulfilled && styles.statusValueFulfilled,
             !canEdit && !wish.fulfilled && styles.statusValueReadOnly]}>
-            {wish.fulfilled ? 'Исполнено' : 'Не исполнено'}
+            {wish.fulfilled ? t("Исполнено") : t("Не исполнено")}
           </Text>
         </View>
         {canEdit ? <Switch value={wish.fulfilled} pointerEvents="none" accessible={false}
@@ -285,19 +295,19 @@ export default function WishScreen() {
 
       <View style={[styles.card, styles.commentsCard]}>
         <View style={styles.commentsHeader}>
-          <Text style={styles.sectionTitle}>Комментарии</Text>
+          <Text style={styles.sectionTitle}>{t("Комментарии")}</Text>
           {!commentsLoading && !commentsError ? <Text style={styles.commentCount}>{comments.length}</Text> : null}
         </View>
 
         {commentsLoading ? <View style={styles.commentsState}>
           <ActivityIndicator color={colors.primary} />
-          <Text style={styles.muted}>Загружаем комментарии…</Text>
+          <Text style={styles.muted}>{t("Загружаем комментарии…")}</Text>
         </View> : commentsError ? <View style={styles.commentsState}>
-          <Text style={styles.muted}>Не удалось загрузить комментарии.</Text>
+          <Text style={styles.muted}>{t("Не удалось загрузить комментарии.")}</Text>
           <Pressable accessibilityRole="button" onPress={() => setRevision((current) => current + 1)}>
-            <Text style={styles.retryLink}>Попробовать снова</Text>
+            <Text style={styles.retryLink}>{t("Попробовать снова")}</Text>
           </Pressable>
-        </View> : !comments.length ? <Text style={styles.muted}>Пока нет комментариев.</Text>
+        </View> : !comments.length ? <Text style={styles.muted}>{t("Пока нет комментариев.")}</Text>
           : <View style={styles.commentsList}>
           {comments.map((item, index) => <WishCommentItem
             key={item.id}
@@ -321,15 +331,15 @@ export default function WishScreen() {
 
         {replyingTo ? <View style={styles.replyComposerContext}>
           <View style={styles.replyComposerCopy}>
-            <Text style={styles.replyComposerAuthor}>Ответ для {replyingTo.authorId === user?.id ? 'себя' : replyingTo.authorName}</Text>
+            <Text style={styles.replyComposerAuthor}>{"" + t("Ответ для") + " "}{replyingTo.authorId === user?.id ? t("себя") : t(replyingTo.authorName)}</Text>
             <Text style={styles.replyComposerText} numberOfLines={1}>{replyingTo.body}</Text>
           </View>
-          <CommentIconButton label="Отменить ответ" icon="close" onPress={() => setReplyingToId(null)} />
+          <CommentIconButton label={t("Отменить ответ")} icon="close" onPress={() => setReplyingToId(null)} />
         </View> : null}
         <AppInput label="" value={comment} onChangeText={setComment} maxLength={1000}
           editable={!commentsLoading && !commentsError && !editingCommentId && !commentMutationId}
-          multiline style={styles.commentInput} placeholder={editingCommentId ? 'Сначала завершите редактирование' : 'Ваш комментарий'}
-          rightElement={<CommentIconButton label="Отправить комментарий" icon="send" tone="primary"
+          multiline style={styles.commentInput} placeholder={editingCommentId ? t("Сначала завершите редактирование") : t("Ваш комментарий")}
+          rightElement={<CommentIconButton label={t("Отправить комментарий")} icon="send" tone="primary"
             loading={commentMutationId === 'new'}
             disabled={!comment.trim() || commentsLoading || commentsError || Boolean(editingCommentId) || Boolean(commentMutationId)}
             onPress={() => void submitComment()} />} />
@@ -338,10 +348,10 @@ export default function WishScreen() {
       <Modal transparent animationType="fade" visible={isFocused && Boolean(previewUrl)} statusBarTranslucent
         onRequestClose={() => setPreviewUrl(null)}>
         <SafeAreaView style={styles.previewBackdrop}>
-          <Pressable accessibilityRole="button" accessibilityLabel="Закрыть фото" style={StyleSheet.absoluteFill}
+          <Pressable accessibilityRole="button" accessibilityLabel={t("Закрыть фото")} style={StyleSheet.absoluteFill}
             onPress={() => setPreviewUrl(null)} />
           <View style={[styles.previewCard, { maxWidth: largeModalMaxWidth }]} pointerEvents="box-none">
-            <Pressable accessibilityRole="button" accessibilityLabel="Закрыть" onPress={() => setPreviewUrl(null)} style={styles.previewClose}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t("Закрыть")} onPress={() => setPreviewUrl(null)} style={styles.previewClose}>
               <AppIcon name="close" size={22} color={colors.white} />
             </Pressable>
             {isFocused && previewUrl ? <Image source={{ uri: previewUrl }} style={styles.previewImage} resizeMode="contain" resizeMethod="resize" /> : null}
@@ -356,13 +366,13 @@ function formatCommentTime(value: string): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '';
   const now = new Date();
-  const time = date.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+  const time = date.toLocaleTimeString(localizedDateLocale(), { hour: '2-digit', minute: '2-digit' });
   const dateDay = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const daysAgo = Math.round((today - dateDay) / 86_400_000);
-  if (daysAgo === 0) return `Сегодня, ${time}`;
-  if (daysAgo === 1) return `Вчера, ${time}`;
-  return `${date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })}, ${time}`;
+  if (daysAgo === 0) return `${t("Сегодня")}, ${time}`;
+  if (daysAgo === 1) return `${translatePair("Вчера", "Yesterday")}, ${time}`;
+  return `${date.toLocaleDateString(localizedDateLocale(), { day: 'numeric', month: 'short' })}, ${time}`;
 }
 
 function WishCommentItem({ item, replyTo, own, last, editing, menuOpen, draft, busy, onDraftChange,
@@ -383,10 +393,11 @@ function WishCommentItem({ item, replyTo, own, last, editing, menuOpen, draft, b
   onSave: () => void;
   onDelete: () => void;
 }) {
+  useLocale();
   return <View style={[styles.commentItem, !last && styles.commentItemDivider, menuOpen && styles.commentItemMenuOpen]}>
-    <Text style={styles.commentAuthor}>{own ? 'Вы' : item.authorName}</Text>
+    <Text style={styles.commentAuthor}>{own ? t("Вы") : t(item.authorName)}</Text>
     {replyTo ? <View style={styles.replyReference}>
-      <Text style={styles.replyReferenceAuthor}>{replyTo.authorId === item.authorId ? 'Свой комментарий' : replyTo.authorName}</Text>
+      <Text style={styles.replyReferenceAuthor}>{replyTo.authorId === item.authorId ? t("Свой комментарий") : t(replyTo.authorName)}</Text>
       <Text style={styles.replyReferenceText} numberOfLines={1}>{replyTo.body}</Text>
     </View> : null}
     {editing ? <>
@@ -395,21 +406,21 @@ function WishCommentItem({ item, replyTo, own, last, editing, menuOpen, draft, b
       <View style={styles.editCommentFooter}>
         <Text style={styles.commentCounter}>{draft.length}/1000</Text>
         <View style={styles.commentActions}>
-          <CommentIconButton label="Отменить редактирование" icon="close" disabled={busy} onPress={onCancel} />
-          <CommentIconButton label="Сохранить комментарий" icon="checkmark" tone="confirm"
+          <CommentIconButton label={t("Отменить редактирование")} icon="close" disabled={busy} onPress={onCancel} />
+          <CommentIconButton label={t("Сохранить комментарий")} icon="checkmark" tone="confirm"
             loading={busy} disabled={!draft.trim() || busy} onPress={onSave} />
         </View>
       </View>
     </> : <Text style={styles.commentBody}>{item.body}</Text>}
     <View style={styles.commentFooter}>
       <Text style={styles.commentTime}>{formatCommentTime(item.createdAt)}</Text>
-      {!editing ? <Pressable accessibilityRole="button" accessibilityLabel={`Ответить ${own ? 'на свой комментарий' : item.authorName}`}
+      {!editing ? <Pressable accessibilityRole="button" accessibilityLabel={`${translatePair("Ответить", "Reply to")} ${own ? t("на свой комментарий") : item.authorName}`}
         disabled={busy} onPress={onReply} style={({ pressed }) => [styles.commentFooterButton, pressed && styles.commentFooterButtonPressed]}>
         <AppIcon name="arrow-undo-outline" size={17} color={colors.muted} />
       </Pressable> : null}
       <View style={styles.commentFooterSpacer} />
       {own && !editing ? <View style={styles.commentMenuAnchor}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Действия с комментарием" accessibilityState={{ expanded: menuOpen }}
+        <Pressable accessibilityRole="button" accessibilityLabel={t("Действия с комментарием")} accessibilityState={{ expanded: menuOpen }}
           disabled={busy} onPress={onToggleMenu} style={({ pressed }) => [styles.commentFooterButton, pressed && styles.commentFooterButtonPressed]}>
           {busy ? <ActivityIndicator size="small" color={colors.muted} />
             : <AppIcon name="ellipsis-horizontal" size={19} color={colors.muted} />}
@@ -417,11 +428,11 @@ function WishCommentItem({ item, replyTo, own, last, editing, menuOpen, draft, b
         {menuOpen ? <View style={styles.commentMenu}>
           <Pressable accessibilityRole="button" onPress={onEdit} style={({ pressed }) => [styles.commentMenuAction, pressed && styles.commentMenuActionPressed]}>
             <AppIcon name="pencil-outline" size={17} color={colors.secondary} />
-            <Text style={styles.commentMenuText}>Редактировать</Text>
+            <Text style={styles.commentMenuText}>{t("Редактировать")}</Text>
           </Pressable>
           <Pressable accessibilityRole="button" onPress={onDelete} style={({ pressed }) => [styles.commentMenuAction, pressed && styles.commentMenuActionPressed]}>
             <AppIcon name="trash-outline" size={17} color={colors.danger} />
-            <Text style={styles.commentMenuDanger}>Удалить</Text>
+            <Text style={styles.commentMenuDanger}>{t("Удалить")}</Text>
           </Pressable>
         </View> : null}
       </View> : null}

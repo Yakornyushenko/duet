@@ -9,7 +9,15 @@
     "scheme": "duet",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "app.duet.mobile"
+      "bundleIdentifier": "app.duet.mobile",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleAllowMixedLocalizations": true
+      }
+    },
+    "locales": {
+      "ru": "./locales/ru.json",
+      "en": "./locales/en.json"
     },
     "android": {
       "allowBackup": false,
@@ -127,7 +135,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Приложение использует фото, чтобы добавить их к желанию.",
+          "photosPermission": "Allow access to photos to add them in the app.",
           "cameraPermission": false,
           "microphonePermission": false
         }

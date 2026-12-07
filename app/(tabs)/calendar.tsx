@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t, localizedDateLocale, isEnglish } from '@/i18n';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, PanResponder, Pressable, Text, View } from 'react-native';
@@ -13,6 +15,7 @@ import { entityIcons } from '@/utils/entityIcons';
 const weekDays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
 
 export default function CalendarScreen() {
+  useLocale();
   const { events, categories } = useApp();
   const today = useMemo(() => new Date(), []);
   const todayKey = toDateOnly(today);
@@ -27,8 +30,8 @@ export default function CalendarScreen() {
   const eventDateKeys = new Set(days
     .filter((day) => events.some((event) => eventOccursOnDate(event, day.date)))
     .map((day) => day.dateKey));
-  const monthLabel = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' }).format(visibleMonth);
-  const selectedDateLabel = new Intl.DateTimeFormat('ru-RU', {
+  const monthLabel = new Intl.DateTimeFormat(localizedDateLocale(), { month: 'long', year: 'numeric' }).format(visibleMonth);
+  const selectedDateLabel = new Intl.DateTimeFormat(localizedDateLocale(), {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -70,12 +73,12 @@ export default function CalendarScreen() {
     <AppScreen wide>
       <View style={styles.header}>
         <View style={styles.headingCopy}>
-          <Text style={styles.title}>Календарь</Text>
-          <Text style={styles.subtitle}>Все важные моменты по дням</Text>
+          <Text style={styles.title}>{t("Календарь")}</Text>
+          <Text style={styles.subtitle}>{t("Все важные моменты по дням")}</Text>
         </View>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Добавить дату"
+          accessibilityLabel={t("Добавить дату")}
           onPress={openDateForm}
           style={({ pressed }) => [styles.addButton, pressed && styles.pressed]}
         >
@@ -87,7 +90,7 @@ export default function CalendarScreen() {
         <View style={styles.monthHeader}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Предыдущий месяц"
+            accessibilityLabel={t("Предыдущий месяц")}
             onPress={() => changeMonth(-1)}
             style={({ pressed }) => [styles.monthButton, pressed && styles.pressed]}
           >
@@ -105,20 +108,20 @@ export default function CalendarScreen() {
               }}>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Вернуться к сегодняшней дате"
+                  accessibilityLabel={t("Вернуться к сегодняшней дате")}
                   disabled={currentMonthVisible}
                   onPress={goToToday}
                   style={({ pressed }) => [styles.todayButton, pressed && styles.pressed]}
                 >
                   <AppIcon name="arrow-undo-outline" size={15} color={colors.primary} />
-                  <Text style={styles.todayButtonText}>Сегодня</Text>
+                  <Text style={styles.todayButtonText}>{t("Сегодня")}</Text>
                 </Pressable>
               </Animated.View>
             </View>
           </View>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Следующий месяц"
+            accessibilityLabel={t("Следующий месяц")}
             onPress={() => changeMonth(1)}
             style={({ pressed }) => [styles.monthButton, pressed && styles.pressed]}
           >
@@ -127,7 +130,7 @@ export default function CalendarScreen() {
         </View>
 
         <View style={styles.weekRow}>
-          {weekDays.map((day) => <Text key={day} style={styles.weekDay}>{day}</Text>)}
+          {weekDays.map((day) => <Text key={day} style={styles.weekDay}>{t(day)}</Text>)}
         </View>
         <View style={styles.daysGrid}>
           {days.map((day) => {
@@ -138,7 +141,7 @@ export default function CalendarScreen() {
               <View key={day.dateKey} style={styles.dayCell}>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={new Intl.DateTimeFormat('ru-RU', { dateStyle: 'long' }).format(day.date)}
+                  accessibilityLabel={new Intl.DateTimeFormat(localizedDateLocale(), { dateStyle: 'long' }).format(day.date)}
                   accessibilityState={{ selected }}
                   onPress={() => {
                     setSelectedDate(day.date);
@@ -177,7 +180,7 @@ export default function CalendarScreen() {
               <Pressable
                 key={event.id}
                 accessibilityRole="button"
-                accessibilityLabel={`Открыть дату ${event.title}`}
+                accessibilityLabel={`${t("Открыть дату")} ${event.title}`}
                 onPress={() => router.push({ pathname: '/date', params: { id: event.id } })}
                 style={({ pressed }) => [styles.eventCard, pressed && styles.pressed]}
               >
@@ -187,8 +190,8 @@ export default function CalendarScreen() {
                 <View style={styles.eventCopy}>
                   <Text style={styles.eventTitle}>{event.title}</Text>
                   <Text style={styles.eventMeta}>
-                    {categories.find((category) => category.value === event.category)?.label ?? 'Дата'}
-                    {event.recurrence === 'yearly' ? ' · Каждый год' : ''}
+                    {t(categories.find((category) => category.value === event.category)?.label ?? 'Дата')}
+                    {event.recurrence === 'yearly' ? t(" · Каждый год") : ''}
                   </Text>
                 </View>
                 <AppIcon name="chevron-forward" size={20} color={colors.muted} />
@@ -197,10 +200,10 @@ export default function CalendarScreen() {
           </View>
         ) : (
           <View style={styles.emptyDay}>
-            <Text style={styles.emptyDayText}>На этот день ничего не запланировано</Text>
+            <Text style={styles.emptyDayText}>{t("На этот день ничего не запланировано")}</Text>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Добавить событие на выбранный день"
+              accessibilityLabel={t("Добавить событие на выбранный день")}
               onPress={openDateForm}
               style={({ pressed }) => [styles.emptyAddAction, pressed && styles.pressed]}
             >

@@ -1,3 +1,4 @@
+import { isEnglish, t } from '@/i18n';
 import { Session } from '@supabase/supabase-js';
 
 import { enableSession, supabase } from '@/lib/supabase';
@@ -35,7 +36,7 @@ type EventRow = {
 
 function getClient() {
   if (!supabase) {
-    throw new Error('Supabase не настроен');
+    throw new Error(t("Supabase не настроен"));
   }
   return supabase;
 }
@@ -67,7 +68,7 @@ export async function signUpRemote(displayName: string, email: string, password:
     email,
     password,
     options: {
-      data: { display_name: displayName },
+      data: { display_name: displayName, language: isEnglish() ? 'en' : 'ru' },
       emailRedirectTo,
     },
   });
@@ -93,14 +94,14 @@ export async function deleteAccountRemote(): Promise<void> {
     body: { confirmation: 'DELETE_MY_ACCOUNT' },
   });
   if (error) {
-    throw new Error('Не удалось удалить аккаунт. Проверьте подключение и попробуйте ещё раз.');
+    throw new Error(t("Не удалось удалить аккаунт. Проверьте подключение и попробуйте ещё раз."));
   }
 }
 
 async function fetchRemoteWorkspace(session: Session): Promise<RemoteWorkspace> {
   const client = getClient();
   const { error: workspaceError } = await client.rpc('ensure_personal_workspace');
-  if (workspaceError) throw new Error('Не удалось открыть пространство. Проверьте подключение и применение миграции личного режима.');
+  if (workspaceError) throw new Error(t("Не удалось открыть пространство. Проверьте подключение и применение миграции личного режима."));
   const [{ data: profile, error: profileError }, { data: membership, error: membershipError }] = await Promise.all([client
     .from('profiles')
     .select('display_name, avatar_path')
@@ -254,14 +255,14 @@ export type JoinPreview = { token: string; categories: JoinCategory[]; sourceEmp
 export async function prepareJoinRemote(inviteCode: string): Promise<JoinPreview> {
   const { data, error } = await getClient().rpc('prepare_personal_join', { p_invite_code: inviteCode.toUpperCase() });
   if (error) throw error;
-  if (!data) throw new Error('Код недоступен или срок действия истёк. После 5 попыток подождите 15 минут.');
+  if (!data) throw new Error(t("Код недоступен или срок действия истёк. После 5 попыток подождите 15 минут."));
   return data as JoinPreview;
 }
 
 export async function joinEmptyCoupleRemote(token: string): Promise<void> {
   const { data, error } = await getClient().rpc('join_empty_personal_workspace', { p_token: token });
   if (error) throw error;
-  if (!data?.length) throw new Error('Приглашение изменилось или срок его действия истёк.');
+  if (!data?.length) throw new Error(t("Приглашение изменилось или срок его действия истёк."));
 }
 
 export async function joinCoupleRemote(token: string, categories: JoinCategory[]): Promise<void> {
@@ -274,7 +275,7 @@ export async function joinCoupleRemote(token: string, categories: JoinCategory[]
     throw error;
   }
   if (!data?.length) {
-    throw new Error('Код не найден или срок действия истёк. После 5 попыток подождите 15 минут.');
+    throw new Error(t("Код не найден или срок действия истёк. После 5 попыток подождите 15 минут."));
   }
 }
 

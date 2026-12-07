@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t } from '@/i18n';
 import { AppIcon } from '@/components/AppIcon';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect } from 'expo-router';
@@ -20,6 +22,7 @@ import { getWishlists } from '@/utils/wishlists';
 import { colors, createThemedStyles, radii, spacing, typography } from '@/theme/tokens';
 
 export default function StatisticsScreen() {
+  useLocale();
   const { user, couple, categories } = useApp();
   const { theme } = useTheme();
   const { isDesktop } = useResponsiveLayout();
@@ -58,13 +61,13 @@ export default function StatisticsScreen() {
 
   const stats = useMemo(() => data ? summarizeStatistics(data, period) : null, [data, period]);
   const categoryMetrics = categories.map((category, index) => ({
-    id: category.value, label: category.label, count: stats?.categoryCounts[category.value] ?? 0,
+    id: category.value, label: t(category.label), count: stats?.categoryCounts[category.value] ?? 0,
     color: ({ dates: colors.primary, travel: colors.secondary, important: '#C48B67', other: '#B99AAC' } as Record<string, string>)[category.value]
       ?? [colors.primary, colors.secondary, '#C48B67', '#B99AAC', '#A67683', '#9A9C72'][index % 6],
   }));
   const ringSegments = [
     ...categoryMetrics,
-    { id: 'fulfilled-wishes', label: 'Исполненные желания', count: stats?.wishes ?? 0, color: '#E8B7A5' },
+    { id: 'fulfilled-wishes', label: t("Исполненные желания"), count: stats?.wishes ?? 0, color: '#E8B7A5' },
   ];
   const relationshipDuration = couple?.relationshipStartedAt
     ? getRelationshipDuration(couple.relationshipStartedAt)
@@ -76,26 +79,26 @@ export default function StatisticsScreen() {
   return <AppScreen wide contentContainerStyle={styles.screen}>
     <View style={styles.header}>
       <BackButton onPress={() => router.canGoBack() ? router.back() : router.replace('/more')} />
-      <Text style={styles.title}>Наша история</Text>
+      <Text style={styles.title}>{t("Наша история")}</Text>
     </View>
     {couple?.relationshipStartedAt && relationshipDuration && <LinearGradient colors={theme === 'graphite' ? [colors.soft, colors.surface] : [colors.primary, colors.secondary]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
-      <Text style={[styles.heroCaption, { color: heroSecondaryColor }]}>Вместе</Text>
+      <Text style={[styles.heroCaption, { color: heroSecondaryColor }]}>{t("Вместе")}</Text>
       <Text style={[styles.heroNumber, { color: heroTextColor }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
         {relationshipDuration.valueLabel} <Text style={styles.heroUnit}>{relationshipDuration.unitLabel}</Text>
       </Text>
       {relationshipDuration.detailLabel ? <Text style={[styles.heroDetail, { color: heroSecondaryColor }]}>{relationshipDuration.detailLabel}</Text> : null}
-      {couple && <Text style={[styles.heroCaption, { color: heroSecondaryColor }]}>С {formatRelationshipDate(couple.relationshipStartedAt)}</Text>}
+      {couple && <Text style={[styles.heroCaption, { color: heroSecondaryColor }]}>{"" + t("С") + " "}{formatRelationshipDate(couple.relationshipStartedAt)}</Text>}
     </LinearGradient>}
     <SegmentedControl value={period} onChange={setPeriod} options={[
-      { value: 'month', label: 'Месяц' }, { value: 'year', label: 'Год' }, { value: 'all', label: 'Всё время' },
+      { value: 'month', label: t("Месяц") }, { value: 'year', label: t("Год") }, { value: 'all', label: t("Всё время") },
     ]} />
-    {loading && <ActivityIndicator color={colors.primary} accessibilityLabel="Загружаем историю" />}
-    {error && <View style={styles.card}><Text style={styles.copy}>Не удалось обновить историю. Проверьте подключение и настройку базы.{data ? ' Ниже — последние загруженные данные.' : ''}</Text><AppButton label="Повторить" variant="ghost" onPress={() => setRevision((value) => value + 1)} /></View>}
+    {loading && <ActivityIndicator color={colors.primary} accessibilityLabel={t("Загружаем историю")} />}
+    {error && <View style={styles.card}><Text style={styles.copy}>{t("Не удалось обновить историю. Проверьте подключение и настройку базы.")}{data ? t(" Ниже — последние загруженные данные.") : ''}</Text><AppButton label={t("Повторить")} variant="ghost" onPress={() => setRevision((value) => value + 1)} /></View>}
     {stats && <>
       <View style={styles.grid}>
         {[
           ...categoryMetrics,
-          { id: 'fulfilled-wishes', label: 'Исполненные желания', count: stats.wishes, color: '#E8B7A5' },
+          { id: 'fulfilled-wishes', label: t("Исполненные желания"), count: stats.wishes, color: '#E8B7A5' },
         ].map((item) => <View key={item.id} style={[styles.metric, isDesktop && styles.desktopMetric]}>
           <AppIcon name={item.id === 'fulfilled-wishes' ? 'sparkles-outline' : item.id === 'dates' ? 'heart-outline' : item.id === 'travel' ? 'airplane-outline' : 'calendar-outline'} size={23} color={item.color} />
           <Text style={styles.metricNumber}>{item.count}</Text><Text style={styles.caption}>{item.label}</Text>
@@ -103,11 +106,11 @@ export default function StatisticsScreen() {
       </View>
       <View style={[styles.summaryGrid, isDesktop && styles.desktopSummaryGrid]}>
       <View style={[styles.card, styles.summaryCard]}>
-        <Text style={styles.sectionTitle}>{couple?.partnerName ? 'Наши желания сбылись' : 'Желания сбылись'}</Text>
+        <Text style={styles.sectionTitle}>{couple?.partnerName ? t("Наши желания сбылись") : t("Желания сбылись")}</Text>
         {wishlists.map((list) => <View key={list.value} style={styles.row}>
           <Text style={styles.copy}>{list.label}</Text><Text style={styles.count}>{stats.wishLists[list.value]}</Text>
         </View>)}
-        {stats.undated > 0 && <Text style={styles.caption}>Без известной даты выполнения: {stats.undated}. Они учтены только в «Всё время».</Text>}
+        {stats.undated > 0 && <Text style={styles.caption}>{"" + t("Без известной даты выполнения:") + " "}{stats.undated}{t(". Они учтены только в «Всё время».")}</Text>}
       </View>
       <View style={styles.summaryCard}><StatisticsRing key={`${couple?.id}:${period}:${categories.map((category) => category.value).join(',')}`} segments={ringSegments} /></View>
       </View>

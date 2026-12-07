@@ -1,5 +1,7 @@
+import { useLocale } from '@/context/LocaleContext';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { useEffect, useState } from 'react';
+import { isEnglish, translatePair } from '@/i18n';
 
 import { colors, createThemedStyles, typography } from '@/theme/tokens';
 
@@ -17,6 +19,7 @@ function Avatar({ name, photoUrl, size, second = false }: {
   size: number;
   second?: boolean;
 }) {
+  useLocale();
   const [photoFailed, setPhotoFailed] = useState(false);
   useEffect(() => setPhotoFailed(false), [photoUrl]);
 
@@ -30,7 +33,7 @@ function Avatar({ name, photoUrl, size, second = false }: {
         <Image
           source={{ uri: photoUrl }}
           style={styles.photo}
-          accessibilityLabel={`Фото профиля ${name}`}
+          accessibilityLabel={`${translatePair("Фото профиля", "Profile photo of")} ${name}`}
           onError={() => setPhotoFailed(true)}
         />
       ) : (
@@ -47,8 +50,9 @@ export function PairAvatars({
   secondPhotoUrl,
   size = 38,
 }: PairAvatarsProps) {
+  useLocale();
   return (
-    <View style={styles.row} accessibilityLabel={secondName ? `${firstName} и ${secondName}` : firstName}>
+    <View style={styles.row} accessibilityLabel={secondName ? `${firstName} ${translatePair("и", "and")} ${secondName}` : firstName}>
       <Avatar name={firstName} photoUrl={firstPhotoUrl} size={size} />
       {secondName ? (
         <View style={{ marginLeft: -size / 3.8 }}>

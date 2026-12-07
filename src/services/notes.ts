@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import { dataCacheKey, loadWithCache, updateCachedData } from '@/lib/dataCache';
 import { supabase } from '@/lib/supabase';
 import { EntityIcon } from '@/types/domain';
@@ -24,7 +25,7 @@ export function reconcileSavedNote(current: Note, snapshot: Note, result: Note):
 
 export async function listNotes(coupleId: string, signal: AbortSignal): Promise<Note[]> {
   return loadWithCache(notesCacheKey(coupleId), async () => {
-    if (!supabase) throw new Error('Supabase не настроен');
+    if (!supabase) throw new Error(t("Supabase не настроен"));
     const { data, error } = await supabase.from('notes').select('*')
       .eq('couple_id', coupleId).order('updated_at', { ascending: false }).abortSignal(signal);
     if (error) throw error;
@@ -33,7 +34,7 @@ export async function listNotes(coupleId: string, signal: AbortSignal): Promise<
 }
 
 export async function saveNote(note: Note): Promise<Note> {
-  if (!supabase) throw new Error('Supabase не настроен');
+  if (!supabase) throw new Error(t("Supabase не настроен"));
   const { data, error } = await supabase.rpc('save_shared_note', {
     p_couple_id: note.couple_id, p_id: note.id || null, p_version: note.version, p_kind: note.kind,
     p_title: note.title, p_body: note.body, p_items: note.items,
@@ -70,7 +71,7 @@ export async function saveLatestNote({
 }
 
 export async function emptyNotesTrash(coupleId: string, notes: Note[]): Promise<string[]> {
-  if (!supabase) throw new Error('Supabase не настроен');
+  if (!supabase) throw new Error(t("Supabase не настроен"));
   const { data, error } = await supabase.rpc('empty_notes_trash', {
     p_couple_id: coupleId,
     p_notes: notes.filter((note) => note.deleted_at).map(({ id, version }) => ({ id, version })),

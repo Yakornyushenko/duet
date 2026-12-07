@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const ts = require('typescript');
+const { createI18nStub } = require('./helpers/i18n.cjs');
 
 const source = fs.readFileSync('src/services/notificationApi.native.ts', 'utf8');
 const code = ts.transpileModule(source, {
@@ -36,6 +37,7 @@ async function main() {
   vm.runInNewContext(code, {
     exports, console,
     require(name) {
+      if (name === '@/i18n') return createI18nStub();
       if (name === 'expo-notifications') return notifications;
       if (name === 'expo-constants') return { default: { easConfig: { projectId: 'test' } } };
       if (name === 'react-native') return { Platform: { OS: 'android' } };

@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t } from '@/i18n';
 import { AppIcon } from '@/components/AppIcon';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useMemo, useState } from 'react';
@@ -72,11 +74,12 @@ function getCalendarDays(month: Date): CalendarDay[] {
 export function AppDatePicker({
   visible,
   value,
-  title = 'Выберите дату',
+  title = t("Выберите дату"),
   maximumDate,
   onSelect,
   onClose,
 }: AppDatePickerProps) {
+  useLocale();
   const [visibleMonth, setVisibleMonth] = useState(() => getMonthStart(value));
   const [selectingYear, setSelectingYear] = useState(false);
   const [yearPageStart, setYearPageStart] = useState(() => getYearPageStart(getMonthStart(value).getFullYear()));
@@ -126,7 +129,7 @@ export function AppDatePicker({
       <SafeAreaView style={styles.backdrop}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Закрыть календарь"
+          accessibilityLabel={t("Закрыть календарь")}
           style={StyleSheet.absoluteFill}
           onPress={onClose}
         />
@@ -146,7 +149,7 @@ export function AppDatePicker({
               <View style={styles.monthHeader}>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Предыдущие годы"
+                  accessibilityLabel={t("Предыдущие годы")}
                   onPress={() => setYearPageStart((current) => current - yearsPerPage)}
                   style={({ pressed }) => [styles.monthButton, pressed && styles.pressed]}
                 >
@@ -155,7 +158,7 @@ export function AppDatePicker({
                 <Text style={styles.monthTitle}>{yearPageStart}–{yearPageStart + yearsPerPage - 1}</Text>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Следующие годы"
+                  accessibilityLabel={t("Следующие годы")}
                   disabled={!canNavigateNextYearPage}
                   onPress={() => setYearPageStart((current) => current + yearsPerPage)}
                   style={({ pressed }) => [
@@ -198,7 +201,7 @@ export function AppDatePicker({
               <View style={styles.monthHeader}>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Предыдущий месяц"
+                  accessibilityLabel={t("Предыдущий месяц")}
                   onPress={() => changeMonth(-1)}
                   style={({ pressed }) => [styles.monthButton, pressed && styles.pressed]}
                 >
@@ -206,8 +209,8 @@ export function AppDatePicker({
                 </Pressable>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Выбрать год"
-                  accessibilityHint="Открыть список годов"
+                  accessibilityLabel={t("Выбрать год")}
+                  accessibilityHint={t("Открыть список годов")}
                   onPress={() => {
                     setYearPageStart(getYearPageStart(visibleMonth.getFullYear()));
                     setSelectingYear(true);
@@ -215,12 +218,12 @@ export function AppDatePicker({
                   style={({ pressed }) => [styles.monthTitleButton, pressed && styles.pressed]}
                 >
                   <Text style={styles.monthTitle}>
-                    {monthNames[visibleMonth.getMonth()]} {visibleMonth.getFullYear()}
+                    {t(monthNames[visibleMonth.getMonth()])} {visibleMonth.getFullYear()}
                   </Text>
                 </Pressable>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Следующий месяц"
+                  accessibilityLabel={t("Следующий месяц")}
                   disabled={!canNavigateNext}
                   onPress={() => changeMonth(1)}
                   style={({ pressed }) => [styles.monthButton, !canNavigateNext && styles.disabled, pressed && styles.pressed]}
@@ -231,7 +234,7 @@ export function AppDatePicker({
 
               <View style={styles.weekRow}>
                 {weekDays.map((day) => (
-                  <Text key={day} style={styles.weekDay}>{day}</Text>
+                  <Text key={day} style={styles.weekDay}>{t(day)}</Text>
                 ))}
               </View>
 
@@ -276,9 +279,9 @@ export function AppDatePicker({
 
           <View style={styles.actions}>
             {!selectingYear && (!maximumDate || today <= maximumDate) && value !== today ? (
-              <AppButton label="Сегодня" variant="secondary" onPress={() => selectDate(today)} />
+              <AppButton label={t("Сегодня")} variant="secondary" onPress={() => selectDate(today)} />
             ) : null}
-            <AppButton label="Отмена" variant="ghost" onPress={onClose} />
+            <AppButton label={t("Отмена")} variant="ghost" onPress={onClose} />
           </View>
         </View>
       </SafeAreaView>

@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import { createClient } from '@supabase/supabase-js';
 import { authStorage } from './authStorage';
 import { fetchWithTimeout } from './network';
@@ -55,6 +56,6 @@ export async function revokeRemoteSession(accessToken: string, pushToken: string
   }));
   const results = await Promise.allSettled(requests);
   if (results.some(result => result.status === 'rejected' || !result.value.ok)) {
-    console.warn('Локальный выход выполнен. Сервер не подтвердил отзыв сессии или push-регистрации.');
+    console.warn(t("Локальный выход выполнен. Сервер не подтвердил отзыв сессии или push-регистрации."));
   }
 }

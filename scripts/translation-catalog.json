@@ -1,0 +1,5195 @@
+[
+  {
+    "id": 0,
+    "ru": "Пн",
+    "locations": [
+      "app\\(tabs)\\calendar.tsx:13",
+      "src\\components\\AppDatePicker.tsx:27"
+    ]
+  },
+  {
+    "id": 1,
+    "ru": "Вт",
+    "locations": [
+      "app\\(tabs)\\calendar.tsx:13",
+      "src\\components\\AppDatePicker.tsx:27"
+    ]
+  },
+  {
+    "id": 2,
+    "ru": "Ср",
+    "locations": [
+      "app\\(tabs)\\calendar.tsx:13",
+      "src\\components\\AppDatePicker.tsx:27"
+    ]
+  },
+  {
+    "id": 3,
+    "ru": "Чт",
+    "locations": [
+      "app\\(tabs)\\calendar.tsx:13",
+      "src\\components\\AppDatePicker.tsx:27"
+    ]
+  },
+  {
+    "id": 4,
+    "ru": "Пт",
+    "locations": [
+      "app\\(tabs)\\calendar.tsx:13",
+      "src\\components\\AppDatePicker.tsx:27"
+    ]
+  },
+  {
+    "id": 5,
+    "ru": "Сб",
+    "locations": [
+      "app\\(tabs)\\calendar.tsx:13",
+      "src\\components\\AppDatePicker.tsx:27"
+    ]
+  },
+  {
+    "id": 6,
+    "ru": "Вс",
+    "locations": [
+      "app\\(tabs)\\calendar.tsx:13",
+      "src\\components\\AppDatePicker.tsx:27"
+    ]
+  },
+  {
+    "id": 7,
+    "ru": "Календарь",
+    "locations": [
+      "app\\(tabs)\\calendar.tsx:73",
+      "app\\(tabs)\\_layout.tsx:118",
+      "src\\components\\DesktopHeader.tsx:12"
+    ]
+  },
+  {
+    "id": 8,
+    "ru": "Все важные моменты по дням",
+    "locations": [
+      "app\\(tabs)\\calendar.tsx:74"
+    ]
+  },
+  {
+    "id": 9,
+    "ru": "Добавить дату",
+    "locations": [
+      "app\\(tabs)\\calendar.tsx:78",
+      "app\\(tabs)\\dates.tsx:40",
+      "app\\(tabs)\\dates.tsx:59",
+      "app\\(tabs)\\index.tsx:172",
+      "app\\date-form.tsx:339",
+      "app\\profile.tsx:307"
+    ]
+  },
+  {
+    "id": 10,
+    "ru": "Предыдущий месяц",
+    "locations": [
+      "app\\(tabs)\\calendar.tsx:90",
+      "src\\components\\AppDatePicker.tsx:201"
+    ]
+  },
+  {
+    "id": 11,
+    "ru": "Вернуться к сегодняшней дате",
+    "locations": [
+      "app\\(tabs)\\calendar.tsx:108"
+    ]
+  },
+  {
+    "id": 12,
+    "ru": "Сегодня",
+    "locations": [
+      "app\\(tabs)\\calendar.tsx:114",
+      "src\\components\\AppDatePicker.tsx:279",
+      "src\\components\\DateCard.tsx:61"
+    ]
+  },
+  {
+    "id": 13,
+    "ru": "Следующий месяц",
+    "locations": [
+      "app\\(tabs)\\calendar.tsx:121",
+      "src\\components\\AppDatePicker.tsx:223"
+    ]
+  },
+  {
+    "id": 14,
+    "ru": "Дата",
+    "locations": [
+      "app\\(tabs)\\calendar.tsx:190",
+      "app\\date-form.tsx:227",
+      "app\\date.tsx:33",
+      "app\\date.tsx:51",
+      "app\\date.tsx:71",
+      "src\\utils\\entityIcons.ts:60"
+    ]
+  },
+  {
+    "id": 15,
+    "ru": " · Каждый год",
+    "locations": [
+      "app\\(tabs)\\calendar.tsx:191"
+    ]
+  },
+  {
+    "id": 16,
+    "ru": "На этот день ничего не запланировано",
+    "locations": [
+      "app\\(tabs)\\calendar.tsx:200"
+    ]
+  },
+  {
+    "id": 17,
+    "ru": "Добавить событие на выбранный день",
+    "locations": [
+      "app\\(tabs)\\calendar.tsx:203"
+    ]
+  },
+  {
+    "id": 18,
+    "ru": "Наши даты",
+    "locations": [
+      "app\\(tabs)\\dates.tsx:35"
+    ]
+  },
+  {
+    "id": 19,
+    "ru": "Ваш общий календарь",
+    "locations": [
+      "app\\(tabs)\\dates.tsx:36"
+    ]
+  },
+  {
+    "id": 20,
+    "ru": "Здесь появятся ваши даты",
+    "locations": [
+      "app\\(tabs)\\dates.tsx:57"
+    ]
+  },
+  {
+    "id": 21,
+    "ru": "В этой категории пока нет дат",
+    "locations": [
+      "app\\(tabs)\\dates.tsx:57"
+    ]
+  },
+  {
+    "id": 22,
+    "ru": "Добавьте годовщину, дни рождения и будущие совместные планы.",
+    "locations": [
+      "app\\(tabs)\\dates.tsx:58"
+    ]
+  },
+  {
+    "id": 23,
+    "ru": "Ближайшие",
+    "locations": [
+      "app\\(tabs)\\dates.tsx:64",
+      "app\\(tabs)\\index.tsx:181"
+    ]
+  },
+  {
+    "id": 24,
+    "ru": "Прошедшие",
+    "locations": [
+      "app\\(tabs)\\dates.tsx:79"
+    ]
+  },
+  {
+    "id": 25,
+    "ru": "Наши желания",
+    "locations": [
+      "app\\(tabs)\\index.tsx:62",
+      "app\\wishlists.tsx:153"
+    ]
+  },
+  {
+    "id": 26,
+    "ru": "Желания",
+    "locations": [
+      "app\\(tabs)\\index.tsx:62",
+      "app\\(tabs)\\more.tsx:72",
+      "app\\wishlists.tsx:153",
+      "src\\services\\notificationApi.native.ts:84"
+    ]
+  },
+  {
+    "id": 27,
+    "ru": "Настроить фото профиля",
+    "locations": [
+      "app\\(tabs)\\index.tsx:76"
+    ]
+  },
+  {
+    "id": 28,
+    "ru": "Открыть выбор фото профиля",
+    "locations": [
+      "app\\(tabs)\\index.tsx:77"
+    ]
+  },
+  {
+    "id": 29,
+    "ru": "Наше пространство",
+    "locations": [
+      "app\\(tabs)\\index.tsx:88"
+    ]
+  },
+  {
+    "id": 30,
+    "ru": "Моё пространство",
+    "locations": [
+      "app\\(tabs)\\index.tsx:88"
+    ]
+  },
+  {
+    "id": 31,
+    "ru": "Уведомления",
+    "locations": [
+      "app\\(tabs)\\index.tsx:94"
+    ]
+  },
+  {
+    "id": 32,
+    "ru": "Мы вместе уже",
+    "locations": [
+      "app\\(tabs)\\index.tsx:122"
+    ]
+  },
+  {
+    "id": 33,
+    "ru": "Изменить дату начала отношений",
+    "locations": [
+      "app\\(tabs)\\index.tsx:125",
+      "app\\profile.tsx:298"
+    ]
+  },
+  {
+    "id": 34,
+    "ru": "С",
+    "locations": [
+      "app\\(tabs)\\index.tsx:137",
+      "app\\statistics.tsx:87"
+    ]
+  },
+  {
+    "id": 35,
+    "ru": "Добавить дату начала отношений",
+    "locations": [
+      "app\\(tabs)\\index.tsx:138"
+    ]
+  },
+  {
+    "id": 36,
+    "ru": "Открыть общие и личные списки желаний",
+    "locations": [
+      "app\\(tabs)\\index.tsx:143"
+    ]
+  },
+  {
+    "id": 37,
+    "ru": "Добавьте вашу первую дату",
+    "locations": [
+      "app\\(tabs)\\index.tsx:169"
+    ]
+  },
+  {
+    "id": 38,
+    "ru": "Годовщина, поездка или любой важный для вас день.",
+    "locations": [
+      "app\\(tabs)\\index.tsx:170"
+    ]
+  },
+  {
+    "id": 39,
+    "ru": "Все даты",
+    "locations": [
+      "app\\(tabs)\\index.tsx:183"
+    ]
+  },
+  {
+    "id": 40,
+    "ru": "Добавить ещё одну дату",
+    "locations": [
+      "app\\(tabs)\\index.tsx:199"
+    ]
+  },
+  {
+    "id": 41,
+    "ru": "Открыть вопрос дня",
+    "locations": [
+      "app\\(tabs)\\more.tsx:21"
+    ]
+  },
+  {
+    "id": 42,
+    "ru": "Вопрос дня",
+    "locations": [
+      "app\\(tabs)\\more.tsx:24",
+      "app\\daily-question.tsx:111",
+      "src\\services\\notificationApi.native.ts:107"
+    ]
+  },
+  {
+    "id": 43,
+    "ru": "Один вопрос — два взгляда",
+    "locations": [
+      "app\\(tabs)\\more.tsx:24",
+      "app\\daily-question.tsx:75"
+    ]
+  },
+  {
+    "id": 44,
+    "ru": "Открыть даты",
+    "locations": [
+      "app\\(tabs)\\more.tsx:29"
+    ]
+  },
+  {
+    "id": 45,
+    "ru": "Даты",
+    "locations": [
+      "app\\(tabs)\\more.tsx:37"
+    ]
+  },
+  {
+    "id": 46,
+    "ru": "Важные события и годовщины",
+    "locations": [
+      "app\\(tabs)\\more.tsx:38"
+    ]
+  },
+  {
+    "id": 47,
+    "ru": "Открыть напоминания",
+    "locations": [
+      "app\\(tabs)\\more.tsx:44"
+    ]
+  },
+  {
+    "id": 48,
+    "ru": "Напоминания",
+    "locations": [
+      "app\\(tabs)\\more.tsx:52",
+      "app\\date-form.tsx:262",
+      "app\\date.tsx:82",
+      "app\\event-reminders.tsx:50",
+      "app\\profile.tsx:554",
+      "app\\profile.tsx:560",
+      "app\\reminders.tsx:90"
+    ]
+  },
+  {
+    "id": 49,
+    "ru": "О наших предстоящих датах",
+    "locations": [
+      "app\\(tabs)\\more.tsx:53"
+    ]
+  },
+  {
+    "id": 50,
+    "ru": "Открыть желания",
+    "locations": [
+      "app\\(tabs)\\more.tsx:59"
+    ]
+  },
+  {
+    "id": 51,
+    "ru": "Наши мечты и планы вместе",
+    "locations": [
+      "app\\(tabs)\\more.tsx:73"
+    ]
+  },
+  {
+    "id": 52,
+    "ru": "Статистика",
+    "locations": [
+      "app\\(tabs)\\more.tsx:81",
+      "app\\(tabs)\\more.tsx:88"
+    ]
+  },
+  {
+    "id": 53,
+    "ru": "Наша история в цифрах",
+    "locations": [
+      "app\\(tabs)\\more.tsx:89"
+    ]
+  },
+  {
+    "id": 54,
+    "ru": "Заметки",
+    "locations": [
+      "app\\(tabs)\\more.tsx:97",
+      "app\\(tabs)\\more.tsx:104",
+      "app\\notes.tsx:83"
+    ]
+  },
+  {
+    "id": 55,
+    "ru": "Наши идеи и важные мелочи",
+    "locations": [
+      "app\\(tabs)\\more.tsx:105"
+    ]
+  },
+  {
+    "id": 56,
+    "ru": "Открыть профиль",
+    "locations": [
+      "app\\(tabs)\\more.tsx:111"
+    ]
+  },
+  {
+    "id": 57,
+    "ru": "Профиль",
+    "locations": [
+      "app\\(tabs)\\more.tsx:119",
+      "app\\profile.tsx:268"
+    ]
+  },
+  {
+    "id": 58,
+    "ru": "Наша пара и настройки",
+    "locations": [
+      "app\\(tabs)\\more.tsx:120"
+    ]
+  },
+  {
+    "id": 59,
+    "ru": "Назад",
+    "locations": [
+      "app\\(tabs)\\_layout.tsx:47",
+      "src\\components\\BackButton.tsx:7"
+    ]
+  },
+  {
+    "id": 60,
+    "ru": "Главная",
+    "locations": [
+      "app\\(tabs)\\_layout.tsx:105",
+      "src\\components\\DesktopHeader.tsx:11"
+    ]
+  },
+  {
+    "id": 61,
+    "ru": "Ещё",
+    "locations": [
+      "app\\(tabs)\\_layout.tsx:134",
+      "app\\daily-question.tsx:184",
+      "src\\components\\DesktopHeader.tsx:13"
+    ]
+  },
+  {
+    "id": 62,
+    "ru": "Новое письмо отправлено. Проверьте входящие и папку «Спам».",
+    "locations": [
+      "app\\auth.tsx:58"
+    ]
+  },
+  {
+    "id": 63,
+    "ru": "Не получилось отправить письмо. Попробуйте ещё раз.",
+    "locations": [
+      "app\\auth.tsx:60"
+    ]
+  },
+  {
+    "id": 64,
+    "ru": "Проверьте данные",
+    "locations": [
+      "app\\auth.tsx:69"
+    ]
+  },
+  {
+    "id": 65,
+    "ru": "Укажите имя, корректную почту и пароль не короче 6 символов.",
+    "locations": [
+      "app\\auth.tsx:70"
+    ]
+  },
+  {
+    "id": 66,
+    "ru": "Почта пока не подтверждена. Запросите новое письмо и откройте в нём самую свежую ссылку.",
+    "locations": [
+      "app\\auth.tsx:89"
+    ]
+  },
+  {
+    "id": 67,
+    "ru": "Не получилось войти",
+    "locations": [
+      "app\\auth.tsx:93"
+    ]
+  },
+  {
+    "id": 68,
+    "ru": "Не получилось создать аккаунт",
+    "locations": [
+      "app\\auth.tsx:93"
+    ]
+  },
+  {
+    "id": 69,
+    "ru": "Попробуйте ещё раз.",
+    "locations": [
+      "app\\auth.tsx:94",
+      "app\\daily-question.tsx:60",
+      "app\\date-form.tsx:158",
+      "app\\date-form.tsx:186",
+      "app\\pair.tsx:30",
+      "app\\profile.tsx:186",
+      "app\\profile.tsx:226",
+      "app\\profile.tsx:248",
+      "app\\profile.tsx:662",
+      "app\\question-detail.tsx:46",
+      "src\\components\\IntimateQuestionSettings.tsx:42",
+      "src\\components\\ProfilePhotoModal.tsx:45",
+      "src\\components\\ProfilePhotoModal.tsx:75",
+      "src\\components\\RelationshipDateEditor.tsx:32"
+    ]
+  },
+  {
+    "id": 70,
+    "ru": "Место для ваших общих воспоминаний и важных дат",
+    "locations": [
+      "app\\auth.tsx:108"
+    ]
+  },
+  {
+    "id": 71,
+    "ru": "Войти",
+    "locations": [
+      "app\\auth.tsx:116",
+      "app\\auth.tsx:166"
+    ]
+  },
+  {
+    "id": 72,
+    "ru": "Создать аккаунт",
+    "locations": [
+      "app\\auth.tsx:117",
+      "app\\auth.tsx:166"
+    ]
+  },
+  {
+    "id": 73,
+    "ru": "Как вас зовут",
+    "locations": [
+      "app\\auth.tsx:122"
+    ]
+  },
+  {
+    "id": 74,
+    "ru": "Саша",
+    "locations": [
+      "app\\auth.tsx:123"
+    ]
+  },
+  {
+    "id": 75,
+    "ru": "Пароль",
+    "locations": [
+      "app\\auth.tsx:141"
+    ]
+  },
+  {
+    "id": 76,
+    "ru": "Минимум 6 символов",
+    "locations": [
+      "app\\auth.tsx:142"
+    ]
+  },
+  {
+    "id": 77,
+    "ru": "Скрыть пароль",
+    "locations": [
+      "app\\auth.tsx:151"
+    ]
+  },
+  {
+    "id": 78,
+    "ru": "Показать пароль",
+    "locations": [
+      "app\\auth.tsx:151"
+    ]
+  },
+  {
+    "id": 79,
+    "ru": "Создавая аккаунт, вы принимаете",
+    "locations": [
+      "app\\auth.tsx:173"
+    ]
+  },
+  {
+    "id": 80,
+    "ru": "Открыть политику конфиденциальности",
+    "locations": [
+      "app\\auth.tsx:176",
+      "app\\delete-account.tsx:132",
+      "app\\profile.tsx:587"
+    ]
+  },
+  {
+    "id": 81,
+    "ru": "Политику конфиденциальности",
+    "locations": [
+      "app\\auth.tsx:179"
+    ]
+  },
+  {
+    "id": 82,
+    "ru": "Закрыть окно подтверждения",
+    "locations": [
+      "app\\auth.tsx:193"
+    ]
+  },
+  {
+    "id": 83,
+    "ru": "Подтвердите почту",
+    "locations": [
+      "app\\auth.tsx:202"
+    ]
+  },
+  {
+    "id": 84,
+    "ru": "Мы отправили ссылку на ",
+    "locations": [
+      "app\\auth.tsx:204"
+    ]
+  },
+  {
+    "id": 85,
+    "ru": ". Подтвердите почту, затем войдите с вашим email и паролем.",
+    "locations": [
+      "app\\auth.tsx:204"
+    ]
+  },
+  {
+    "id": 86,
+    "ru": "Перейти ко входу",
+    "locations": [
+      "app\\auth.tsx:210"
+    ]
+  },
+  {
+    "id": 87,
+    "ru": "Отправить ещё раз",
+    "locations": [
+      "app\\auth.tsx:217"
+    ]
+  },
+  {
+    "id": 88,
+    "ru": "Закрыть",
+    "locations": [
+      "app\\auth.tsx:222",
+      "app\\wish.tsx:344",
+      "src\\components\\WishEditorScreen.tsx:465"
+    ]
+  },
+  {
+    "id": 89,
+    "ru": "Пара не найдена",
+    "locations": [
+      "app\\daily-question.tsx:38"
+    ]
+  },
+  {
+    "id": 90,
+    "ru": "Не удалось сохранить",
+    "locations": [
+      "app\\daily-question.tsx:60",
+      "app\\question-detail.tsx:46",
+      "src\\components\\IntimateQuestionSettings.tsx:42"
+    ]
+  },
+  {
+    "id": 91,
+    "ru": "Каждый день — общий вопрос об отношениях. Ответы откроются, когда ответите оба. Время уведомления одно для пары. Можно поставить раздел на паузу. Личные вопросы каждый включает для себя отдельно; они доступны только по согласию обоих совершеннолетних партнёров.",
+    "locations": [
+      "app\\daily-question.tsx:76"
+    ]
+  },
+  {
+    "id": 92,
+    "ru": "Начать",
+    "locations": [
+      "app\\daily-question.tsx:77"
+    ]
+  },
+  {
+    "id": 93,
+    "ru": "Не удалось включить вопросы. Попробуйте снова.",
+    "locations": [
+      "app\\daily-question.tsx:79"
+    ]
+  },
+  {
+    "id": 94,
+    "ru": "Пока не включать",
+    "locations": [
+      "app\\daily-question.tsx:80"
+    ]
+  },
+  {
+    "id": 95,
+    "ru": "Не удалось сохранить настройку.",
+    "locations": [
+      "app\\daily-question.tsx:82"
+    ]
+  },
+  {
+    "id": 96,
+    "ru": "Не удалось загрузить вопросы. Проверьте подключение и применение миграции.",
+    "locations": [
+      "app\\daily-question.tsx:85"
+    ]
+  },
+  {
+    "id": 97,
+    "ru": "Не удалось загрузить историю",
+    "locations": [
+      "app\\daily-question.tsx:103"
+    ]
+  },
+  {
+    "id": 98,
+    "ru": "Нажмите «Ещё», чтобы повторить.",
+    "locations": [
+      "app\\daily-question.tsx:103"
+    ]
+  },
+  {
+    "id": 99,
+    "ru": "Повторить",
+    "locations": [
+      "app\\daily-question.tsx:113",
+      "app\\notes.tsx:95",
+      "app\\question-detail.tsx:56",
+      "app\\statistics.tsx:93",
+      "app\\wish.tsx:212",
+      "app\\wishlists.tsx:191",
+      "src\\components\\WishEditorScreen.tsx:315"
+    ]
+  },
+  {
+    "id": 100,
+    "ru": "Пригласите партнёра, чтобы отвечать на общие вопросы вместе.",
+    "locations": [
+      "app\\daily-question.tsx:117"
+    ]
+  },
+  {
+    "id": 101,
+    "ru": "Ежедневные вопросы",
+    "locations": [
+      "app\\daily-question.tsx:123",
+      "app\\daily-question.tsx:123"
+    ]
+  },
+  {
+    "id": 102,
+    "ru": "Включены у обоих",
+    "locations": [
+      "app\\daily-question.tsx:127"
+    ]
+  },
+  {
+    "id": 103,
+    "ru": "Ждём, когда партнёр включит вопросы",
+    "locations": [
+      "app\\daily-question.tsx:127"
+    ]
+  },
+  {
+    "id": 104,
+    "ru": "Вопросы на паузе",
+    "locations": [
+      "app\\daily-question.tsx:127"
+    ]
+  },
+  {
+    "id": 105,
+    "ru": "Этот вопрос пока не загружен. Откройте историю и нажмите «Ещё».",
+    "locations": [
+      "app\\daily-question.tsx:131"
+    ]
+  },
+  {
+    "id": 106,
+    "ru": "На сегодня нового вопроса нет. Все доступные вопросы уже пройдены — банк будет пополняться.",
+    "locations": [
+      "app\\daily-question.tsx:131"
+    ]
+  },
+  {
+    "id": 107,
+    "ru": "Новый вопрос появится, когда вы оба включите раздел.",
+    "locations": [
+      "app\\daily-question.tsx:131"
+    ]
+  },
+  {
+    "id": 108,
+    "ru": "К вопросу на сегодня",
+    "locations": [
+      "app\\daily-question.tsx:132"
+    ]
+  },
+  {
+    "id": 109,
+    "ru": "Скрыть историю вопросов",
+    "locations": [
+      "app\\daily-question.tsx:164"
+    ]
+  },
+  {
+    "id": 110,
+    "ru": "Открыть историю вопросов",
+    "locations": [
+      "app\\daily-question.tsx:164"
+    ]
+  },
+  {
+    "id": 111,
+    "ru": "История",
+    "locations": [
+      "app\\daily-question.tsx:167"
+    ]
+  },
+  {
+    "id": 112,
+    "ru": "Здесь появятся ваши вопросы.",
+    "locations": [
+      "app\\daily-question.tsx:179"
+    ]
+  },
+  {
+    "id": 113,
+    "ru": "Отменён",
+    "locations": [
+      "app\\daily-question.tsx:181"
+    ]
+  },
+  {
+    "id": 114,
+    "ru": "Пропущен",
+    "locations": [
+      "app\\daily-question.tsx:181"
+    ]
+  },
+  {
+    "id": 115,
+    "ru": "Оба ответили",
+    "locations": [
+      "app\\daily-question.tsx:181"
+    ]
+  },
+  {
+    "id": 116,
+    "ru": "Разрешите уведомления",
+    "locations": [
+      "app\\date-form.tsx:78",
+      "app\\profile.tsx:198",
+      "app\\reminders.tsx:75"
+    ]
+  },
+  {
+    "id": 117,
+    "ru": "Открыть настройки",
+    "locations": [
+      "app\\date-form.tsx:82",
+      "app\\profile.tsx:202",
+      "app\\reminders.tsx:79",
+      "app\\reminders.tsx:110"
+    ]
+  },
+  {
+    "id": 118,
+    "ru": "Отмена",
+    "locations": [
+      "app\\date-form.tsx:83",
+      "app\\date-form.tsx:192",
+      "app\\notes.tsx:134",
+      "app\\pair.tsx:49",
+      "app\\pair.tsx:75",
+      "app\\profile.tsx:203",
+      "app\\profile.tsx:492",
+      "app\\profile.tsx:536",
+      "app\\profile.tsx:633",
+      "app\\profile.tsx:668",
+      "app\\reminders.tsx:80",
+      "app\\wish.tsx:169",
+      "src\\components\\AppDatePicker.tsx:281",
+      "src\\components\\AppTimePicker.tsx:31",
+      "src\\components\\AppTimePicker.tsx:65",
+      "src\\components\\DateCategoryPicker.tsx:109",
+      "src\\components\\DateCategoryPicker.tsx:113",
+      "src\\components\\DateCompletionEditor.tsx:50",
+      "src\\components\\IntimateQuestionSettings.tsx:53",
+      "src\\components\\NoteEditor.tsx:211",
+      "src\\components\\NoteEditor.tsx:232",
+      "src\\components\\ProfilePhotoModal.tsx:83",
+      "src\\components\\ProfilePhotoModal.tsx:123",
+      "src\\components\\WishEditorScreen.tsx:289"
+    ]
+  },
+  {
+    "id": 119,
+    "ru": "Проверьте дату",
+    "locations": [
+      "app\\date-form.tsx:109"
+    ]
+  },
+  {
+    "id": 120,
+    "ru": "Добавьте название и выберите корректную дату.",
+    "locations": [
+      "app\\date-form.tsx:110"
+    ]
+  },
+  {
+    "id": 121,
+    "ru": "Когда напомнить?",
+    "locations": [
+      "app\\date-form.tsx:117"
+    ]
+  },
+  {
+    "id": 122,
+    "ru": "Настройте хотя бы одно уведомление.",
+    "locations": [
+      "app\\date-form.tsx:118"
+    ]
+  },
+  {
+    "id": 123,
+    "ru": "Проверьте уведомления",
+    "locations": [
+      "app\\date-form.tsx:126"
+    ]
+  },
+  {
+    "id": 124,
+    "ru": "Выберите будущее время не позже дня события.",
+    "locations": [
+      "app\\date-form.tsx:127"
+    ]
+  },
+  {
+    "id": 125,
+    "ru": "Одинаковые уведомления",
+    "locations": [
+      "app\\date-form.tsx:133"
+    ]
+  },
+  {
+    "id": 126,
+    "ru": "Выберите разное время для каждого уведомления.",
+    "locations": [
+      "app\\date-form.tsx:133"
+    ]
+  },
+  {
+    "id": 127,
+    "ru": "Выберите категорию",
+    "locations": [
+      "app\\date-form.tsx:140"
+    ]
+  },
+  {
+    "id": 128,
+    "ru": "Добавьте категорию через меню «…» на главном экране раздела «Даты», затем выберите её для даты.",
+    "locations": [
+      "app\\date-form.tsx:140"
+    ]
+  },
+  {
+    "id": 129,
+    "ru": "Не получилось сохранить",
+    "locations": [
+      "app\\date-form.tsx:157",
+      "src\\components\\WishEditorScreen.tsx:208"
+    ]
+  },
+  {
+    "id": 130,
+    "ru": "Удалить дату?",
+    "locations": [
+      "app\\date-form.tsx:171"
+    ]
+  },
+  {
+    "id": 131,
+    "ru": "Она исчезнет из общего календаря у обоих партнёров.",
+    "locations": [
+      "app\\date-form.tsx:172"
+    ]
+  },
+  {
+    "id": 132,
+    "ru": "Удалить",
+    "locations": [
+      "app\\date-form.tsx:176",
+      "app\\wish.tsx:156",
+      "app\\wish.tsx:424",
+      "src\\components\\ProfilePhotoModal.tsx:63",
+      "src\\components\\WishEditorScreen.tsx:271"
+    ]
+  },
+  {
+    "id": 133,
+    "ru": "Не получилось удалить",
+    "locations": [
+      "app\\date-form.tsx:185"
+    ]
+  },
+  {
+    "id": 134,
+    "ru": "Редактирование даты",
+    "locations": [
+      "app\\date-form.tsx:201"
+    ]
+  },
+  {
+    "id": 135,
+    "ru": "Новая дата",
+    "locations": [
+      "app\\date-form.tsx:201"
+    ]
+  },
+  {
+    "id": 136,
+    "ru": "Название",
+    "locations": [
+      "app\\date-form.tsx:207",
+      "src\\components\\DateCategoryPicker.tsx:96",
+      "src\\components\\NoteEditor.tsx:237",
+      "src\\components\\WishEditorScreen.tsx:348"
+    ]
+  },
+  {
+    "id": 137,
+    "ru": "Например, наша годовщина",
+    "locations": [
+      "app\\date-form.tsx:208"
+    ]
+  },
+  {
+    "id": 138,
+    "ru": "Описание",
+    "locations": [
+      "app\\date-form.tsx:216",
+      "src\\components\\WishEditorScreen.tsx:358"
+    ]
+  },
+  {
+    "id": 139,
+    "ru": "Добавьте детали, планы или важное напоминание",
+    "locations": [
+      "app\\date-form.tsx:217"
+    ]
+  },
+  {
+    "id": 140,
+    "ru": "Дата события",
+    "locations": [
+      "app\\date-form.tsx:236"
+    ]
+  },
+  {
+    "id": 141,
+    "ru": "Повторение",
+    "locations": [
+      "app\\date-form.tsx:243",
+      "app\\date.tsx:72"
+    ]
+  },
+  {
+    "id": 142,
+    "ru": "Один раз",
+    "locations": [
+      "app\\date-form.tsx:248",
+      "app\\date.tsx:72"
+    ]
+  },
+  {
+    "id": 143,
+    "ru": "Каждый год",
+    "locations": [
+      "app\\date-form.tsx:249",
+      "app\\date.tsx:72"
+    ]
+  },
+  {
+    "id": 144,
+    "ru": "Категория",
+    "locations": [
+      "app\\date-form.tsx:255",
+      "app\\date.tsx:73"
+    ]
+  },
+  {
+    "id": 145,
+    "ru": "Напомнить об этой дате",
+    "locations": [
+      "app\\date-form.tsx:269",
+      "app\\date-form.tsx:273"
+    ]
+  },
+  {
+    "id": 146,
+    "ru": "Уведомления придут на это устройство",
+    "locations": [
+      "app\\date-form.tsx:270"
+    ]
+  },
+  {
+    "id": 147,
+    "ru": "Когда напомнить",
+    "locations": [
+      "app\\date-form.tsx:283"
+    ]
+  },
+  {
+    "id": 148,
+    "ru": "Текст уведомления",
+    "locations": [
+      "app\\date-form.tsx:289"
+    ]
+  },
+  {
+    "id": 149,
+    "ru": "Удалить уведомление",
+    "locations": [
+      "app\\date-form.tsx:306"
+    ]
+  },
+  {
+    "id": 150,
+    "ru": "Настроить день",
+    "locations": [
+      "app\\date-form.tsx:311"
+    ]
+  },
+  {
+    "id": 151,
+    "ru": "День уведомления",
+    "locations": [
+      "app\\date-form.tsx:319"
+    ]
+  },
+  {
+    "id": 152,
+    "ru": "Сохранить изменения",
+    "locations": [
+      "app\\date-form.tsx:339",
+      "src\\components\\QuestionCard.tsx:26"
+    ]
+  },
+  {
+    "id": 153,
+    "ru": "Удалить дату",
+    "locations": [
+      "app\\date-form.tsx:344"
+    ]
+  },
+  {
+    "id": 154,
+    "ru": "Дата не найдена",
+    "locations": [
+      "app\\date.tsx:38"
+    ]
+  },
+  {
+    "id": 155,
+    "ru": "Возможно, она уже была удалена.",
+    "locations": [
+      "app\\date.tsx:39"
+    ]
+  },
+  {
+    "id": 156,
+    "ru": "К списку дат",
+    "locations": [
+      "app\\date.tsx:40"
+    ]
+  },
+  {
+    "id": 157,
+    "ru": "Без категории",
+    "locations": [
+      "app\\date.tsx:45"
+    ]
+  },
+  {
+    "id": 158,
+    "ru": "Редактировать дату",
+    "locations": [
+      "app\\date.tsx:54"
+    ]
+  },
+  {
+    "id": 159,
+    "ru": "Ближайшая",
+    "locations": [
+      "app\\date.tsx:74"
+    ]
+  },
+  {
+    "id": 160,
+    "ru": "Не настроены",
+    "locations": [
+      "app\\date.tsx:83"
+    ]
+  },
+  {
+    "id": 161,
+    "ru": "Настроить напоминания",
+    "locations": [
+      "app\\date.tsx:87"
+    ]
+  },
+  {
+    "id": 162,
+    "ru": "Изменить",
+    "locations": [
+      "app\\date.tsx:91"
+    ]
+  },
+  {
+    "id": 163,
+    "ru": "Откройте раздел «Ещё».",
+    "locations": [
+      "app\\delete-account.tsx:11"
+    ]
+  },
+  {
+    "id": 164,
+    "ru": "Перейдите в «Профиль».",
+    "locations": [
+      "app\\delete-account.tsx:12"
+    ]
+  },
+  {
+    "id": 165,
+    "ru": "Нажмите «Удалить аккаунт и данные».",
+    "locations": [
+      "app\\delete-account.tsx:13"
+    ]
+  },
+  {
+    "id": 166,
+    "ru": "Подтвердите окончательное удаление.",
+    "locations": [
+      "app\\delete-account.tsx:14"
+    ]
+  },
+  {
+    "id": 167,
+    "ru": "аккаунт, email, имя профиля и активные сессии;",
+    "locations": [
+      "app\\delete-account.tsx:18"
+    ]
+  },
+  {
+    "id": 168,
+    "ru": "push-токены, настройки вопросов и ваши ответы;",
+    "locations": [
+      "app\\delete-account.tsx:19"
+    ]
+  },
+  {
+    "id": 169,
+    "ru": "созданные вами даты, желания, комментарии и загруженные фотографии;",
+    "locations": [
+      "app\\delete-account.tsx:20"
+    ]
+  },
+  {
+    "id": 170,
+    "ru": "локальная сессия, черновики и настройки напоминаний на текущем устройстве — при удалении внутри приложения;",
+    "locations": [
+      "app\\delete-account.tsx:21"
+    ]
+  },
+  {
+    "id": 171,
+    "ru": "личное пространство и всё его содержимое, если к нему не присоединён партнёр.",
+    "locations": [
+      "app\\delete-account.tsx:22"
+    ]
+  },
+  {
+    "id": 172,
+    "ru": "Запрос через поддержку выполняется не позднее 30 календарных дней после подтверждения владения аккаунтом. Переписка по запросу хранится ещё 30 дней после его выполнения, затем удаляется.",
+    "locations": [
+      "app\\delete-account.tsx:26"
+    ]
+  },
+  {
+    "id": 173,
+    "ru": "После завершения удаления данные исчезают из активной базы и файлового хранилища. Остаточные записи могут сохраняться в резервных копиях базы Supabase до 7 дней, а в технических журналах Supabase — до 1 дня. Загруженные фотографии в резервные копии базы не входят.",
+    "locations": [
+      "app\\delete-account.tsx:27"
+    ]
+  },
+  {
+    "id": 174,
+    "ru": "Совместные материалы без однозначно определённого автора могут оставаться у партнёра до удаления соответствующего материала или аккаунта партнёра. Связь с удалённым аккаунтом удаляется.",
+    "locations": [
+      "app\\delete-account.tsx:28"
+    ]
+  },
+  {
+    "id": 175,
+    "ru": "Локальные черновики и настройки на других устройствах остаются до очистки данных приложения или удаления приложения с соответствующего устройства.",
+    "locations": [
+      "app\\delete-account.tsx:29"
+    ]
+  },
+  {
+    "id": 176,
+    "ru": "Здравствуйте!",
+    "locations": [
+      "app\\delete-account.tsx:33"
+    ]
+  },
+  {
+    "id": 177,
+    "ru": "Email аккаунта: ",
+    "locations": [
+      "app\\delete-account.tsx:36"
+    ]
+  },
+  {
+    "id": 178,
+    "ru": "Удаление аккаунта и данных",
+    "locations": [
+      "app\\delete-account.tsx:53",
+      "app\\privacy.tsx:173"
+    ]
+  },
+  {
+    "id": 179,
+    "ru": "Выберите удобный способ отправить запрос",
+    "locations": [
+      "app\\delete-account.tsx:54"
+    ]
+  },
+  {
+    "id": 180,
+    "ru": "Важно",
+    "locations": [
+      "app\\delete-account.tsx:59"
+    ]
+  },
+  {
+    "id": 181,
+    "ru": "Удаление нельзя отменить",
+    "locations": [
+      "app\\delete-account.tsx:60"
+    ]
+  },
+  {
+    "id": 182,
+    "ru": "После удаления вы потеряете доступ к аккаунту. Повторный вход и восстановление удалённых данных будут невозможны.",
+    "locations": [
+      "app\\delete-account.tsx:61"
+    ]
+  },
+  {
+    "id": 183,
+    "ru": "Удалить аккаунт в приложении",
+    "locations": [
+      "app\\delete-account.tsx:67"
+    ]
+  },
+  {
+    "id": 184,
+    "ru": "Это самый быстрый способ, если вы можете войти в приложение",
+    "locations": [
+      "app\\delete-account.tsx:68"
+    ]
+  },
+  {
+    "id": 185,
+    "ru": "Запросить удаление без доступа к приложению",
+    "locations": [
+      "app\\delete-account.tsx:80"
+    ]
+  },
+  {
+    "id": 186,
+    "ru": "Напишите с адреса, который использовался для регистрации. В теме письма укажите «Удаление аккаунта „",
+    "locations": [
+      "app\\delete-account.tsx:81"
+    ]
+  },
+  {
+    "id": 187,
+    "ru": "“». Мы можем запросить подтверждение владения аккаунтом, но пароль сообщать не нужно.",
+    "locations": [
+      "app\\delete-account.tsx:82"
+    ]
+  },
+  {
+    "id": 188,
+    "ru": "После подтверждения владения аккаунтом запрос будет выполнен не позднее 30 календарных дней. Когда удаление завершится, мы ответим на ваше письмо.",
+    "locations": [
+      "app\\delete-account.tsx:84"
+    ]
+  },
+  {
+    "id": 189,
+    "ru": "Никому не отправляйте пароль или код подтверждения входа.",
+    "locations": [
+      "app\\delete-account.tsx:87"
+    ]
+  },
+  {
+    "id": 190,
+    "ru": "Написать в поддержку",
+    "locations": [
+      "app\\delete-account.tsx:100"
+    ]
+  },
+  {
+    "id": 191,
+    "ru": "Email поддержки будет указан до публикации приложения.",
+    "locations": [
+      "app\\delete-account.tsx:106",
+      "app\\privacy.tsx:195"
+    ]
+  },
+  {
+    "id": 192,
+    "ru": "Какие данные удаляются",
+    "locations": [
+      "app\\delete-account.tsx:111"
+    ]
+  },
+  {
+    "id": 193,
+    "ru": "Какие данные могут сохраниться и как долго",
+    "locations": [
+      "app\\delete-account.tsx:118"
+    ]
+  },
+  {
+    "id": 194,
+    "ru": "Чтобы совместный материал не остался у партнёра, удалите его в приложении до удаления аккаунта.",
+    "locations": [
+      "app\\delete-account.tsx:125"
+    ]
+  },
+  {
+    "id": 195,
+    "ru": "Подробнее об обработке данных",
+    "locations": [
+      "app\\delete-account.tsx:137"
+    ]
+  },
+  {
+    "id": 196,
+    "ru": "Политика конфиденциальности",
+    "locations": [
+      "app\\delete-account.tsx:138",
+      "app\\privacy.tsx:130",
+      "app\\privacy.tsx:139"
+    ]
+  },
+  {
+    "id": 197,
+    "ru": "Проверяем подтверждение",
+    "locations": [
+      "app\\email-confirmed.tsx:23"
+    ]
+  },
+  {
+    "id": 198,
+    "ru": "Почта не подтверждена",
+    "locations": [
+      "app\\email-confirmed.tsx:23"
+    ]
+  },
+  {
+    "id": 199,
+    "ru": "Почта подтверждена",
+    "locations": [
+      "app\\email-confirmed.tsx:23"
+    ]
+  },
+  {
+    "id": 200,
+    "ru": "Пожалуйста, подождите.",
+    "locations": [
+      "app\\email-confirmed.tsx:41"
+    ]
+  },
+  {
+    "id": 201,
+    "ru": "Эту страницу можно закрыть.",
+    "locations": [
+      "app\\email-confirmed.tsx:44"
+    ]
+  },
+  {
+    "id": 202,
+    "ru": "В день события",
+    "locations": [
+      "app\\event-reminders.tsx:17"
+    ]
+  },
+  {
+    "id": 203,
+    "ru": "За день до события",
+    "locations": [
+      "app\\event-reminders.tsx:20"
+    ]
+  },
+  {
+    "id": 204,
+    "ru": "Все уведомления",
+    "locations": [
+      "app\\event-reminders.tsx:68"
+    ]
+  },
+  {
+    "id": 205,
+    "ru": "Изменить уведомления",
+    "locations": [
+      "app\\event-reminders.tsx:87"
+    ]
+  },
+  {
+    "id": 206,
+    "ru": "Событие не найдено",
+    "locations": [
+      "app\\event-reminders.tsx:97"
+    ]
+  },
+  {
+    "id": 207,
+    "ru": "Вернуться",
+    "locations": [
+      "app\\event-reminders.tsx:98"
+    ]
+  },
+  {
+    "id": 208,
+    "ru": "Не удалось загрузить заметки. Проверьте подключение и настройку базы.",
+    "locations": [
+      "app\\notes.tsx:47"
+    ]
+  },
+  {
+    "id": 209,
+    "ru": "Все заметки",
+    "locations": [
+      "app\\notes.tsx:84"
+    ]
+  },
+  {
+    "id": 210,
+    "ru": "Корзина",
+    "locations": [
+      "app\\notes.tsx:84"
+    ]
+  },
+  {
+    "id": 211,
+    "ru": "Поиск заметок",
+    "locations": [
+      "app\\notes.tsx:88"
+    ]
+  },
+  {
+    "id": 212,
+    "ru": "Найти в наших заметках",
+    "locations": [
+      "app\\notes.tsx:88"
+    ]
+  },
+  {
+    "id": 213,
+    "ru": "Корзина · можно восстановить",
+    "locations": [
+      "app\\notes.tsx:89"
+    ]
+  },
+  {
+    "id": 214,
+    "ru": "＋ Заметка",
+    "locations": [
+      "app\\notes.tsx:91"
+    ]
+  },
+  {
+    "id": 215,
+    "ru": "＋ Чек-лист",
+    "locations": [
+      "app\\notes.tsx:92"
+    ]
+  },
+  {
+    "id": 216,
+    "ru": "Ничего не найдено",
+    "locations": [
+      "app\\notes.tsx:102"
+    ]
+  },
+  {
+    "id": 217,
+    "ru": "В корзине пока пусто",
+    "locations": [
+      "app\\notes.tsx:102"
+    ]
+  },
+  {
+    "id": 218,
+    "ru": "Здесь будут наши идеи, списки и важные мелочи.",
+    "locations": [
+      "app\\notes.tsx:102"
+    ]
+  },
+  {
+    "id": 219,
+    "ru": "Без названия",
+    "locations": [
+      "app\\notes.tsx:108",
+      "src\\components\\NoteEditor.tsx:163",
+      "src\\components\\NoteEditor.tsx:237"
+    ]
+  },
+  {
+    "id": 220,
+    "ru": "Пока без текста",
+    "locations": [
+      "app\\notes.tsx:111"
+    ]
+  },
+  {
+    "id": 221,
+    "ru": "Пока без пунктов",
+    "locations": [
+      "app\\notes.tsx:111"
+    ]
+  },
+  {
+    "id": 222,
+    "ru": "Партнёр",
+    "locations": [
+      "app\\notes.tsx:112",
+      "src\\services\\wishes.ts:81",
+      "src\\utils\\wishlists.ts:23"
+    ]
+  },
+  {
+    "id": 223,
+    "ru": "Очистить корзину",
+    "locations": [
+      "app\\notes.tsx:116"
+    ]
+  },
+  {
+    "id": 224,
+    "ru": "Очистить корзину?",
+    "locations": [
+      "app\\notes.tsx:121"
+    ]
+  },
+  {
+    "id": 225,
+    "ru": "Все заметки в корзине, включая скрытые поиском, будут удалены навсегда у вас обоих. Восстановить их не получится.",
+    "locations": [
+      "app\\notes.tsx:122"
+    ]
+  },
+  {
+    "id": 226,
+    "ru": "Удалить навсегда",
+    "locations": [
+      "app\\notes.tsx:124",
+      "app\\profile.tsx:615"
+    ]
+  },
+  {
+    "id": 227,
+    "ru": "Корзина обновилась",
+    "locations": [
+      "app\\notes.tsx:131"
+    ]
+  },
+  {
+    "id": 228,
+    "ru": "Часть заметок уже изменена или восстановлена. Они не удалены.",
+    "locations": [
+      "app\\notes.tsx:131"
+    ]
+  },
+  {
+    "id": 229,
+    "ru": "Не удалось очистить корзину",
+    "locations": [
+      "app\\notes.tsx:132"
+    ]
+  },
+  {
+    "id": 230,
+    "ru": "Проверьте подключение и попробуйте снова.",
+    "locations": [
+      "app\\notes.tsx:132"
+    ]
+  },
+  {
+    "id": 231,
+    "ru": "Не получилось подключиться",
+    "locations": [
+      "app\\pair.tsx:30"
+    ]
+  },
+  {
+    "id": 232,
+    "ru": "Вернуться в пространство",
+    "locations": [
+      "app\\pair.tsx:35"
+    ]
+  },
+  {
+    "id": 233,
+    "ru": "Вместе, когда будете готовы",
+    "locations": [
+      "app\\pair.tsx:37"
+    ]
+  },
+  {
+    "id": 234,
+    "ru": "Даты, желания и заметки доступны и без партнёра.",
+    "locations": [
+      "app\\pair.tsx:38"
+    ]
+  },
+  {
+    "id": 235,
+    "ru": "Открыть моё пространство",
+    "locations": [
+      "app\\pair.tsx:40"
+    ]
+  },
+  {
+    "id": 236,
+    "ru": "Пригласить партнёра",
+    "locations": [
+      "app\\pair.tsx:42",
+      "src\\components\\InvitePartnerCallout.tsx:21",
+      "src\\components\\InvitePartnerCallout.tsx:33"
+    ]
+  },
+  {
+    "id": 237,
+    "ru": "После подключения все ваши даты, желания, фото и заметки, включая корзину, станут доступны вам обоим.",
+    "locations": [
+      "app\\pair.tsx:43"
+    ]
+  },
+  {
+    "id": 238,
+    "ru": "Код действует до",
+    "locations": [
+      "app\\pair.tsx:45"
+    ]
+  },
+  {
+    "id": 239,
+    "ru": "Поделиться кодом",
+    "locations": [
+      "app\\pair.tsx:46"
+    ]
+  },
+  {
+    "id": 240,
+    "ru": "Обновить код",
+    "locations": [
+      "app\\pair.tsx:47"
+    ]
+  },
+  {
+    "id": 241,
+    "ru": "Создать код приглашения",
+    "locations": [
+      "app\\pair.tsx:47"
+    ]
+  },
+  {
+    "id": 242,
+    "ru": "Открыть общее пространство?",
+    "locations": [
+      "app\\pair.tsx:48"
+    ]
+  },
+  {
+    "id": 243,
+    "ru": "Подключившийся по коду человек получит доступ ко всем данным вашего пространства. Передавайте код только своему партнёру. Новый код отменит предыдущий.",
+    "locations": [
+      "app\\pair.tsx:48"
+    ]
+  },
+  {
+    "id": 244,
+    "ru": "Создать код",
+    "locations": [
+      "app\\pair.tsx:49"
+    ]
+  },
+  {
+    "id": 245,
+    "ru": "У меня есть код",
+    "locations": [
+      "app\\pair.tsx:52"
+    ]
+  },
+  {
+    "id": 246,
+    "ru": "Код партнёра",
+    "locations": [
+      "app\\pair.tsx:53"
+    ]
+  },
+  {
+    "id": 247,
+    "ru": "Обновить список категорий",
+    "locations": [
+      "app\\pair.tsx:54"
+    ]
+  },
+  {
+    "id": 248,
+    "ru": "Продолжить",
+    "locations": [
+      "app\\pair.tsx:54"
+    ]
+  },
+  {
+    "id": 249,
+    "ru": "Категории общего пространства",
+    "locations": [
+      "app\\pair.tsx:66"
+    ]
+  },
+  {
+    "id": 250,
+    "ru": "Одинаковые названия объединятся. Чтобы оставить не больше 6 категорий, укажите одинаковое название для тех, которые хотите объединить. Все даты сохранятся.",
+    "locations": [
+      "app\\pair.tsx:67"
+    ]
+  },
+  {
+    "id": 251,
+    "ru": "Моя",
+    "locations": [
+      "app\\pair.tsx:69"
+    ]
+  },
+  {
+    "id": 252,
+    "ru": "Партнёра",
+    "locations": [
+      "app\\pair.tsx:69"
+    ]
+  },
+  {
+    "id": 253,
+    "ru": "После объединения:",
+    "locations": [
+      "app\\pair.tsx:72"
+    ]
+  },
+  {
+    "id": 254,
+    "ru": "из 6 категорий",
+    "locations": [
+      "app\\pair.tsx:72"
+    ]
+  },
+  {
+    "id": 255,
+    "ru": "Объединить пространства",
+    "locations": [
+      "app\\pair.tsx:73"
+    ]
+  },
+  {
+    "id": 256,
+    "ru": "Объединить ваши данные?",
+    "locations": [
+      "app\\pair.tsx:74"
+    ]
+  },
+  {
+    "id": 257,
+    "ru": "Даты, желания с фото и комментариями, заметки и корзина обоих пользователей станут общими. Личные желания останутся в списках их владельцев. Для счётчика дней используем дату начала отношений партнёра, а если она не задана — вашу. Отменить объединение в приложении нельзя.",
+    "locations": [
+      "app\\pair.tsx:74"
+    ]
+  },
+  {
+    "id": 258,
+    "ru": "Объединить",
+    "locations": [
+      "app\\pair.tsx:75"
+    ]
+  },
+  {
+    "id": 259,
+    "ru": "1. Оператор и область действия",
+    "locations": [
+      "app\\privacy.tsx:15"
+    ]
+  },
+  {
+    "id": 260,
+    "ru": "2. Какие данные обрабатываются",
+    "locations": [
+      "app\\privacy.tsx:22"
+    ]
+  },
+  {
+    "id": 261,
+    "ru": "данные аккаунта: адрес электронной почты, имя профиля, идентификатор пользователя и данные сессии;",
+    "locations": [
+      "app\\privacy.tsx:23"
+    ]
+  },
+  {
+    "id": 262,
+    "ru": "данные пары: состав пары, дата начала отношений, код приглашения и технические сведения об объединении пространств;",
+    "locations": [
+      "app\\privacy.tsx:24"
+    ]
+  },
+  {
+    "id": 263,
+    "ru": "созданное содержимое: важные даты и категории, отметки выполнения, заметки и списки, желания, описания, комментарии и выбранные фотографии;",
+    "locations": [
+      "app\\privacy.tsx:25"
+    ]
+  },
+  {
+    "id": 264,
+    "ru": "вопросы дня: настройки, подтверждение совершеннолетия для категории вопросов об интимной стороне отношений, выбранное время, часовой пояс, вопросы и ответы пользователей;",
+    "locations": [
+      "app\\privacy.tsx:26"
+    ]
+  },
+  {
+    "id": 265,
+    "ru": "уведомления: Expo push-токен и сведения, необходимые поставщикам уведомлений для доставки сообщения;",
+    "locations": [
+      "app\\privacy.tsx:27"
+    ]
+  },
+  {
+    "id": 266,
+    "ru": "служебные письма: адрес получателя, содержимое письма для подтверждения регистрации, восстановления доступа или изменения email и технические сведения о доставке;",
+    "locations": [
+      "app\\privacy.tsx:28"
+    ]
+  },
+  {
+    "id": 267,
+    "ru": "локальные данные: защищённая сессия, настройки напоминаний и временные черновики заметок;",
+    "locations": [
+      "app\\privacy.tsx:29"
+    ]
+  },
+  {
+    "id": 268,
+    "ru": "технические сведения: поставщики инфраструктуры могут обрабатывать IP-адрес, сведения о браузере или устройстве, время и результат запроса, идентификатор установки и журналы ошибок для безопасности и работоспособности сервиса.",
+    "locations": [
+      "app\\privacy.tsx:30"
+    ]
+  },
+  {
+    "id": 269,
+    "ru": "3. Пароль, разрешения и чувствительные сведения",
+    "locations": [
+      "app\\privacy.tsx:35"
+    ]
+  },
+  {
+    "id": 270,
+    "ru": "4. Для чего используются данные",
+    "locations": [
+      "app\\privacy.tsx:44"
+    ]
+  },
+  {
+    "id": 271,
+    "ru": "создание аккаунта, вход, восстановление доступа и защита сессии;",
+    "locations": [
+      "app\\privacy.tsx:45"
+    ]
+  },
+  {
+    "id": 272,
+    "ru": "отправка служебных писем для подтверждения регистрации, восстановления доступа и изменения email;",
+    "locations": [
+      "app\\privacy.tsx:46"
+    ]
+  },
+  {
+    "id": 273,
+    "ru": "синхронизация закрытого пространства пары между устройствами;",
+    "locations": [
+      "app\\privacy.tsx:47"
+    ]
+  },
+  {
+    "id": 274,
+    "ru": "хранение и показ созданных дат, заметок, желаний, фотографий, комментариев и ответов;",
+    "locations": [
+      "app\\privacy.tsx:48"
+    ]
+  },
+  {
+    "id": 275,
+    "ru": "доставка локальных напоминаний и push-уведомлений, выбранных пользователем;",
+    "locations": [
+      "app\\privacy.tsx:49"
+    ]
+  },
+  {
+    "id": 276,
+    "ru": "ответы на обращения в поддержку, обеспечение безопасности, предотвращение злоупотреблений и устранение ошибок.",
+    "locations": [
+      "app\\privacy.tsx:50"
+    ]
+  },
+  {
+    "id": 277,
+    "ru": "5. Кто видит данные и кому они передаются",
+    "locations": [
+      "app\\privacy.tsx:55"
+    ]
+  },
+  {
+    "id": 278,
+    "ru": "Содержимое общего пространства доступно пользователю и связанному с ним партнёру. Ответ на вопрос дня до раскрытия доступен только его автору и открывается партнёру после ответа обоих. Не передавайте код приглашения посторонним.",
+    "locations": [
+      "app\\privacy.tsx:56"
+    ]
+  },
+  {
+    "id": 279,
+    "ru": "Эти организации выступают поставщиками услуг и получают только сведения, необходимые для соответствующей функции. Оператор также может раскрыть данные, если этого требует применимый закон или действительный запрос уполномоченного органа.",
+    "locations": [
+      "app\\privacy.tsx:58"
+    ]
+  },
+  {
+    "id": 280,
+    "ru": "Оператор технически имеет административный доступ к облачному проекту. Он используется только для поддержки, безопасности, устранения ошибок, исполнения запроса пользователя или требования закона.",
+    "locations": [
+      "app\\privacy.tsx:59"
+    ]
+  },
+  {
+    "id": 281,
+    "ru": "6. Продажа данных, реклама и аналитика",
+    "locations": [
+      "app\\privacy.tsx:64"
+    ]
+  },
+  {
+    "id": 282,
+    "ru": "Отслеживание открытий писем и переходов по ссылкам в Resend не используется. Сохраняются только сведения, необходимые для отправки, защиты от злоупотреблений и контроля результата доставки.",
+    "locations": [
+      "app\\privacy.tsx:66"
+    ]
+  },
+  {
+    "id": 283,
+    "ru": "7. Хранение и трансграничная обработка",
+    "locations": [
+      "app\\privacy.tsx:72"
+    ]
+  },
+  {
+    "id": 284,
+    "ru": "Данные в активной базе и файловом хранилище сохраняются, пока существует аккаунт либо пока они необходимы для соответствующей функции. Отдельные записи пользователь может удалять непосредственно в приложении.",
+    "locations": [
+      "app\\privacy.tsx:74"
+    ]
+  },
+  {
+    "id": 285,
+    "ru": "После удаления данных остаточные записи могут сохраняться в автоматических резервных копиях базы Supabase до 7 дней, а в технических журналах Supabase — до 1 дня, после чего удаляются автоматически. Загруженные фотографии не входят в резервные копии базы данных. При текущем тарифе Resend сведения о служебных письмах и их доставке хранятся до 30 дней.",
+    "locations": [
+      "app\\privacy.tsx:75"
+    ]
+  },
+  {
+    "id": 286,
+    "ru": "8. Как защищаются данные",
+    "locations": [
+      "app\\privacy.tsx:80"
+    ]
+  },
+  {
+    "id": 287,
+    "ru": "Передача данных между приложением и облачными сервисами выполняется по HTTPS с использованием современного шифрования. Доступ к данным пары ограничивается авторизацией, политиками доступа базы данных и проверками на сервере.",
+    "locations": [
+      "app\\privacy.tsx:81"
+    ]
+  },
+  {
+    "id": 288,
+    "ru": "Фотографии хранятся в закрытом хранилище и выдаются авторизованным участникам пространства по временным ссылкам. Сессия на поддерживаемых мобильных устройствах сохраняется в защищённом хранилище. Доступ администратора к инфраструктуре ограничивается необходимыми рабочими задачами.",
+    "locations": [
+      "app\\privacy.tsx:82"
+    ]
+  },
+  {
+    "id": 289,
+    "ru": "Ни один способ хранения не исключает риск полностью. При обнаружении инцидента оператор принимает разумные меры для ограничения последствий и выполняет обязанности по уведомлению, предусмотренные применимым законодательством.",
+    "locations": [
+      "app\\privacy.tsx:83"
+    ]
+  },
+  {
+    "id": 290,
+    "ru": "9. Удаление аккаунта и данных",
+    "locations": [
+      "app\\privacy.tsx:88"
+    ]
+  },
+  {
+    "id": 291,
+    "ru": "Удалить аккаунт можно в приложении: «Ещё → Профиль → Удалить аккаунт и данные». Внешняя инструкция и способ направить запрос доступны по адресу https://duet.by/delete-account.",
+    "locations": [
+      "app\\privacy.tsx:89"
+    ]
+  },
+  {
+    "id": 292,
+    "ru": "После завершения удаления удаляются аккаунт авторизации, профиль, участие в паре, push-токены, ответы, созданные даты, желания, комментарии и загруженные пользователем фотографии. Серверные сессии аккаунта прекращаются. При удалении внутри приложения локальная сессия, черновики и настройки очищаются на текущем устройстве.",
+    "locations": [
+      "app\\privacy.tsx:90"
+    ]
+  },
+  {
+    "id": 293,
+    "ru": "Если пространство использовалось вместе с партнёром, данные партнёра не удаляются. Совместные элементы без однозначно определённого автора могут оставаться у партнёра до удаления соответствующего материала или аккаунта партнёра, но связь с удалённым аккаунтом удаляется. Если партнёра нет, личное пространство удаляется целиком.",
+    "locations": [
+      "app\\privacy.tsx:91"
+    ]
+  },
+  {
+    "id": 294,
+    "ru": "Запрос через поддержку выполняется не позднее 30 календарных дней после подтверждения владения аккаунтом. Переписка по запросу хранится ещё 30 дней после его выполнения, затем удаляется. Локальные черновики на других устройствах не могут быть удалены удалённо; их можно удалить, очистив данные приложения или удалив приложение с соответствующего устройства.",
+    "locations": [
+      "app\\privacy.tsx:92"
+    ]
+  },
+  {
+    "id": 295,
+    "ru": "Остаточные записи в резервных копиях базы и технических журналах удаляются в сроки, указанные в разделе 7. Если применимый закон требует сохранить отдельные сведения для безопасности, предотвращения мошенничества или исполнения юридической обязанности, они хранятся только в течение установленного законом срока; оператор сообщит об этом пользователю.",
+    "locations": [
+      "app\\privacy.tsx:93"
+    ]
+  },
+  {
+    "id": 296,
+    "ru": "10. Платежи",
+    "locations": [
+      "app\\privacy.tsx:98"
+    ]
+  },
+  {
+    "id": 297,
+    "ru": "11. Ваши права и выбор",
+    "locations": [
+      "app\\privacy.tsx:104"
+    ]
+  },
+  {
+    "id": 298,
+    "ru": "получить сведения об обработке своих данных и запросить доступ к ним;",
+    "locations": [
+      "app\\privacy.tsx:105"
+    ]
+  },
+  {
+    "id": 299,
+    "ru": "исправлять имя и созданное содержимое или удалять отдельные записи;",
+    "locations": [
+      "app\\privacy.tsx:106"
+    ]
+  },
+  {
+    "id": 300,
+    "ru": "отозвать разрешения устройства и отключить уведомления или категорию вопросов об интимной стороне отношений;",
+    "locations": [
+      "app\\privacy.tsx:107"
+    ]
+  },
+  {
+    "id": 301,
+    "ru": "если вход в приложение недоступен, запросить через email поддержки удаление аккаунта и связанных с ним данных;",
+    "locations": [
+      "app\\privacy.tsx:108"
+    ]
+  },
+  {
+    "id": 302,
+    "ru": "отозвать согласие путём отключения необязательной функции или удаления аккаунта;",
+    "locations": [
+      "app\\privacy.tsx:109"
+    ]
+  },
+  {
+    "id": 303,
+    "ru": "обратиться в уполномоченный орган по защите персональных данных своей страны.",
+    "locations": [
+      "app\\privacy.tsx:110"
+    ]
+  },
+  {
+    "id": 304,
+    "ru": "12. Возрастные ограничения и изменения политики",
+    "locations": [
+      "app\\privacy.tsx:115"
+    ]
+  },
+  {
+    "id": 305,
+    "ru": "Политика может обновляться при изменении функций, поставщиков или требований законодательства. Новая редакция публикуется на этой странице с новой датой. О существенных изменениях пользователям может быть сообщено внутри приложения.",
+    "locations": [
+      "app\\privacy.tsx:117"
+    ]
+  },
+  {
+    "id": 306,
+    "ru": "Обновлено 7 октября 2026 года",
+    "locations": [
+      "app\\privacy.tsx:140"
+    ]
+  },
+  {
+    "id": 307,
+    "ru": "Коротко",
+    "locations": [
+      "app\\privacy.tsx:145"
+    ]
+  },
+  {
+    "id": 308,
+    "ru": "Открыть страницу удаления аккаунта",
+    "locations": [
+      "app\\privacy.tsx:167"
+    ]
+  },
+  {
+    "id": 309,
+    "ru": "Управление данными",
+    "locations": [
+      "app\\privacy.tsx:172"
+    ]
+  },
+  {
+    "id": 310,
+    "ru": "13. Контакты",
+    "locations": [
+      "app\\privacy.tsx:179"
+    ]
+  },
+  {
+    "id": 311,
+    "ru": "Написать",
+    "locations": [
+      "app\\privacy.tsx:190"
+    ]
+  },
+  {
+    "id": 312,
+    "ru": "Розовая",
+    "locations": [
+      "app\\profile.tsx:46",
+      "app\\profile.tsx:449"
+    ]
+  },
+  {
+    "id": 313,
+    "ru": "Изумрудная",
+    "locations": [
+      "app\\profile.tsx:47",
+      "app\\profile.tsx:456"
+    ]
+  },
+  {
+    "id": 314,
+    "ru": "Медовая",
+    "locations": [
+      "app\\profile.tsx:48",
+      "app\\profile.tsx:463"
+    ]
+  },
+  {
+    "id": 315,
+    "ru": "Сапфировая",
+    "locations": [
+      "app\\profile.tsx:49",
+      "app\\profile.tsx:470"
+    ]
+  },
+  {
+    "id": 316,
+    "ru": "Терракотовая",
+    "locations": [
+      "app\\profile.tsx:50",
+      "app\\profile.tsx:477"
+    ]
+  },
+  {
+    "id": 317,
+    "ru": "Графитовая",
+    "locations": [
+      "app\\profile.tsx:51",
+      "app\\profile.tsx:484"
+    ]
+  },
+  {
+    "id": 318,
+    "ru": "Без узора",
+    "locations": [
+      "app\\profile.tsx:55"
+    ]
+  },
+  {
+    "id": 319,
+    "ru": "Сердечки",
+    "locations": [
+      "app\\profile.tsx:56"
+    ]
+  },
+  {
+    "id": 320,
+    "ru": "Звёзды",
+    "locations": [
+      "app\\profile.tsx:57"
+    ]
+  },
+  {
+    "id": 321,
+    "ru": "Созвездие",
+    "locations": [
+      "app\\profile.tsx:58"
+    ]
+  },
+  {
+    "id": 322,
+    "ru": "Сердца и искры",
+    "locations": [
+      "app\\profile.tsx:59"
+    ]
+  },
+  {
+    "id": 323,
+    "ru": "Проверьте имя",
+    "locations": [
+      "app\\profile.tsx:169"
+    ]
+  },
+  {
+    "id": 324,
+    "ru": "Имя не может быть пустым.",
+    "locations": [
+      "app\\profile.tsx:170"
+    ]
+  },
+  {
+    "id": 325,
+    "ru": "Не получилось изменить имя",
+    "locations": [
+      "app\\profile.tsx:185"
+    ]
+  },
+  {
+    "id": 326,
+    "ru": "Не получилось изменить тему",
+    "locations": [
+      "app\\profile.tsx:225"
+    ]
+  },
+  {
+    "id": 327,
+    "ru": "Не получилось изменить фон",
+    "locations": [
+      "app\\profile.tsx:247"
+    ]
+  },
+  {
+    "id": 328,
+    "ru": "Назад в Ещё",
+    "locations": [
+      "app\\profile.tsx:266"
+    ]
+  },
+  {
+    "id": 329,
+    "ru": "Вы связаны",
+    "locations": [
+      "app\\profile.tsx:283"
+    ]
+  },
+  {
+    "id": 330,
+    "ru": "Личное пространство",
+    "locations": [
+      "app\\profile.tsx:283"
+    ]
+  },
+  {
+    "id": 331,
+    "ru": "О паре",
+    "locations": [
+      "app\\profile.tsx:294"
+    ]
+  },
+  {
+    "id": 332,
+    "ru": "Вместе с",
+    "locations": [
+      "app\\profile.tsx:306"
+    ]
+  },
+  {
+    "id": 333,
+    "ru": "Ваш профиль",
+    "locations": [
+      "app\\profile.tsx:320"
+    ]
+  },
+  {
+    "id": 334,
+    "ru": "Имя",
+    "locations": [
+      "app\\profile.tsx:323"
+    ]
+  },
+  {
+    "id": 335,
+    "ru": "Сохранить имя",
+    "locations": [
+      "app\\profile.tsx:332"
+    ]
+  },
+  {
+    "id": 336,
+    "ru": "Оформление",
+    "locations": [
+      "app\\profile.tsx:341"
+    ]
+  },
+  {
+    "id": 337,
+    "ru": "Язык",
+    "locations": [
+      "app\\profile.tsx:346"
+    ]
+  },
+  {
+    "id": 338,
+    "ru": "Русский",
+    "locations": [
+      "app\\profile.tsx:347",
+      "app\\profile.tsx:355"
+    ]
+  },
+  {
+    "id": 339,
+    "ru": "Фото профиля",
+    "locations": [
+      "app\\profile.tsx:363",
+      "app\\profile.tsx:373"
+    ]
+  },
+  {
+    "id": 340,
+    "ru": "Открыть настройку фото профиля",
+    "locations": [
+      "app\\profile.tsx:364"
+    ]
+  },
+  {
+    "id": 341,
+    "ru": "Фото добавлено",
+    "locations": [
+      "app\\profile.tsx:374"
+    ]
+  },
+  {
+    "id": 342,
+    "ru": "Добавить фото",
+    "locations": [
+      "app\\profile.tsx:374",
+      "src\\components\\ProfilePhotoModal.tsx:111",
+      "src\\components\\WishEditorScreen.tsx:400"
+    ]
+  },
+  {
+    "id": 343,
+    "ru": "Тема приложения",
+    "locations": [
+      "app\\profile.tsx:381",
+      "app\\profile.tsx:391",
+      "app\\profile.tsx:438"
+    ]
+  },
+  {
+    "id": 344,
+    "ru": "Открыть выбор темы",
+    "locations": [
+      "app\\profile.tsx:382"
+    ]
+  },
+  {
+    "id": 345,
+    "ru": "Фон приложения",
+    "locations": [
+      "app\\profile.tsx:399",
+      "app\\profile.tsx:409",
+      "app\\profile.tsx:520"
+    ]
+  },
+  {
+    "id": 346,
+    "ru": "Открыть выбор фонового узора",
+    "locations": [
+      "app\\profile.tsx:400"
+    ]
+  },
+  {
+    "id": 347,
+    "ru": "Закрыть выбор темы",
+    "locations": [
+      "app\\profile.tsx:431"
+    ]
+  },
+  {
+    "id": 348,
+    "ru": "Выберите настроение интерфейса",
+    "locations": [
+      "app\\profile.tsx:439"
+    ]
+  },
+  {
+    "id": 349,
+    "ru": "После смены темы приложение перезапустится",
+    "locations": [
+      "app\\profile.tsx:443"
+    ]
+  },
+  {
+    "id": 350,
+    "ru": "Закрыть выбор фона",
+    "locations": [
+      "app\\profile.tsx:513"
+    ]
+  },
+  {
+    "id": 351,
+    "ru": "Выберите декоративный узор",
+    "locations": [
+      "app\\profile.tsx:521"
+    ]
+  },
+  {
+    "id": 352,
+    "ru": "Настройки аккаунта",
+    "locations": [
+      "app\\profile.tsx:546"
+    ]
+  },
+  {
+    "id": 353,
+    "ru": "Включены для выбранных дат",
+    "locations": [
+      "app\\profile.tsx:556"
+    ]
+  },
+  {
+    "id": 354,
+    "ru": "Выключены",
+    "locations": [
+      "app\\profile.tsx:556"
+    ]
+  },
+  {
+    "id": 355,
+    "ru": "Открыть системные настройки уведомлений",
+    "locations": [
+      "app\\profile.tsx:571"
+    ]
+  },
+  {
+    "id": 356,
+    "ru": "Настройки уведомлений",
+    "locations": [
+      "app\\profile.tsx:579"
+    ]
+  },
+  {
+    "id": 357,
+    "ru": "Звук и вибрация настраиваются в системе",
+    "locations": [
+      "app\\profile.tsx:580"
+    ]
+  },
+  {
+    "id": 358,
+    "ru": "Конфиденциальность",
+    "locations": [
+      "app\\profile.tsx:595"
+    ]
+  },
+  {
+    "id": 359,
+    "ru": "Обработка и защита ваших данных",
+    "locations": [
+      "app\\profile.tsx:596"
+    ]
+  },
+  {
+    "id": 360,
+    "ru": "Удалить аккаунт и данные",
+    "locations": [
+      "app\\profile.tsx:605"
+    ]
+  },
+  {
+    "id": 361,
+    "ru": "Удалить аккаунт навсегда?",
+    "locations": [
+      "app\\profile.tsx:610"
+    ]
+  },
+  {
+    "id": 362,
+    "ru": "Аккаунт, профиль, ваши ответы, даты, желания, комментарии, push-токены и загруженные фотографии будут удалены. Совместные материалы без однозначного автора могут остаться у партнёра без связи с вашим аккаунтом. Это действие нельзя отменить.",
+    "locations": [
+      "app\\profile.tsx:611"
+    ]
+  },
+  {
+    "id": 363,
+    "ru": "Не получилось удалить аккаунт",
+    "locations": [
+      "app\\profile.tsx:624"
+    ]
+  },
+  {
+    "id": 364,
+    "ru": "Проверьте подключение и попробуйте ещё раз.",
+    "locations": [
+      "app\\profile.tsx:625",
+      "app\\wish.tsx:142",
+      "app\\wish.tsx:191",
+      "src\\components\\WishEditorScreen.tsx:209",
+      "src\\components\\WishEditorScreen.tsx:233",
+      "src\\components\\WishEditorScreen.tsx:281"
+    ]
+  },
+  {
+    "id": 365,
+    "ru": "Как удаляются данные",
+    "locations": [
+      "app\\profile.tsx:639"
+    ]
+  },
+  {
+    "id": 366,
+    "ru": "Выйти из аккаунта",
+    "locations": [
+      "app\\profile.tsx:644"
+    ]
+  },
+  {
+    "id": 367,
+    "ru": "Выйти из аккаунта?",
+    "locations": [
+      "app\\profile.tsx:648"
+    ]
+  },
+  {
+    "id": 368,
+    "ru": "Общие даты останутся сохранены.",
+    "locations": [
+      "app\\profile.tsx:649"
+    ]
+  },
+  {
+    "id": 369,
+    "ru": "Выйти",
+    "locations": [
+      "app\\profile.tsx:653"
+    ]
+  },
+  {
+    "id": 370,
+    "ru": "Не получилось выйти",
+    "locations": [
+      "app\\profile.tsx:661"
+    ]
+  },
+  {
+    "id": 371,
+    "ru": "Не указан вопрос",
+    "locations": [
+      "app\\question-detail.tsx:28"
+    ]
+  },
+  {
+    "id": 372,
+    "ru": "Вопрос недоступен.",
+    "locations": [
+      "app\\question-detail.tsx:31"
+    ]
+  },
+  {
+    "id": 373,
+    "ru": "Не удалось загрузить вопрос. Попробуйте ещё раз.",
+    "locations": [
+      "app\\question-detail.tsx:32"
+    ]
+  },
+  {
+    "id": 374,
+    "ru": "Назад к вопросам",
+    "locations": [
+      "app\\question-detail.tsx:51"
+    ]
+  },
+  {
+    "id": 375,
+    "ru": "Вопрос и ответы",
+    "locations": [
+      "app\\question-detail.tsx:53"
+    ]
+  },
+  {
+    "id": 376,
+    "ru": "Уведомления запрещены",
+    "locations": [
+      "app\\reminders.tsx:101"
+    ]
+  },
+  {
+    "id": 377,
+    "ru": "Не пропускайте важные даты",
+    "locations": [
+      "app\\reminders.tsx:101"
+    ]
+  },
+  {
+    "id": 378,
+    "ru": "Включить напоминания",
+    "locations": [
+      "app\\reminders.tsx:110"
+    ]
+  },
+  {
+    "id": 379,
+    "ru": "События с напоминаниями",
+    "locations": [
+      "app\\reminders.tsx:120"
+    ]
+  },
+  {
+    "id": 380,
+    "ru": "Пока ничего не запланировано",
+    "locations": [
+      "app\\reminders.tsx:138"
+    ]
+  },
+  {
+    "id": 381,
+    "ru": "Откройте важную дату и включите для неё напоминание.",
+    "locations": [
+      "app\\reminders.tsx:139"
+    ]
+  },
+  {
+    "id": 382,
+    "ru": "Выбрать дату",
+    "locations": [
+      "app\\reminders.tsx:141"
+    ]
+  },
+  {
+    "id": 383,
+    "ru": "Настроить даты",
+    "locations": [
+      "app\\reminders.tsx:146"
+    ]
+  },
+  {
+    "id": 384,
+    "ru": "Исполненные желания",
+    "locations": [
+      "app\\statistics.tsx:67",
+      "app\\statistics.tsx:98"
+    ]
+  },
+  {
+    "id": 385,
+    "ru": "Наша история",
+    "locations": [
+      "app\\statistics.tsx:79",
+      "src\\components\\DateCompletionEditor.tsx:42"
+    ]
+  },
+  {
+    "id": 386,
+    "ru": "Вместе",
+    "locations": [
+      "app\\statistics.tsx:82",
+      "src\\utils\\wishlists.ts:4"
+    ]
+  },
+  {
+    "id": 387,
+    "ru": "Месяц",
+    "locations": [
+      "app\\statistics.tsx:90"
+    ]
+  },
+  {
+    "id": 388,
+    "ru": "Год",
+    "locations": [
+      "app\\statistics.tsx:90"
+    ]
+  },
+  {
+    "id": 389,
+    "ru": "Всё время",
+    "locations": [
+      "app\\statistics.tsx:90"
+    ]
+  },
+  {
+    "id": 390,
+    "ru": "Загружаем историю",
+    "locations": [
+      "app\\statistics.tsx:92"
+    ]
+  },
+  {
+    "id": 391,
+    "ru": "Не удалось обновить историю. Проверьте подключение и настройку базы.",
+    "locations": [
+      "app\\statistics.tsx:93"
+    ]
+  },
+  {
+    "id": 392,
+    "ru": " Ниже — последние загруженные данные.",
+    "locations": [
+      "app\\statistics.tsx:93"
+    ]
+  },
+  {
+    "id": 393,
+    "ru": "Наши желания сбылись",
+    "locations": [
+      "app\\statistics.tsx:106"
+    ]
+  },
+  {
+    "id": 394,
+    "ru": "Желания сбылись",
+    "locations": [
+      "app\\statistics.tsx:106"
+    ]
+  },
+  {
+    "id": 395,
+    "ru": "Без известной даты выполнения:",
+    "locations": [
+      "app\\statistics.tsx:110"
+    ]
+  },
+  {
+    "id": 396,
+    "ru": ". Они учтены только в «Всё время».",
+    "locations": [
+      "app\\statistics.tsx:110"
+    ]
+  },
+  {
+    "id": 397,
+    "ru": "Не удалось отправить",
+    "locations": [
+      "app\\wish.tsx:107"
+    ]
+  },
+  {
+    "id": 398,
+    "ru": "Комментарий не сохранился. Попробуйте ещё раз.",
+    "locations": [
+      "app\\wish.tsx:107"
+    ]
+  },
+  {
+    "id": 399,
+    "ru": "Не удалось изменить комментарий",
+    "locations": [
+      "app\\wish.tsx:142"
+    ]
+  },
+  {
+    "id": 400,
+    "ru": "Удалить комментарий?",
+    "locations": [
+      "app\\wish.tsx:152"
+    ]
+  },
+  {
+    "id": 401,
+    "ru": "Его больше не увидит никто из вас.",
+    "locations": [
+      "app\\wish.tsx:153"
+    ]
+  },
+  {
+    "id": 402,
+    "ru": "Не удалось удалить",
+    "locations": [
+      "app\\wish.tsx:164",
+      "src\\components\\WishEditorScreen.tsx:280"
+    ]
+  },
+  {
+    "id": 403,
+    "ru": "Попробуйте ещё раз чуть позже.",
+    "locations": [
+      "app\\wish.tsx:164"
+    ]
+  },
+  {
+    "id": 404,
+    "ru": "Не удалось изменить статус",
+    "locations": [
+      "app\\wish.tsx:190"
+    ]
+  },
+  {
+    "id": 405,
+    "ru": "Желание",
+    "locations": [
+      "app\\wish.tsx:202",
+      "app\\wish.tsx:209",
+      "app\\wish.tsx:226",
+      "src\\components\\WishEditorScreen.tsx:299",
+      "src\\components\\WishEditorScreen.tsx:311"
+    ]
+  },
+  {
+    "id": 406,
+    "ru": "Загружаем…",
+    "locations": [
+      "app\\wish.tsx:203",
+      "src\\components\\WishEditorScreen.tsx:301"
+    ]
+  },
+  {
+    "id": 407,
+    "ru": "Не удалось открыть желание.",
+    "locations": [
+      "app\\wish.tsx:211",
+      "src\\components\\WishEditorScreen.tsx:314"
+    ]
+  },
+  {
+    "id": 408,
+    "ru": "Список",
+    "locations": [
+      "app\\wish.tsx:216",
+      "src\\components\\WishEditorScreen.tsx:138",
+      "src\\utils\\entityIcons.ts:58"
+    ]
+  },
+  {
+    "id": 409,
+    "ru": "Редактировать желание",
+    "locations": [
+      "app\\wish.tsx:231"
+    ]
+  },
+  {
+    "id": 410,
+    "ru": "Фотография",
+    "locations": [
+      "app\\wish.tsx:250",
+      "src\\utils\\entityIcons.ts:57"
+    ]
+  },
+  {
+    "id": 411,
+    "ru": "Открыть фото",
+    "locations": [
+      "app\\wish.tsx:251",
+      "src\\components\\WishEditorScreen.tsx:376"
+    ]
+  },
+  {
+    "id": 412,
+    "ru": "исполнено",
+    "locations": [
+      "app\\wish.tsx:260",
+      "src\\components\\WishEditorScreen.tsx:415"
+    ]
+  },
+  {
+    "id": 413,
+    "ru": "не исполнено",
+    "locations": [
+      "app\\wish.tsx:260",
+      "src\\components\\WishEditorScreen.tsx:415"
+    ]
+  },
+  {
+    "id": 414,
+    "ru": "Изменить статус желания",
+    "locations": [
+      "app\\wish.tsx:261",
+      "src\\components\\WishEditorScreen.tsx:416"
+    ]
+  },
+  {
+    "id": 415,
+    "ru": "Статус желания",
+    "locations": [
+      "app\\wish.tsx:276",
+      "src\\components\\WishEditorScreen.tsx:433"
+    ]
+  },
+  {
+    "id": 416,
+    "ru": "Исполнено",
+    "locations": [
+      "app\\wish.tsx:279",
+      "src\\components\\WishEditorScreen.tsx:435"
+    ]
+  },
+  {
+    "id": 417,
+    "ru": "Не исполнено",
+    "locations": [
+      "app\\wish.tsx:279",
+      "src\\components\\WishEditorScreen.tsx:435"
+    ]
+  },
+  {
+    "id": 418,
+    "ru": "Комментарии",
+    "locations": [
+      "app\\wish.tsx:288"
+    ]
+  },
+  {
+    "id": 419,
+    "ru": "Загружаем комментарии…",
+    "locations": [
+      "app\\wish.tsx:294"
+    ]
+  },
+  {
+    "id": 420,
+    "ru": "Не удалось загрузить комментарии.",
+    "locations": [
+      "app\\wish.tsx:296"
+    ]
+  },
+  {
+    "id": 421,
+    "ru": "Попробовать снова",
+    "locations": [
+      "app\\wish.tsx:298"
+    ]
+  },
+  {
+    "id": 422,
+    "ru": "Пока нет комментариев.",
+    "locations": [
+      "app\\wish.tsx:300"
+    ]
+  },
+  {
+    "id": 423,
+    "ru": "Ответ для",
+    "locations": [
+      "app\\wish.tsx:324"
+    ]
+  },
+  {
+    "id": 424,
+    "ru": "себя",
+    "locations": [
+      "app\\wish.tsx:324"
+    ]
+  },
+  {
+    "id": 425,
+    "ru": "Отменить ответ",
+    "locations": [
+      "app\\wish.tsx:327"
+    ]
+  },
+  {
+    "id": 426,
+    "ru": "Сначала завершите редактирование",
+    "locations": [
+      "app\\wish.tsx:331"
+    ]
+  },
+  {
+    "id": 427,
+    "ru": "Ваш комментарий",
+    "locations": [
+      "app\\wish.tsx:331"
+    ]
+  },
+  {
+    "id": 428,
+    "ru": "Отправить комментарий",
+    "locations": [
+      "app\\wish.tsx:332"
+    ]
+  },
+  {
+    "id": 429,
+    "ru": "Закрыть фото",
+    "locations": [
+      "app\\wish.tsx:341",
+      "src\\components\\WishEditorScreen.tsx:458"
+    ]
+  },
+  {
+    "id": 430,
+    "ru": "Вы",
+    "locations": [
+      "app\\wish.tsx:387",
+      "src\\services\\backend.ts:125"
+    ]
+  },
+  {
+    "id": 431,
+    "ru": "Свой комментарий",
+    "locations": [
+      "app\\wish.tsx:389"
+    ]
+  },
+  {
+    "id": 432,
+    "ru": "Отменить редактирование",
+    "locations": [
+      "app\\wish.tsx:398"
+    ]
+  },
+  {
+    "id": 433,
+    "ru": "Сохранить комментарий",
+    "locations": [
+      "app\\wish.tsx:399"
+    ]
+  },
+  {
+    "id": 434,
+    "ru": "на свой комментарий",
+    "locations": [
+      "app\\wish.tsx:406"
+    ]
+  },
+  {
+    "id": 435,
+    "ru": "Действия с комментарием",
+    "locations": [
+      "app\\wish.tsx:412"
+    ]
+  },
+  {
+    "id": 436,
+    "ru": "Редактировать",
+    "locations": [
+      "app\\wish.tsx:420"
+    ]
+  },
+  {
+    "id": 437,
+    "ru": "Не удалось запросить разрешение на уведомления",
+    "locations": [
+      "app\\wishlists.tsx:91"
+    ]
+  },
+  {
+    "id": 438,
+    "ru": "Открыть желание",
+    "locations": [
+      "app\\wishlists.tsx:119",
+      "src\\components\\WishEditorScreen.tsx:330"
+    ]
+  },
+  {
+    "id": 439,
+    "ru": "Добавить желание",
+    "locations": [
+      "app\\wishlists.tsx:156"
+    ]
+  },
+  {
+    "id": 440,
+    "ru": "Маленькие радости и большие мечты",
+    "locations": [
+      "app\\wishlists.tsx:163"
+    ]
+  },
+  {
+    "id": 441,
+    "ru": "Можно просматривать и комментировать",
+    "locations": [
+      "app\\wishlists.tsx:173"
+    ]
+  },
+  {
+    "id": 442,
+    "ru": "Не удалось загрузить желания. Попробуйте ещё раз.",
+    "locations": [
+      "app\\wishlists.tsx:190"
+    ]
+  },
+  {
+    "id": 443,
+    "ru": "Загружаем желания…",
+    "locations": [
+      "app\\wishlists.tsx:195"
+    ]
+  },
+  {
+    "id": 444,
+    "ru": "Здесь найдётся место каждой мечте. Добавьте первое желание ♥",
+    "locations": [
+      "app\\wishlists.tsx:200"
+    ]
+  },
+  {
+    "id": 445,
+    "ru": "Партнёр пока не добавил сюда желания.",
+    "locations": [
+      "app\\wishlists.tsx:201"
+    ]
+  },
+  {
+    "id": 446,
+    "ru": "Применяем тему",
+    "locations": [
+      "app\\_layout.tsx:46"
+    ]
+  },
+  {
+    "id": 447,
+    "ru": "Применяем тему…",
+    "locations": [
+      "app\\_layout.tsx:51"
+    ]
+  },
+  {
+    "id": 448,
+    "ru": "Январь",
+    "locations": [
+      "src\\components\\AppDatePicker.tsx:12"
+    ]
+  },
+  {
+    "id": 449,
+    "ru": "Февраль",
+    "locations": [
+      "src\\components\\AppDatePicker.tsx:13"
+    ]
+  },
+  {
+    "id": 450,
+    "ru": "Март",
+    "locations": [
+      "src\\components\\AppDatePicker.tsx:14"
+    ]
+  },
+  {
+    "id": 451,
+    "ru": "Апрель",
+    "locations": [
+      "src\\components\\AppDatePicker.tsx:15"
+    ]
+  },
+  {
+    "id": 452,
+    "ru": "Май",
+    "locations": [
+      "src\\components\\AppDatePicker.tsx:16"
+    ]
+  },
+  {
+    "id": 453,
+    "ru": "Июнь",
+    "locations": [
+      "src\\components\\AppDatePicker.tsx:17"
+    ]
+  },
+  {
+    "id": 454,
+    "ru": "Июль",
+    "locations": [
+      "src\\components\\AppDatePicker.tsx:18"
+    ]
+  },
+  {
+    "id": 455,
+    "ru": "Август",
+    "locations": [
+      "src\\components\\AppDatePicker.tsx:19"
+    ]
+  },
+  {
+    "id": 456,
+    "ru": "Сентябрь",
+    "locations": [
+      "src\\components\\AppDatePicker.tsx:20"
+    ]
+  },
+  {
+    "id": 457,
+    "ru": "Октябрь",
+    "locations": [
+      "src\\components\\AppDatePicker.tsx:21"
+    ]
+  },
+  {
+    "id": 458,
+    "ru": "Ноябрь",
+    "locations": [
+      "src\\components\\AppDatePicker.tsx:22"
+    ]
+  },
+  {
+    "id": 459,
+    "ru": "Декабрь",
+    "locations": [
+      "src\\components\\AppDatePicker.tsx:23"
+    ]
+  },
+  {
+    "id": 460,
+    "ru": "Выберите дату",
+    "locations": [
+      "src\\components\\AppDatePicker.tsx:75"
+    ]
+  },
+  {
+    "id": 461,
+    "ru": "Закрыть календарь",
+    "locations": [
+      "src\\components\\AppDatePicker.tsx:129"
+    ]
+  },
+  {
+    "id": 462,
+    "ru": "Предыдущие годы",
+    "locations": [
+      "src\\components\\AppDatePicker.tsx:149"
+    ]
+  },
+  {
+    "id": 463,
+    "ru": "Следующие годы",
+    "locations": [
+      "src\\components\\AppDatePicker.tsx:158"
+    ]
+  },
+  {
+    "id": 464,
+    "ru": "Выбрать год",
+    "locations": [
+      "src\\components\\AppDatePicker.tsx:209"
+    ]
+  },
+  {
+    "id": 465,
+    "ru": "Открыть список годов",
+    "locations": [
+      "src\\components\\AppDatePicker.tsx:210"
+    ]
+  },
+  {
+    "id": 466,
+    "ru": "Время напоминания",
+    "locations": [
+      "src\\components\\AppTimePicker.tsx:33"
+    ]
+  },
+  {
+    "id": 467,
+    "ru": "Часы",
+    "locations": [
+      "src\\components\\AppTimePicker.tsx:36",
+      "src\\utils\\entityIcons.ts:61"
+    ]
+  },
+  {
+    "id": 468,
+    "ru": "Минуты",
+    "locations": [
+      "src\\components\\AppTimePicker.tsx:36"
+    ]
+  },
+  {
+    "id": 469,
+    "ru": "Готово",
+    "locations": [
+      "src\\components\\AppTimePicker.tsx:64",
+      "src\\components\\DateCategoryPicker.tsx:93"
+    ]
+  },
+  {
+    "id": 470,
+    "ru": "Следующая дата",
+    "locations": [
+      "src\\components\\DateCard.tsx:38"
+    ]
+  },
+  {
+    "id": 471,
+    "ru": "назад",
+    "locations": [
+      "src\\components\\DateCard.tsx:67"
+    ]
+  },
+  {
+    "id": 472,
+    "ru": "Категория с таким названием уже есть.",
+    "locations": [
+      "src\\components\\DateCategoryPicker.tsx:40"
+    ]
+  },
+  {
+    "id": 473,
+    "ru": "Не удалось обновить категории. Проверьте подключение и попробуйте ещё раз.",
+    "locations": [
+      "src\\components\\DateCategoryPicker.tsx:41"
+    ]
+  },
+  {
+    "id": 474,
+    "ru": "Не удалось удалить категорию",
+    "locations": [
+      "src\\components\\DateCategoryPicker.tsx:42"
+    ]
+  },
+  {
+    "id": 475,
+    "ru": "Категории",
+    "locations": [
+      "src\\components\\DateCategoryPicker.tsx:51",
+      "src\\components\\DateCategoryPicker.tsx:80"
+    ]
+  },
+  {
+    "id": 476,
+    "ru": "Управление категориями",
+    "locations": [
+      "src\\components\\DateCategoryPicker.tsx:52"
+    ]
+  },
+  {
+    "id": 477,
+    "ru": "Все",
+    "locations": [
+      "src\\components\\DateCategoryPicker.tsx:60"
+    ]
+  },
+  {
+    "id": 478,
+    "ru": "Добавить категорию",
+    "locations": [
+      "src\\components\\DateCategoryPicker.tsx:90"
+    ]
+  },
+  {
+    "id": 479,
+    "ru": "Изменить категорию",
+    "locations": [
+      "src\\components\\DateCategoryPicker.tsx:95"
+    ]
+  },
+  {
+    "id": 480,
+    "ru": "Новая категория",
+    "locations": [
+      "src\\components\\DateCategoryPicker.tsx:95"
+    ]
+  },
+  {
+    "id": 481,
+    "ru": "Новое название появится и в статистике у обоих партнёров. Даты и накопленные результаты сохранятся.",
+    "locations": [
+      "src\\components\\DateCategoryPicker.tsx:98"
+    ]
+  },
+  {
+    "id": 482,
+    "ru": "Категория появится в статистике у обоих партнёров. Её сегмент в кольце появится, когда вы отметите первую состоявшуюся дату.",
+    "locations": [
+      "src\\components\\DateCategoryPicker.tsx:99"
+    ]
+  },
+  {
+    "id": 483,
+    "ru": "Сохранить",
+    "locations": [
+      "src\\components\\DateCategoryPicker.tsx:100",
+      "src\\components\\NoteEditor.tsx:270",
+      "src\\components\\WishEditorScreen.tsx:478"
+    ]
+  },
+  {
+    "id": 484,
+    "ru": "Удалить категорию",
+    "locations": [
+      "src\\components\\DateCategoryPicker.tsx:102"
+    ]
+  },
+  {
+    "id": 485,
+    "ru": "Категория, все даты в ней и отметки об их выполнении будут удалены у обоих партнёров. Эти события больше не будут учитываться в статистике: общий итог уменьшится на количество удалённых состоявшихся событий, а кольцо пересчитается. Восстановить данные нельзя.",
+    "locations": [
+      "src\\components\\DateCategoryPicker.tsx:107"
+    ]
+  },
+  {
+    "id": 486,
+    "ru": "Удалить категорию и даты",
+    "locations": [
+      "src\\components\\DateCategoryPicker.tsx:110"
+    ]
+  },
+  {
+    "id": 487,
+    "ru": "Не получилось обновить историю",
+    "locations": [
+      "src\\components\\DateCompletionEditor.tsx:37"
+    ]
+  },
+  {
+    "id": 488,
+    "ru": "Проверьте подключение. Возможно, партнёр уже отметил это событие.",
+    "locations": [
+      "src\\components\\DateCompletionEditor.tsx:37"
+    ]
+  },
+  {
+    "id": 489,
+    "ru": "Отметьте, что событие состоялось. В статистику попадут только подтверждённые вами моменты.",
+    "locations": [
+      "src\\components\\DateCompletionEditor.tsx:43"
+    ]
+  },
+  {
+    "id": 490,
+    "ru": "Повторить загрузку",
+    "locations": [
+      "src\\components\\DateCompletionEditor.tsx:44"
+    ]
+  },
+  {
+    "id": 491,
+    "ru": "Убрать отметку о состоявшемся событии",
+    "locations": [
+      "src\\components\\DateCompletionEditor.tsx:48"
+    ]
+  },
+  {
+    "id": 492,
+    "ru": "Убрать из истории?",
+    "locations": [
+      "src\\components\\DateCompletionEditor.tsx:49"
+    ]
+  },
+  {
+    "id": 493,
+    "ru": "Дата останется в календаре, но эта отметка исчезнет из статистики у вас обоих.",
+    "locations": [
+      "src\\components\\DateCompletionEditor.tsx:49"
+    ]
+  },
+  {
+    "id": 494,
+    "ru": "Убрать отметку",
+    "locations": [
+      "src\\components\\DateCompletionEditor.tsx:50"
+    ]
+  },
+  {
+    "id": 495,
+    "ru": "Отметить ещё одну дату",
+    "locations": [
+      "src\\components\\DateCompletionEditor.tsx:54"
+    ]
+  },
+  {
+    "id": 496,
+    "ru": "Состоялось",
+    "locations": [
+      "src\\components\\DateCompletionEditor.tsx:54"
+    ]
+  },
+  {
+    "id": 497,
+    "ru": "Когда это было?",
+    "locations": [
+      "src\\components\\DateCompletionEditor.tsx:56"
+    ]
+  },
+  {
+    "id": 498,
+    "ru": "Иконка",
+    "locations": [
+      "src\\components\\EntityIconPicker.tsx:64"
+    ]
+  },
+  {
+    "id": 499,
+    "ru": "Скрыть иконки",
+    "locations": [
+      "src\\components\\EntityIconPicker.tsx:91"
+    ]
+  },
+  {
+    "id": 500,
+    "ru": "Ещё иконки",
+    "locations": [
+      "src\\components\\EntityIconPicker.tsx:91"
+    ]
+  },
+  {
+    "id": 501,
+    "ru": "Личные вопросы · 18+",
+    "locations": [
+      "src\\components\\IntimateQuestionSettings.tsx:47"
+    ]
+  },
+  {
+    "id": 502,
+    "ru": "Личные вопросы",
+    "locations": [
+      "src\\components\\IntimateQuestionSettings.tsx:48"
+    ]
+  },
+  {
+    "id": 503,
+    "ru": "Личные темы — по согласию",
+    "locations": [
+      "src\\components\\IntimateQuestionSettings.tsx:51"
+    ]
+  },
+  {
+    "id": 504,
+    "ru": "Мне исполнилось 18 лет, и я хочу получать личные вопросы. Переключатель меняет только мою настройку. Вопросы появятся при согласии обоих. Можно отключить в любой момент; ещё не раскрытые личные вопросы при этом отменяются.",
+    "locations": [
+      "src\\components\\IntimateQuestionSettings.tsx:52"
+    ]
+  },
+  {
+    "id": 505,
+    "ru": "Мне 18+, включить",
+    "locations": [
+      "src\\components\\IntimateQuestionSettings.tsx:53"
+    ]
+  },
+  {
+    "id": 506,
+    "ru": "Настройки недоступны. Проверьте подключение и попробуйте снова.",
+    "locations": [
+      "src\\components\\IntimateQuestionSettings.tsx:56"
+    ]
+  },
+  {
+    "id": 507,
+    "ru": "Загружаем настройку…",
+    "locations": [
+      "src\\components\\IntimateQuestionSettings.tsx:57"
+    ]
+  },
+  {
+    "id": 508,
+    "ru": "Включены у вас",
+    "locations": [
+      "src\\components\\IntimateQuestionSettings.tsx:57"
+    ]
+  },
+  {
+    "id": 509,
+    "ru": "Выключены у вас",
+    "locations": [
+      "src\\components\\IntimateQuestionSettings.tsx:57"
+    ]
+  },
+  {
+    "id": 510,
+    "ru": "Личные вопросы доступны при согласии обоих.",
+    "locations": [
+      "src\\components\\IntimateQuestionSettings.tsx:58"
+    ]
+  },
+  {
+    "id": 511,
+    "ru": "Создайте общее пространство для ваших дат, желаний и заметок.",
+    "locations": [
+      "src\\components\\InvitePartnerCallout.tsx:14"
+    ]
+  },
+  {
+    "id": 512,
+    "ru": "Навстречу друг другу",
+    "locations": [
+      "src\\components\\LoadingSplash.tsx:64"
+    ]
+  },
+  {
+    "id": 513,
+    "ru": "Найден ваш черновик, но общая заметка уже изменилась. Сохраните черновик отдельной копией или загрузите общую версию.",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:56"
+    ]
+  },
+  {
+    "id": 514,
+    "ru": "Не удалось восстановить локальный черновик.",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:60"
+    ]
+  },
+  {
+    "id": 515,
+    "ru": "Партнёр уже изменил эту заметку. Ваш текст не перезаписан: сохраните его копией или загрузите общую версию.",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:100"
+    ]
+  },
+  {
+    "id": 516,
+    "ru": "Изменения пока не отправлены. Проверьте интернет и повторите сохранение.",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:101"
+    ]
+  },
+  {
+    "id": 517,
+    "ru": "Не удалось сохранить черновик на устройстве. Скопируйте текст перед закрытием.",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:128"
+    ]
+  },
+  {
+    "id": 518,
+    "ru": "Выйти без сохранения?",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:136",
+      "src\\components\\WishEditorScreen.tsx:170"
+    ]
+  },
+  {
+    "id": 519,
+    "ru": "Изменения не сохранятся. Чтобы сохранить заметку, вернитесь к ней и нажмите «Сохранить».",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:137"
+    ]
+  },
+  {
+    "id": 520,
+    "ru": "Продолжить редактирование",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:138",
+      "src\\components\\WishEditorScreen.tsx:177"
+    ]
+  },
+  {
+    "id": 521,
+    "ru": "Выйти без сохранения",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:139",
+      "src\\components\\WishEditorScreen.tsx:178"
+    ]
+  },
+  {
+    "id": 522,
+    "ru": "Не удалось восстановить заметку. Возможно, партнёр уже изменил её. Вернитесь в список и попробуйте снова.",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:154"
+    ]
+  },
+  {
+    "id": 523,
+    "ru": "Не удалось сохранить копию. Ваш текст остаётся здесь — попробуйте ещё раз.",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:167"
+    ]
+  },
+  {
+    "id": 524,
+    "ru": "Не удалось переместить заметку в корзину. Попробуйте ещё раз.",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:180"
+    ]
+  },
+  {
+    "id": 525,
+    "ru": "Закрыть заметку",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:190"
+    ]
+  },
+  {
+    "id": 526,
+    "ru": "Заметка в корзине",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:191"
+    ]
+  },
+  {
+    "id": 527,
+    "ru": "Загрузка…",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:191"
+    ]
+  },
+  {
+    "id": 528,
+    "ru": "Сохраняем…",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:191"
+    ]
+  },
+  {
+    "id": 529,
+    "ru": "Не синхронизировано",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:191"
+    ]
+  },
+  {
+    "id": 530,
+    "ru": "Есть изменения",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:191"
+    ]
+  },
+  {
+    "id": 531,
+    "ru": "Сохранено",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:191"
+    ]
+  },
+  {
+    "id": 532,
+    "ru": "Открепить заметку",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:195"
+    ]
+  },
+  {
+    "id": 533,
+    "ru": "Закрепить заметку",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:195"
+    ]
+  },
+  {
+    "id": 534,
+    "ru": "Переместить заметку в корзину",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:205"
+    ]
+  },
+  {
+    "id": 535,
+    "ru": "Переместить в корзину?",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:207"
+    ]
+  },
+  {
+    "id": 536,
+    "ru": "Сохранённая версия заметки исчезнет из общего списка у вас обоих. Несохранённые изменения будут потеряны. Заметку можно будет восстановить.",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:208"
+    ]
+  },
+  {
+    "id": 537,
+    "ru": "В корзину",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:210"
+    ]
+  },
+  {
+    "id": 538,
+    "ru": "Здесь можно посмотреть удалённую заметку. Чтобы изменить её, сначала восстановите.",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:219"
+    ]
+  },
+  {
+    "id": 539,
+    "ru": "Повторить сохранение",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:223"
+    ]
+  },
+  {
+    "id": 540,
+    "ru": "Сохранить мой вариант копией",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:225"
+    ]
+  },
+  {
+    "id": 541,
+    "ru": "Загрузить общую версию",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:226"
+    ]
+  },
+  {
+    "id": 542,
+    "ru": "Заменить ваш черновик?",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:227"
+    ]
+  },
+  {
+    "id": 543,
+    "ru": "Несохранённые изменения будут заменены общей версией заметки.",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:227"
+    ]
+  },
+  {
+    "id": 544,
+    "ru": "Заменить",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:228"
+    ]
+  },
+  {
+    "id": 545,
+    "ru": "Закрыть и оставить черновик",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:235"
+    ]
+  },
+  {
+    "id": 546,
+    "ru": "Текст заметки",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:245"
+    ]
+  },
+  {
+    "id": 547,
+    "ru": "Что хочется записать?",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:245"
+    ]
+  },
+  {
+    "id": 548,
+    "ru": "Пункт списка",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:248"
+    ]
+  },
+  {
+    "id": 549,
+    "ru": "Текст пункта",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:252"
+    ]
+  },
+  {
+    "id": 550,
+    "ru": "Новый пункт",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:252"
+    ]
+  },
+  {
+    "id": 551,
+    "ru": "Удалить пункт",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:256"
+    ]
+  },
+  {
+    "id": 552,
+    "ru": "Добавить пункт",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:259"
+    ]
+  },
+  {
+    "id": 553,
+    "ru": "Восстановить заметку",
+    "locations": [
+      "src\\components\\NoteEditor.tsx:267"
+    ]
+  },
+  {
+    "id": 554,
+    "ru": "Не удалось удалить предыдущее фото профиля",
+    "locations": [
+      "src\\components\\ProfilePhotoModal.tsx:35"
+    ]
+  },
+  {
+    "id": 555,
+    "ru": "Не получилось сохранить фото",
+    "locations": [
+      "src\\components\\ProfilePhotoModal.tsx:44"
+    ]
+  },
+  {
+    "id": 556,
+    "ru": "Удалить фото профиля?",
+    "locations": [
+      "src\\components\\ProfilePhotoModal.tsx:58"
+    ]
+  },
+  {
+    "id": 557,
+    "ru": "Вместо фото снова будет показываться первая буква имени.",
+    "locations": [
+      "src\\components\\ProfilePhotoModal.tsx:59"
+    ]
+  },
+  {
+    "id": 558,
+    "ru": "Не удалось удалить файл фото профиля",
+    "locations": [
+      "src\\components\\ProfilePhotoModal.tsx:70"
+    ]
+  },
+  {
+    "id": 559,
+    "ru": "Не получилось удалить фото",
+    "locations": [
+      "src\\components\\ProfilePhotoModal.tsx:74"
+    ]
+  },
+  {
+    "id": 560,
+    "ru": "Закрыть настройку фото профиля",
+    "locations": [
+      "src\\components\\ProfilePhotoModal.tsx:101"
+    ]
+  },
+  {
+    "id": 561,
+    "ru": "Выбрать другое фото",
+    "locations": [
+      "src\\components\\ProfilePhotoModal.tsx:111"
+    ]
+  },
+  {
+    "id": 562,
+    "ru": "Удалить фото",
+    "locations": [
+      "src\\components\\ProfilePhotoModal.tsx:117",
+      "src\\components\\WishEditorScreen.tsx:389"
+    ]
+  },
+  {
+    "id": 563,
+    "ru": " · Личный вопрос",
+    "locations": [
+      "src\\components\\QuestionCard.tsx:19"
+    ]
+  },
+  {
+    "id": 564,
+    "ru": "Согласие на личные вопросы отозвано. Новые вопросы будут обычными.",
+    "locations": [
+      "src\\components\\QuestionCard.tsx:21"
+    ]
+  },
+  {
+    "id": 565,
+    "ru": "Вопрос пропущен для пары. Ответы не раскрываются.",
+    "locations": [
+      "src\\components\\QuestionCard.tsx:21"
+    ]
+  },
+  {
+    "id": 566,
+    "ru": "Твой ответ сохранён. Ждём ответ партнёра. До раскрытия его можно изменить.",
+    "locations": [
+      "src\\components\\QuestionCard.tsx:24"
+    ]
+  },
+  {
+    "id": 567,
+    "ru": "Твой ответ",
+    "locations": [
+      "src\\components\\QuestionCard.tsx:25"
+    ]
+  },
+  {
+    "id": 568,
+    "ru": "Поделись тем, что чувствуешь",
+    "locations": [
+      "src\\components\\QuestionCard.tsx:25"
+    ]
+  },
+  {
+    "id": 569,
+    "ru": "Изменения сохранены",
+    "locations": [
+      "src\\components\\QuestionCard.tsx:26"
+    ]
+  },
+  {
+    "id": 570,
+    "ru": "Ответить",
+    "locations": [
+      "src\\components\\QuestionCard.tsx:26"
+    ]
+  },
+  {
+    "id": 571,
+    "ru": "Не получилось изменить дату",
+    "locations": [
+      "src\\components\\RelationshipDateEditor.tsx:31"
+    ]
+  },
+  {
+    "id": 572,
+    "ru": "Дата начала отношений",
+    "locations": [
+      "src\\components\\RelationshipDateEditor.tsx:42"
+    ]
+  },
+  {
+    "id": 573,
+    "ru": "Моменты вместе",
+    "locations": [
+      "src\\components\\StatisticsRing.tsx:66"
+    ]
+  },
+  {
+    "id": 574,
+    "ru": "Моментов вместе",
+    "locations": [
+      "src\\components\\StatisticsRing.tsx:90",
+      "src\\components\\StatisticsRing.tsx:94"
+    ]
+  },
+  {
+    "id": 575,
+    "ru": "В этом периоде пока нет завершённых событий и желаний.",
+    "locations": [
+      "src\\components\\StatisticsRing.tsx:98"
+    ]
+  },
+  {
+    "id": 576,
+    "ru": "Если выйти сейчас, новое желание не сохранится.",
+    "locations": [
+      "src\\components\\WishEditorScreen.tsx:172"
+    ]
+  },
+  {
+    "id": 577,
+    "ru": "Если выйти сейчас, изменения в желании не сохранятся.",
+    "locations": [
+      "src\\components\\WishEditorScreen.tsx:173"
+    ]
+  },
+  {
+    "id": 578,
+    "ru": "Не удалось сохранить желание",
+    "locations": [
+      "src\\components\\WishEditorScreen.tsx:206"
+    ]
+  },
+  {
+    "id": 579,
+    "ru": "Не удалось добавить фото",
+    "locations": [
+      "src\\components\\WishEditorScreen.tsx:230"
+    ]
+  },
+  {
+    "id": 580,
+    "ru": "Нужен доступ к фотографиям",
+    "locations": [
+      "src\\components\\WishEditorScreen.tsx:231",
+      "src\\services\\wishes.ts:293"
+    ]
+  },
+  {
+    "id": 581,
+    "ru": "Разрешите доступ к галерее в настройках телефона.",
+    "locations": [
+      "src\\components\\WishEditorScreen.tsx:232"
+    ]
+  },
+  {
+    "id": 582,
+    "ru": "Удалить желание?",
+    "locations": [
+      "src\\components\\WishEditorScreen.tsx:266"
+    ]
+  },
+  {
+    "id": 583,
+    "ru": "Оно исчезнет из списка у вас обоих.",
+    "locations": [
+      "src\\components\\WishEditorScreen.tsx:267"
+    ]
+  },
+  {
+    "id": 584,
+    "ru": "Новое желание",
+    "locations": [
+      "src\\components\\WishEditorScreen.tsx:311",
+      "src\\components\\WishEditorScreen.tsx:341"
+    ]
+  },
+  {
+    "id": 585,
+    "ru": "Редактирование",
+    "locations": [
+      "src\\components\\WishEditorScreen.tsx:326",
+      "src\\components\\WishEditorScreen.tsx:341"
+    ]
+  },
+  {
+    "id": 586,
+    "ru": "Желания в личном списке партнёра можно только просматривать и комментировать.",
+    "locations": [
+      "src\\components\\WishEditorScreen.tsx:329"
+    ]
+  },
+  {
+    "id": 587,
+    "ru": "Всё, что поможет исполнить желание, например ссылки",
+    "locations": [
+      "src\\components\\WishEditorScreen.tsx:364"
+    ]
+  },
+  {
+    "id": 588,
+    "ru": "Фотографии",
+    "locations": [
+      "src\\components\\WishEditorScreen.tsx:369"
+    ]
+  },
+  {
+    "id": 589,
+    "ru": "Добавить",
+    "locations": [
+      "src\\components\\WishEditorScreen.tsx:406"
+    ]
+  },
+  {
+    "id": 590,
+    "ru": "Удалить желание",
+    "locations": [
+      "src\\components\\WishEditorScreen.tsx:483",
+      "src\\components\\WishEditorScreen.tsx:494"
+    ]
+  },
+  {
+    "id": 591,
+    "ru": "Дуэт",
+    "locations": [
+      "src\\config\\app.ts:8"
+    ]
+  },
+  {
+    "id": 592,
+    "ru": "Не удалось полностью очистить недействительную сессию",
+    "locations": [
+      "src\\context\\AppContext.tsx:88"
+    ]
+  },
+  {
+    "id": 593,
+    "ru": "Не удалось полностью очистить локальные данные удалённого аккаунта",
+    "locations": [
+      "src\\context\\AppContext.tsx:91"
+    ]
+  },
+  {
+    "id": 594,
+    "ru": "Не удалось восстановить сессию",
+    "locations": [
+      "src\\context\\AppContext.tsx:184"
+    ]
+  },
+  {
+    "id": 595,
+    "ru": "Не удалось обновить данные аккаунта",
+    "locations": [
+      "src\\context\\AppContext.tsx:207"
+    ]
+  },
+  {
+    "id": 596,
+    "ru": "Не удалось проверить аккаунт при возврате в приложение",
+    "locations": [
+      "src\\context\\AppContext.tsx:221"
+    ]
+  },
+  {
+    "id": 597,
+    "ru": "Подтверждение почты",
+    "locations": [
+      "src\\context\\AppContext.tsx:235"
+    ]
+  },
+  {
+    "id": 598,
+    "ru": "Если почта подтверждена, войдите с вашим email и паролем. Открытие ссылки не меняет текущий аккаунт.",
+    "locations": [
+      "src\\context\\AppContext.tsx:236"
+    ]
+  },
+  {
+    "id": 599,
+    "ru": "Не удалось обновить данные пары",
+    "locations": [
+      "src\\context\\AppContext.tsx:266"
+    ]
+  },
+  {
+    "id": 600,
+    "ru": "Supabase не настроен",
+    "locations": [
+      "src\\context\\AppContext.tsx:324",
+      "src\\services\\backend.ts:38",
+      "src\\services\\dailyQuestions.ts:33",
+      "src\\services\\dateCompletions.ts:10",
+      "src\\services\\dateCompletions.ts:19",
+      "src\\services\\notes.ts:27",
+      "src\\services\\notes.ts:36",
+      "src\\services\\notes.ts:73",
+      "src\\services\\profilePhotos.ts:8",
+      "src\\services\\statistics.ts:14",
+      "src\\services\\wishes.ts:55"
+    ]
+  },
+  {
+    "id": 601,
+    "ru": "Аккаунт удалён, но локальная сессия очищена не полностью",
+    "locations": [
+      "src\\context\\AppContext.tsx:336"
+    ]
+  },
+  {
+    "id": 602,
+    "ru": "Аккаунт удалён, но локальные данные очищены не полностью",
+    "locations": [
+      "src\\context\\AppContext.tsx:339"
+    ]
+  },
+  {
+    "id": 603,
+    "ru": "Сначала войдите в аккаунт",
+    "locations": [
+      "src\\context\\AppContext.tsx:354",
+      "src\\context\\AppContext.tsx:361"
+    ]
+  },
+  {
+    "id": 604,
+    "ru": "Сначала создайте пару",
+    "locations": [
+      "src\\context\\AppContext.tsx:377"
+    ]
+  },
+  {
+    "id": 605,
+    "ru": "useApp должен использоваться внутри AppProvider",
+    "locations": [
+      "src\\context\\AppContext.tsx:402"
+    ]
+  },
+  {
+    "id": 606,
+    "ru": "Хорошо",
+    "locations": [
+      "src\\context\\DialogContext.tsx:52"
+    ]
+  },
+  {
+    "id": 607,
+    "ru": "Закрыть окно",
+    "locations": [
+      "src\\context\\DialogContext.tsx:72"
+    ]
+  },
+  {
+    "id": 608,
+    "ru": "useDialog должен использоваться внутри DialogProvider",
+    "locations": [
+      "src\\context\\DialogContext.tsx:108"
+    ]
+  },
+  {
+    "id": 609,
+    "ru": "Не удалось загрузить настройки напоминаний",
+    "locations": [
+      "src\\context\\ReminderContext.tsx:86"
+    ]
+  },
+  {
+    "id": 610,
+    "ru": "Не удалось обновить напоминания",
+    "locations": [
+      "src\\context\\ReminderContext.tsx:124"
+    ]
+  },
+  {
+    "id": 611,
+    "ru": "Не удалось зарегистрировать устройство для желаний",
+    "locations": [
+      "src\\context\\ReminderContext.tsx:179"
+    ]
+  },
+  {
+    "id": 612,
+    "ru": "Не удалось подготовить push-уведомления",
+    "locations": [
+      "src\\context\\ReminderContext.tsx:184"
+    ]
+  },
+  {
+    "id": 613,
+    "ru": "Не удалось обновить push-токен для желаний",
+    "locations": [
+      "src\\context\\ReminderContext.tsx:187"
+    ]
+  },
+  {
+    "id": 614,
+    "ru": "useReminders должен использоваться внутри ReminderProvider",
+    "locations": [
+      "src\\context\\ReminderContext.tsx:247"
+    ]
+  },
+  {
+    "id": 615,
+    "ru": "Тема приложения изменена",
+    "locations": [
+      "src\\context\\ThemeContext.tsx:72"
+    ]
+  },
+  {
+    "id": 616,
+    "ru": "Не удалось сохранить тему. Попробуйте ещё раз.",
+    "locations": [
+      "src\\context\\ThemeContext.tsx:74"
+    ]
+  },
+  {
+    "id": 617,
+    "ru": "Не удалось прочитать сохранённые данные",
+    "locations": [
+      "src\\lib\\dataCache.ts:20"
+    ]
+  },
+  {
+    "id": 618,
+    "ru": "Не удалось сохранить резервную копию данных",
+    "locations": [
+      "src\\lib\\dataCache.ts:30"
+    ]
+  },
+  {
+    "id": 619,
+    "ru": "Не удалось удалить сохранённые данные",
+    "locations": [
+      "src\\lib\\dataCache.ts:41"
+    ]
+  },
+  {
+    "id": 620,
+    "ru": "Не удалось очистить сохранённые данные",
+    "locations": [
+      "src\\lib\\dataCache.ts:50"
+    ]
+  },
+  {
+    "id": 621,
+    "ru": "Не удалось обновить данные, используются сохранённые данные",
+    "locations": [
+      "src\\lib\\dataCache.ts:98"
+    ]
+  },
+  {
+    "id": 622,
+    "ru": "Сервер не ответил вовремя. Проверьте подключение и попробуйте ещё раз.",
+    "locations": [
+      "src\\lib\\network.ts:5"
+    ]
+  },
+  {
+    "id": 623,
+    "ru": "Повреждено защищённое хранилище сессии",
+    "locations": [
+      "src\\lib\\secureSessionStorage.ts:26"
+    ]
+  },
+  {
+    "id": 624,
+    "ru": "Сессия слишком большая",
+    "locations": [
+      "src\\lib\\secureSessionStorage.ts:37"
+    ]
+  },
+  {
+    "id": 625,
+    "ru": "Не удалось проверить сохранение сессии",
+    "locations": [
+      "src\\lib\\secureSessionStorage.ts:48"
+    ]
+  },
+  {
+    "id": 626,
+    "ru": "Не удалось прочитать защищённую сессию",
+    "locations": [
+      "src\\lib\\secureSessionStorage.ts:68"
+    ]
+  },
+  {
+    "id": 627,
+    "ru": "Локальный выход выполнен. Сервер не подтвердил отзыв сессии или push-регистрации.",
+    "locations": [
+      "src\\lib\\supabase.ts:58"
+    ]
+  },
+  {
+    "id": 628,
+    "ru": "Не удалось синхронизировать иконку приложения с темой.",
+    "locations": [
+      "src\\services\\appIcon.ts:26"
+    ]
+  },
+  {
+    "id": 629,
+    "ru": "Не удалось удалить аккаунт. Проверьте подключение и попробуйте ещё раз.",
+    "locations": [
+      "src\\services\\backend.ts:96"
+    ]
+  },
+  {
+    "id": 630,
+    "ru": "Не удалось открыть пространство. Проверьте подключение и применение миграции личного режима.",
+    "locations": [
+      "src\\services\\backend.ts:103"
+    ]
+  },
+  {
+    "id": 631,
+    "ru": "Код недоступен или срок действия истёк. После 5 попыток подождите 15 минут.",
+    "locations": [
+      "src\\services\\backend.ts:257"
+    ]
+  },
+  {
+    "id": 632,
+    "ru": "Приглашение изменилось или срок его действия истёк.",
+    "locations": [
+      "src\\services\\backend.ts:264"
+    ]
+  },
+  {
+    "id": 633,
+    "ru": "Код не найден или срок действия истёк. После 5 попыток подождите 15 минут.",
+    "locations": [
+      "src\\services\\backend.ts:277"
+    ]
+  },
+  {
+    "id": 634,
+    "ru": "Важные даты",
+    "locations": [
+      "src\\services\\notificationApi.native.ts:72",
+      "src\\types\\domain.ts:23"
+    ]
+  },
+  {
+    "id": 635,
+    "ru": "Напоминания о важных датах вашей пары",
+    "locations": [
+      "src\\services\\notificationApi.native.ts:73"
+    ]
+  },
+  {
+    "id": 636,
+    "ru": "Уведомления о новых и изменённых желаниях партнёра",
+    "locations": [
+      "src\\services\\notificationApi.native.ts:85"
+    ]
+  },
+  {
+    "id": 637,
+    "ru": "Новые даты",
+    "locations": [
+      "src\\services\\notificationApi.native.ts:96"
+    ]
+  },
+  {
+    "id": 638,
+    "ru": "Уведомления о датах, добавленных партнёром",
+    "locations": [
+      "src\\services\\notificationApi.native.ts:97"
+    ]
+  },
+  {
+    "id": 639,
+    "ru": "Ежедневный вопрос для вашей пары",
+    "locations": [
+      "src\\services\\notificationApi.native.ts:108"
+    ]
+  },
+  {
+    "id": 640,
+    "ru": "Push-токен недоступен: для Android нужен FCM, для iOS — APNs.",
+    "locations": [
+      "src\\services\\notificationApi.native.ts:225"
+    ]
+  },
+  {
+    "id": 641,
+    "ru": "Разрешите доступ к фотографиям в настройках телефона.",
+    "locations": [
+      "src\\services\\profilePhotos.ts:27"
+    ]
+  },
+  {
+    "id": 642,
+    "ru": "Сегодня важная дата",
+    "locations": [
+      "src\\services\\reminders.ts:76"
+    ]
+  },
+  {
+    "id": 643,
+    "ru": "Уже завтра",
+    "locations": [
+      "src\\services\\reminders.ts:79"
+    ]
+  },
+  {
+    "id": 644,
+    "ru": "Путешествия",
+    "locations": [
+      "src\\types\\domain.ts:24"
+    ]
+  },
+  {
+    "id": 645,
+    "ru": "Свидания",
+    "locations": [
+      "src\\types\\domain.ts:25"
+    ]
+  },
+  {
+    "id": 646,
+    "ru": "Разное",
+    "locations": [
+      "src\\types\\domain.ts:26"
+    ]
+  },
+  {
+    "id": 647,
+    "ru": "Почта не подтверждена. Запросите новое письмо и откройте самую свежую ссылку.",
+    "locations": [
+      "src\\utils\\authErrors.ts:7"
+    ]
+  },
+  {
+    "id": 648,
+    "ru": "Аккаунт с этой почтой уже существует.",
+    "locations": [
+      "src\\utils\\authErrors.ts:8",
+      "src\\utils\\authErrors.ts:9"
+    ]
+  },
+  {
+    "id": 649,
+    "ru": "Неверный email или пароль.",
+    "locations": [
+      "src\\utils\\authErrors.ts:10"
+    ]
+  },
+  {
+    "id": 650,
+    "ru": "Письма запрашивались слишком часто. Подождите несколько минут и попробуйте ещё раз.",
+    "locations": [
+      "src\\utils\\authErrors.ts:11"
+    ]
+  },
+  {
+    "id": 651,
+    "ru": "Слишком много попыток. Подождите несколько минут и попробуйте ещё раз.",
+    "locations": [
+      "src\\utils\\authErrors.ts:12"
+    ]
+  },
+  {
+    "id": 652,
+    "ru": "Регистрация временно недоступна.",
+    "locations": [
+      "src\\utils\\authErrors.ts:13"
+    ]
+  },
+  {
+    "id": 653,
+    "ru": "Регистрация по email временно недоступна.",
+    "locations": [
+      "src\\utils\\authErrors.ts:14"
+    ]
+  },
+  {
+    "id": 654,
+    "ru": "Пароль слишком простой. Используйте более надёжный пароль.",
+    "locations": [
+      "src\\utils\\authErrors.ts:15"
+    ]
+  },
+  {
+    "id": 655,
+    "ru": "Ссылка подтверждения устарела или уже была использована. Запросите новое письмо.",
+    "locations": [
+      "src\\utils\\authErrors.ts:16"
+    ]
+  },
+  {
+    "id": 656,
+    "ru": "Не удалось выполнить запрос. Проверьте данные и попробуйте ещё раз.",
+    "locations": [
+      "src\\utils\\authErrors.ts:34"
+    ]
+  },
+  {
+    "id": 657,
+    "ru": "дней",
+    "locations": [
+      "src\\utils\\dates.ts:105",
+      "src\\utils\\dates.ts:113"
+    ]
+  },
+  {
+    "id": 658,
+    "ru": "день",
+    "locations": [
+      "src\\utils\\dates.ts:108"
+    ]
+  },
+  {
+    "id": 659,
+    "ru": "дня",
+    "locations": [
+      "src\\utils\\dates.ts:111"
+    ]
+  },
+  {
+    "id": 660,
+    "ru": "лет",
+    "locations": [
+      "src\\utils\\dates.ts:120",
+      "src\\utils\\dates.ts:128"
+    ]
+  },
+  {
+    "id": 661,
+    "ru": "год",
+    "locations": [
+      "src\\utils\\dates.ts:123"
+    ]
+  },
+  {
+    "id": 662,
+    "ru": "года",
+    "locations": [
+      "src\\utils\\dates.ts:126"
+    ]
+  },
+  {
+    "id": 663,
+    "ru": "Любовь",
+    "locations": [
+      "src\\utils\\entityIcons.ts:55"
+    ]
+  },
+  {
+    "id": 664,
+    "ru": "Мечта",
+    "locations": [
+      "src\\utils\\entityIcons.ts:55"
+    ]
+  },
+  {
+    "id": 665,
+    "ru": "Подарок",
+    "locations": [
+      "src\\utils\\entityIcons.ts:55"
+    ]
+  },
+  {
+    "id": 666,
+    "ru": "Праздник",
+    "locations": [
+      "src\\utils\\entityIcons.ts:55",
+      "src\\utils\\entityIcons.ts:60"
+    ]
+  },
+  {
+    "id": 667,
+    "ru": "Путешествие",
+    "locations": [
+      "src\\utils\\entityIcons.ts:55"
+    ]
+  },
+  {
+    "id": 668,
+    "ru": "Солнце",
+    "locations": [
+      "src\\utils\\entityIcons.ts:56"
+    ]
+  },
+  {
+    "id": 669,
+    "ru": "Вечер",
+    "locations": [
+      "src\\utils\\entityIcons.ts:56"
+    ]
+  },
+  {
+    "id": 670,
+    "ru": "Кофе",
+    "locations": [
+      "src\\utils\\entityIcons.ts:56"
+    ]
+  },
+  {
+    "id": 671,
+    "ru": "Ужин",
+    "locations": [
+      "src\\utils\\entityIcons.ts:56"
+    ]
+  },
+  {
+    "id": 672,
+    "ru": "Кино",
+    "locations": [
+      "src\\utils\\entityIcons.ts:56"
+    ]
+  },
+  {
+    "id": 673,
+    "ru": "Музыка",
+    "locations": [
+      "src\\utils\\entityIcons.ts:57"
+    ]
+  },
+  {
+    "id": 674,
+    "ru": "Цветы",
+    "locations": [
+      "src\\utils\\entityIcons.ts:57"
+    ]
+  },
+  {
+    "id": 675,
+    "ru": "Дом",
+    "locations": [
+      "src\\utils\\entityIcons.ts:57"
+    ]
+  },
+  {
+    "id": 676,
+    "ru": "Спорт",
+    "locations": [
+      "src\\utils\\entityIcons.ts:57"
+    ]
+  },
+  {
+    "id": 677,
+    "ru": "Заметка",
+    "locations": [
+      "src\\utils\\entityIcons.ts:58"
+    ]
+  },
+  {
+    "id": 678,
+    "ru": "Идея",
+    "locations": [
+      "src\\utils\\entityIcons.ts:58"
+    ]
+  },
+  {
+    "id": 679,
+    "ru": "Важное",
+    "locations": [
+      "src\\utils\\entityIcons.ts:58"
+    ]
+  },
+  {
+    "id": 680,
+    "ru": "Книга",
+    "locations": [
+      "src\\utils\\entityIcons.ts:58"
+    ]
+  },
+  {
+    "id": 681,
+    "ru": "Покупки",
+    "locations": [
+      "src\\utils\\entityIcons.ts:59"
+    ]
+  },
+  {
+    "id": 682,
+    "ru": "Цель",
+    "locations": [
+      "src\\utils\\entityIcons.ts:59"
+    ]
+  },
+  {
+    "id": 683,
+    "ru": "Разговор",
+    "locations": [
+      "src\\utils\\entityIcons.ts:59"
+    ]
+  },
+  {
+    "id": 684,
+    "ru": "Встреча",
+    "locations": [
+      "src\\utils\\entityIcons.ts:60"
+    ]
+  },
+  {
+    "id": 685,
+    "ru": "Особый вечер",
+    "locations": [
+      "src\\utils\\entityIcons.ts:60"
+    ]
+  },
+  {
+    "id": 686,
+    "ru": "Время",
+    "locations": [
+      "src\\utils\\entityIcons.ts:60"
+    ]
+  },
+  {
+    "id": 687,
+    "ru": "Игры",
+    "locations": [
+      "src\\utils\\entityIcons.ts:61"
+    ]
+  },
+  {
+    "id": 688,
+    "ru": "Наушники",
+    "locations": [
+      "src\\utils\\entityIcons.ts:61"
+    ]
+  },
+  {
+    "id": 689,
+    "ru": "Телефон",
+    "locations": [
+      "src\\utils\\entityIcons.ts:61"
+    ]
+  },
+  {
+    "id": 690,
+    "ru": "Велосипед",
+    "locations": [
+      "src\\utils\\entityIcons.ts:61"
+    ]
+  },
+  {
+    "id": 691,
+    "ru": "Автомобиль",
+    "locations": [
+      "src\\utils\\entityIcons.ts:62"
+    ]
+  },
+  {
+    "id": 692,
+    "ru": "Морская поездка",
+    "locations": [
+      "src\\utils\\entityIcons.ts:62"
+    ]
+  },
+  {
+    "id": 693,
+    "ru": "Покупка",
+    "locations": [
+      "src\\utils\\entityIcons.ts:62"
+    ]
+  },
+  {
+    "id": 694,
+    "ru": "Запись",
+    "locations": [
+      "src\\utils\\entityIcons.ts:63"
+    ]
+  },
+  {
+    "id": 695,
+    "ru": "План",
+    "locations": [
+      "src\\utils\\entityIcons.ts:63"
+    ]
+  },
+  {
+    "id": 696,
+    "ru": "Папка",
+    "locations": [
+      "src\\utils\\entityIcons.ts:63"
+    ]
+  },
+  {
+    "id": 697,
+    "ru": "Ссылка",
+    "locations": [
+      "src\\utils\\entityIcons.ts:63"
+    ]
+  },
+  {
+    "id": 698,
+    "ru": "Вложение",
+    "locations": [
+      "src\\utils\\entityIcons.ts:63"
+    ]
+  },
+  {
+    "id": 699,
+    "ru": "Перечень",
+    "locations": [
+      "src\\utils\\entityIcons.ts:64"
+    ]
+  },
+  {
+    "id": 700,
+    "ru": "Подборка",
+    "locations": [
+      "src\\utils\\entityIcons.ts:64"
+    ]
+  },
+  {
+    "id": 701,
+    "ru": "Документ",
+    "locations": [
+      "src\\utils\\entityIcons.ts:64"
+    ]
+  },
+  {
+    "id": 702,
+    "ru": "Архив",
+    "locations": [
+      "src\\utils\\entityIcons.ts:64"
+    ]
+  },
+  {
+    "id": 703,
+    "ru": "Мои",
+    "locations": [
+      "src\\utils\\wishlists.ts:22",
+      "src\\utils\\wishlists.ts:22"
+    ]
+  },
+  {
+    "id": 704,
+    "ru": "Не удалось подготовить удаление фото профиля",
+    "locations": [
+      "supabase\\functions\\delete-account\\index.ts:60"
+    ]
+  },
+  {
+    "id": 705,
+    "ru": "Не удалось подготовить удаление аккаунта",
+    "locations": [
+      "supabase\\functions\\delete-account\\index.ts:68"
+    ]
+  },
+  {
+    "id": 706,
+    "ru": "Не удалось удалить фотографии аккаунта",
+    "locations": [
+      "supabase\\functions\\delete-account\\index.ts:78"
+    ]
+  },
+  {
+    "id": 707,
+    "ru": "Не удалось удалить фото профиля",
+    "locations": [
+      "supabase\\functions\\delete-account\\index.ts:86"
+    ]
+  },
+  {
+    "id": 708,
+    "ru": "Не удалось удалить данные аккаунта",
+    "locations": [
+      "supabase\\functions\\delete-account\\index.ts:95"
+    ]
+  },
+  {
+    "id": 709,
+    "ru": "Не удалось удалить аккаунт",
+    "locations": [
+      "supabase\\functions\\delete-account\\index.ts:101"
+    ]
+  },
+  {
+    "id": 710,
+    "ru": "Duet · Вопрос дня",
+    "locations": [
+      "supabase\\functions\\process-wish-jobs\\index.ts:123"
+    ]
+  },
+  {
+    "id": 711,
+    "ru": "Duet · Новая дата",
+    "locations": [
+      "supabase\\functions\\process-wish-jobs\\index.ts:124"
+    ]
+  },
+  {
+    "id": 712,
+    "ru": "Открыть дату",
+    "locations": [
+      "app/(tabs)/calendar.tsx:183"
+    ]
+  }
+]

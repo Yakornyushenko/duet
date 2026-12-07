@@ -1,10 +1,11 @@
+import { t } from '@/i18n';
 import { useCallback, useRef } from 'react';
 import { Animated, Pressable, StyleSheet } from 'react-native';
 
 import { AppIcon } from '@/components/AppIcon';
 import { colors, createThemedStyles, radii } from '@/theme/tokens';
 
-export function BackButton({ onPress, disabled = false, accessibilityLabel = 'Назад' }: {
+export function BackButton({ onPress, disabled = false, accessibilityLabel = t("Назад") }: {
   onPress: () => void;
   disabled?: boolean;
   accessibilityLabel?: string;

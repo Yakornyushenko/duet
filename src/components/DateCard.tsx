@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t } from '@/i18n';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { AppIcon } from '@/components/AppIcon';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -17,6 +19,7 @@ type DateCardProps = {
 };
 
 export function DateCard({ event, highlighted = false, reminderLabel, onPress }: DateCardProps) {
+  useLocale();
   const { categories } = useApp();
   const { theme } = useTheme();
   const days = getDaysUntil(event);
@@ -35,13 +38,13 @@ export function DateCard({ event, highlighted = false, reminderLabel, onPress }:
         <AppIcon name={entityIcons[event.icon]} size={21} color={highlighted ? highlightedTextColor : colors.primary} />
       </View>
       <View style={styles.main}>
-        {highlighted ? <Text style={[styles.eyebrow, { color: highlightedSecondaryColor }]}>Следующая дата</Text> : null}
+        {highlighted ? <Text style={[styles.eyebrow, { color: highlightedSecondaryColor }]}>{t("Следующая дата")}</Text> : null}
         <Text style={[styles.title, highlighted && { color: highlightedTextColor }]} numberOfLines={2}>
           {event.title}
         </Text>
         <Text style={[styles.date, highlighted && { color: highlightedSecondaryColor }]}>{formatEventDate(event)}</Text>
         <Text style={[styles.date, highlighted && { color: highlightedSecondaryColor }]}>
-          {categories.find((category) => category.value === event.category)?.label}
+          {t(categories.find((category) => category.value === event.category)?.label ?? '')}
         </Text>
         {reminderLabel ? (
           <View style={styles.reminderStatus}>
@@ -58,14 +61,13 @@ export function DateCard({ event, highlighted = false, reminderLabel, onPress }:
       </View>
       <View style={styles.counter}>
         <Text style={[styles.days, highlighted && { color: highlightedTextColor }]}>
-          {days === 0 ? 'Сегодня' : absoluteDays}
+          {days === 0 ? t("Сегодня") : absoluteDays}
         </Text>
         {days > 0 ? (
           <Text style={[styles.dayLabel, highlighted && { color: highlightedSecondaryColor }]}>{pluralizeDays(days)}</Text>
         ) : days < 0 ? (
           <Text style={[styles.dayLabel, highlighted && { color: highlightedSecondaryColor }]}>
-            {pluralizeDays(absoluteDays)} назад
-          </Text>
+            {pluralizeDays(absoluteDays)} {t("назад")}</Text>
         ) : null}
       </View>
     </View>

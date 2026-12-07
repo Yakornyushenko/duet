@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t } from '@/i18n';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppIcon } from '@/components/AppIcon';
@@ -11,14 +13,15 @@ type InvitePartnerCalloutProps = {
 
 export function InvitePartnerCallout({
   onPress,
-  description = 'Создайте общее пространство для ваших дат, желаний и заметок.',
+  description = t("Создайте общее пространство для ваших дат, желаний и заметок."),
 }: InvitePartnerCalloutProps) {
+  useLocale();
   const illustration = useThemeImage('invitePartner');
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel="Пригласить партнёра"
+      accessibilityLabel={t("Пригласить партнёра")}
       accessibilityHint={description}
       onPress={onPress}
       style={({ pressed }) => [styles.callout, pressed && styles.pressed]}
@@ -30,7 +33,7 @@ export function InvitePartnerCallout({
         accessible={false}
       />
       <View style={styles.copy}>
-        <Text style={styles.title}>Пригласить партнёра</Text>
+        <Text style={styles.title}>{t("Пригласить партнёра")}</Text>
         <Text style={styles.description}>{description}</Text>
       </View>
       <AppIcon name="chevron-forward" size={22} color={colors.onPrimary} />

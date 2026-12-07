@@ -1,3 +1,5 @@
+import { questionSettingsDescription, questionScheduleLabel, missingQuestionMessage, historyToggleLabel, historyAnswerStatus } from '@/i18n/questionCopy';
+import { t, translatePair } from '@/i18n';
 import { AppIcon } from '@/components/AppIcon';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -11,10 +13,12 @@ import { AppTimePicker } from '@/components/AppTimePicker';
 import { IntimateQuestionSettings } from '@/components/IntimateQuestionSettings';
 import { useApp } from '@/context/AppContext';
 import { useDialog } from '@/context/DialogContext';
-import { DailyQuestion, DailyQuestionState, loadDailyQuestions, loadQuestionHistory, questionRequest } from '@/services/dailyQuestions';
+import { useLocale } from '@/context/LocaleContext';
+import { DailyQuestion, DailyQuestionState, loadDailyQuestions, loadQuestionHistory, questionRequest, questionText } from '@/services/dailyQuestions';
 import { colors, createThemedStyles, radii, spacing, typography } from '@/theme/tokens';
 
 export default function DailyQuestionScreen() {
+  const { language } = useLocale();
   const { user, couple } = useApp();
   const { showDialog } = useDialog();
   const params = useLocalSearchParams<{ id?: string }>();
@@ -33,7 +37,7 @@ export default function DailyQuestionScreen() {
   const loadedWorkspace = useRef('');
   const introShown = useRef(false);
   const refresh = useCallback(async () => {
-    if (!couple?.id) throw new Error('Пара не найдена');
+    if (!couple?.id) throw new Error(t("Пара не найдена"));
     const request = scope.current;
     const requestedCursors = [...cursors.current];
     const next = await loadDailyQuestions(couple.id);
@@ -55,7 +59,7 @@ export default function DailyQuestionScreen() {
     if (busy) return;
     setBusy(true);
     try { await action(); await refresh(); }
-    catch (cause) { showDialog({ title: 'Не удалось сохранить', message: cause instanceof Error ? cause.message : 'Попробуйте ещё раз.' }); }
+    catch (cause) { showDialog({ title: translatePair("Не удалось сохранить", "Could not save"), message: cause instanceof Error ? cause.message : translatePair("Попробуйте ещё раз.", "Please try again.") }); }
     finally { setBusy(false); }
   };
   useFocusEffect(useCallback(() => {
@@ -70,22 +74,22 @@ export default function DailyQuestionScreen() {
     const load = () => { void refresh().then(next => {
       if (current !== scope.current || next.preferences.introduced || introShown.current) return;
       introShown.current = true;
-      showDialog({ title: 'Один вопрос — два взгляда', dismissible: false,
-        message: 'Каждый день — общий вопрос об отношениях. Ответы откроются, когда ответите оба. Время уведомления одно для пары. Можно поставить раздел на паузу. Личные вопросы каждый включает для себя отдельно; они доступны только по согласию обоих совершеннолетних партнёров.',
-        actions: [{ label: 'Начать', onPress: async () => {
+      showDialog({ title: t("Один вопрос — два взгляда"), dismissible: false,
+        message: translatePair("Каждый день — общий вопрос об отношениях. Ответы откроются, когда ответите оба. Время уведомления одно для пары. Можно поставить раздел на паузу. Личные вопросы каждый включает для себя отдельно; они доступны только по согласию обоих совершеннолетних партнёров.", "Every day, you both get the same relationship question. Your answers appear after you both reply. You share a notification time and can pause questions. Each of you enables intimate questions separately; they require consent from both adult partners."),
+        actions: [{ label: t("Начать"), onPress: async () => {
           try { await questionRequest('set_question_preferences', { p_patch: { introduced: true, enabled: true } }); await refresh(); }
-          catch { introShown.current = false; setError('Не удалось включить вопросы. Попробуйте снова.'); }
-        } }, { label: 'Пока не включать', variant: 'ghost', onPress: async () => {
+          catch { introShown.current = false; setError(translatePair("Не удалось включить вопросы. Попробуйте снова.", "Could not enable questions. Please try again.")); }
+        } }, { label: translatePair("Пока не включать", "Not now"), variant: 'ghost', onPress: async () => {
           try { await questionRequest('set_question_preferences', { p_patch: { introduced: true } }); await refresh(); }
-          catch { introShown.current = false; setError('Не удалось сохранить настройку.'); }
+          catch { introShown.current = false; setError(translatePair("Не удалось сохранить настройку.", "Could not save this setting.")); }
         } }],
       });
-    }).catch(() => { if (current === scope.current) setError('Не удалось загрузить вопросы. Проверьте подключение и применение миграции.'); }); };
+    }).catch(() => { if (current === scope.current) setError(translatePair("Не удалось загрузить вопросы. Проверьте подключение и применение миграции.", "Could not load questions. Check your connection.")); }); };
     load();
     const timer = setInterval(() => { if (AppState.currentState === 'active') load(); }, 20000);
     const foreground = AppState.addEventListener('change', value => { if (value === 'active') load(); });
     return () => { scope.current++; clearInterval(timer); foreground.remove(); };
-  }, [couple?.id, user?.id, refresh, showDialog]));
+  }, [couple?.id, user?.id, refresh, showDialog, language]));
   const history = [...new Map([...older, ...(state?.questions ?? [])].map(item => [item.id, item])).values()].sort((a,b) => b.day.localeCompare(a.day));
   const loadMore = async () => {
     const before = history[history.length - 1]?.day;
@@ -98,7 +102,7 @@ export default function DailyQuestionScreen() {
       if (request !== scope.current) return;
       cursors.current.push(before);
       setOlder(current => [...current, ...page.questions]); setMore(page.has_more);
-    } catch { showDialog({ title: 'Не удалось загрузить историю', message: 'Нажмите «Ещё», чтобы повторить.' }); }
+    } catch { showDialog({ title: translatePair("Не удалось загрузить историю", "Could not load history"), message: t("Нажмите «Ещё», чтобы повторить.") }); }
     finally { historyLock.current = false; setHistoryBusy(false); }
   };
   const question = selected ? history.find(item => item.id === selected)
@@ -106,28 +110,28 @@ export default function DailyQuestionScreen() {
   return <AppScreen contentContainerStyle={styles.screen}>
     <View style={styles.row}>
       <BackButton onPress={() => router.canGoBack() ? router.back() : router.replace('/more')} />
-      <Text style={styles.heading}>Вопрос дня</Text>
+      <Text style={styles.heading}>{t("Вопрос дня")}</Text>
     </View>
-    {error ? <View style={styles.card}><Text style={styles.copy}>{error}</Text><AppButton label="Повторить" onPress={() => void perform(refresh)} /></View> : null}
+    {error ? <View style={styles.card}><Text style={styles.copy}>{error}</Text><AppButton label={t("Повторить")} onPress={() => void perform(refresh)} /></View> : null}
     {!state && !error && <ActivityIndicator color={colors.primary} />}
     {!couple?.partnerName && (
       <InvitePartnerCallout
-        description="Пригласите партнёра, чтобы отвечать на общие вопросы вместе."
+        description={translatePair("Пригласите партнёра, чтобы отвечать на общие вопросы вместе.", "Invite your partner to answer questions together.")}
         onPress={() => router.push('/pair')}
       />
     )}
     {state && <>
       <View style={styles.card}>
-        <View style={styles.row}><Text style={styles.flexTitle}>Ежедневные вопросы</Text><Switch accessibilityLabel="Ежедневные вопросы" disabled={busy}
+        <View style={styles.row}><Text style={styles.flexTitle}>{translatePair("Ежедневные вопросы", "Daily questions")}</Text><Switch accessibilityLabel={translatePair("Ежедневные вопросы", "Daily questions")} disabled={busy}
           value={state.preferences.enabled} trackColor={{ false: colors.border, true: colors.soft }}
           thumbColor={state.preferences.enabled ? colors.primary : colors.white} ios_backgroundColor={colors.border}
           onValueChange={enabled => void perform(() => questionRequest('set_question_preferences', { p_patch: { enabled } }))} /></View>
-        <Text style={styles.copy}>{state.active ? 'Включены у обоих' : `${state.preferences.enabled ? 'Ждём, когда партнёр включит вопросы' : 'Вопросы на паузе'}. История и текущий вопрос сохраняются.`}</Text>
-        <AppButton label={`Общее время: ${state.time}`} variant="secondary" disabled={busy} onPress={() => setTimeVisible(true)} />
+        <Text style={styles.copy}>{questionSettingsDescription(state)}</Text>
+        <AppButton label={questionScheduleLabel(state)} variant="secondary" disabled={busy} onPress={() => setTimeVisible(true)} />
       </View>
       {question ? <QuestionCard key={`${couple?.id}:${question.id}`} question={question} userId={user?.id ?? ''} busy={busy} perform={perform} />
-        : <View style={styles.card}><Text style={styles.copy}>{selected ? 'Этот вопрос пока не загружен. Откройте историю и нажмите «Ещё».' : state.active ? 'На сегодня нового вопроса нет. Все доступные вопросы уже пройдены — банк будет пополняться.' : 'Новый вопрос появится, когда вы оба включите раздел.'}</Text></View>}
-      {selected && <AppButton label="К вопросу на сегодня" variant="ghost" onPress={() => setSelected(null)} />}
+        : <View style={styles.card}><Text style={styles.copy}>{missingQuestionMessage(state, selected)}</Text></View>}
+      {selected && <AppButton label={translatePair("К вопросу на сегодня", "Today's question")} variant="ghost" onPress={() => setSelected(null)} />}
       <IntimateQuestionSettings state={state} onRefresh={refresh} />
       <QuestionHistory questions={history} onSelect={id => router.push({ pathname: '/question-detail', params: { id } })} hasMore={more} loading={historyBusy} onMore={() => void loadMore()} />
       <AppTimePicker visible={timeVisible} value={state.time} onClose={() => setTimeVisible(false)}
@@ -139,6 +143,7 @@ export default function DailyQuestionScreen() {
 function QuestionHistory({ questions, onSelect, hasMore, loading, onMore }: {
   questions: DailyQuestion[]; onSelect: (id: string) => void; hasMore: boolean; loading: boolean; onMore: () => void;
 }) {
+  const { language } = useLocale();
   const [expanded, setExpanded] = useState(false);
   const [height, setHeight] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -158,10 +163,10 @@ function QuestionHistory({ questions, onSelect, hasMore, loading, onMore }: {
     return () => animation.stop();
   }, [expanded, progress, reduceMotion]);
   return <View>
-    <Pressable accessibilityRole="button" accessibilityLabel={expanded ? 'Скрыть историю вопросов' : 'Открыть историю вопросов'}
+    <Pressable accessibilityRole="button" accessibilityLabel={historyToggleLabel(expanded)}
       accessibilityState={{ expanded }} onPress={() => setExpanded(value => !value)}
       style={({ pressed }) => [styles.historyToggle, pressed && { opacity: 0.7 }]}>
-      <Text style={styles.flexTitle}>История</Text>
+      <Text style={styles.flexTitle}>{t("История")}</Text>
       <Animated.View style={{ transform: [{ rotate: progress.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '180deg'] }) }] }}>
         <AppIcon name="chevron-down" size={22} color={colors.primary} />
       </Animated.View>
@@ -173,12 +178,12 @@ function QuestionHistory({ questions, onSelect, hasMore, loading, onMore }: {
         style={[styles.historyContent, { opacity: progress,
           transform: [{ translateY: progress.interpolate({ inputRange: [0, 1], outputRange: [-12, 0] }) }],
         }]}>
-        {!questions.length && <Text style={styles.copy}>Здесь появятся ваши вопросы.</Text>}
+        {!questions.length && <Text style={styles.copy}>{t("Здесь появятся ваши вопросы.")}</Text>}
         {questions.map(item => <Pressable key={item.id} style={styles.card} onPress={() => onSelect(item.id)} accessibilityRole="button">
-          <Text style={styles.copy}>{item.day} · {item.cancelled ? 'Отменён' : item.skipped ? 'Пропущен' : item.revealed ? 'Оба ответили' : `${item.answered_count} из 2 ответов`}</Text>
-          <Text style={styles.title}>{item.body}</Text>
+          <Text style={styles.copy}>{item.day} · {historyAnswerStatus(item)}</Text>
+          <Text style={styles.title}>{questionText(item, language)}</Text>
         </Pressable>)}
-        {hasMore && <AppButton label="Ещё" variant="secondary" loading={loading} disabled={loading} onPress={onMore} />}
+        {hasMore && <AppButton label={t("Ещё")} variant="secondary" loading={loading} disabled={loading} onPress={onMore} />}
       </Animated.View>
     </Animated.View>
   </View>;

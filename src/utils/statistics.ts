@@ -1,3 +1,4 @@
+import { localizedDateLocale } from '@/i18n';
 import type { StatisticsData } from '@/services/statistics';
 import type { DateEventIcon } from '@/types/domain';
 import { toDateOnly } from '@/utils/dates';
@@ -38,7 +39,7 @@ export function summarizeStatistics(data: StatisticsData, period: HistoryPeriod,
       const end = Math.min(day + 6, lastDay);
       const from = `${today.slice(0, 7)}-${String(day).padStart(2, '0')}`;
       const to = `${today.slice(0, 7)}-${String(end).padStart(2, '0')}`;
-      buckets.push({ key: from, label: `${day}–${end}`, fullLabel: `${day}–${end} ${now.toLocaleDateString('ru-RU', { month: 'long' })}`,
+      buckets.push({ key: from, label: `${day}–${end}`, fullLabel: `${day}–${end} ${now.toLocaleDateString(localizedDateLocale(), { month: 'long' })}`,
         count: moments.filter((moment) => moment.date && moment.date >= from && moment.date <= to).length });
     }
   } else {
@@ -47,7 +48,7 @@ export function summarizeStatistics(data: StatisticsData, period: HistoryPeriod,
       const month = new Date(now.getFullYear(), period === 'year' ? index : now.getMonth() - 11 + index, 1, 12);
       const key = toDateOnly(month).slice(0, 7);
       buckets.push({ key, label: String(month.getMonth() + 1).padStart(2, '0'),
-        fullLabel: month.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' }),
+        fullLabel: month.toLocaleDateString(localizedDateLocale(), { month: 'long', year: 'numeric' }),
         count: moments.filter((moment) => moment.date?.startsWith(key)).length });
     }
   }

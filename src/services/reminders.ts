@@ -1,3 +1,4 @@
+import { t, isEnglish } from '@/i18n';
 import {
   cancelScheduledNotification,
   configureReminderChannel,
@@ -73,12 +74,12 @@ function getReminderDate(event: DateEvent, offset: ReminderOffset, time: string,
 
 function getNotificationTitle(offset: number): string {
   if (offset === 0) {
-    return 'Сегодня важная дата';
+    return t("Сегодня важная дата");
   }
   if (offset === 1) {
-    return 'Уже завтра';
+    return t("Уже завтра");
   }
-  return `Через ${offset} дней важная дата`;
+  return isEnglish() ? `A special day in ${offset} days` : `Через ${offset} дней важная дата`;
 }
 
 export function getEventReminderSettings(
@@ -225,6 +226,7 @@ export function groupPlannedRemindersByEvent(
 }
 
 export function formatReminderCount(value: number): string {
+  if (isEnglish()) return `${value} ${value === 1 ? 'reminder' : 'reminders'}`;
   const lastTwoDigits = value % 100;
   const lastDigit = value % 10;
   if (lastTwoDigits >= 11 && lastTwoDigits <= 14) {

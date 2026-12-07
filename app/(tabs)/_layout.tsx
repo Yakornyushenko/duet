@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import { AppIcon } from '@/components/AppIcon';
 import { Tabs, type BottomTabBarButtonProps } from 'expo-router/js-tabs';
 import { PlatformPressable } from 'expo-router/react-navigation';
@@ -6,9 +7,11 @@ import { Animated, Platform, Pressable, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
+import { useLocale } from '@/context/LocaleContext';
 import { colors, createThemedStyles } from '@/theme/tokens';
 
 function MoreTabButton(props: BottomTabBarButtonProps) {
+  const { language } = useLocale();
   const [hovered, setHovered] = useState(false);
   const [returning, setReturning] = useState(false);
   const returnTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -42,7 +45,7 @@ function MoreTabButton(props: BottomTabBarButtonProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel="Назад"
+      accessibilityLabel={t("Назад")}
       onPress={(event) => {
         if (returnTimer.current !== null) return;
         event.persist();
@@ -70,6 +73,7 @@ function MoreTabButton(props: BottomTabBarButtonProps) {
 }
 
 export default function TabsLayout() {
+  const { language } = useLocale();
   const insets = useSafeAreaInsets();
   const { isDesktop, tabBarMaxWidth } = useResponsiveLayout();
   const bottomInset = Math.max(insets.bottom, Platform.OS === 'android' ? 12 : 0);
@@ -99,7 +103,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Главная',
+          title: t("Главная"),
           tabBarIcon: ({ color, size }) => <AppIcon name="heart-outline" color={color} size={size} />,
         }}
       />
@@ -112,7 +116,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="calendar"
         options={{
-          title: 'Календарь',
+          title: t("Календарь"),
           tabBarIcon: ({ color, size }) => <AppIcon name="calendar-outline" color={color} size={size} />,
         }}
       />
@@ -128,7 +132,7 @@ export default function TabsLayout() {
           },
         })}
         options={{
-          title: 'Ещё',
+          title: t("Ещё"),
           tabBarButton: (props) => <MoreTabButton {...props} />,
           tabBarIcon: ({ color, size }) => <AppIcon name="ellipsis-horizontal" color={color} size={size} />,
         }}

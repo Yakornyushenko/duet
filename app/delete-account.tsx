@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t, isEnglish, translatePair } from '@/i18n';
 import { Href, Stack, router } from 'expo-router';
 import { Image, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -30,18 +32,24 @@ const retainedData = [
   'Локальные черновики и настройки на других устройствах остаются до очистки данных приложения или удаления приложения с соответствующего устройства.',
 ] as const;
 
-const deletionEmailBody = [
-  'Здравствуйте!',
-  '',
-  `Прошу удалить мой аккаунт ${quotedAppName} и связанные с ним данные.`,
-  'Email аккаунта: ',
-].join('\n');
+function deletionEmailBody(): string {
+  if (isEnglish()) return [
+    'Hello,', '', `Please delete my ${quotedAppName} account and associated data.`, 'Account email: ',
+  ].join('\n');
+  return [
+    t('Здравствуйте!'),
+    '',
+    `Прошу удалить мой аккаунт ${quotedAppName} и связанные с ним данные.`,
+    t('Email аккаунта: '),
+  ].join('\n');
+}
 
 export default function DeleteAccountScreen() {
+  useLocale();
   const duetLogo = useThemeImage('birds');
   return (
     <AppScreen contentContainerStyle={styles.content}>
-      <Stack.Screen options={{ title: `Удаление аккаунта ${quotedAppName}` }} />
+      <Stack.Screen options={{ title: `${translatePair("Удаление аккаунта", "Account deletion")} ${quotedAppName}` }} />
 
       {Platform.OS !== 'web' ? (
         <BackButton onPress={() => router.canGoBack() ? router.back() : router.replace('/auth')} />
@@ -50,92 +58,89 @@ export default function DeleteAccountScreen() {
       <View style={styles.header}>
         <Image source={duetLogo} resizeMode="contain" style={styles.logo} accessible={false} />
         <Text style={styles.brand}>{appName}</Text>
-        <Text style={styles.title}>Удаление аккаунта и данных</Text>
-        <Text style={styles.subtitle}>Выберите удобный способ отправить запрос</Text>
+        <Text style={styles.title}>{t("Удаление аккаунта и данных")}</Text>
+        <Text style={styles.subtitle}>{t("Выберите удобный способ отправить запрос")}</Text>
       </View>
 
       <View style={styles.noticeCard}>
         <View style={styles.noticeAccent} />
-        <Text style={styles.noticeLabel}>Важно</Text>
-        <Text style={styles.noticeTitle}>Удаление нельзя отменить</Text>
+        <Text style={styles.noticeLabel}>{t("Важно")}</Text>
+        <Text style={styles.noticeTitle}>{t("Удаление нельзя отменить")}</Text>
         <Text style={styles.body}>
-          После удаления вы потеряете доступ к аккаунту. Повторный вход и восстановление удалённых данных будут невозможны.
-        </Text>
+          {t("После удаления вы потеряете доступ к аккаунту. Повторный вход и восстановление удалённых данных будут невозможны.")}</Text>
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Удалить аккаунт в приложении</Text>
-        <Text style={styles.body}>Это самый быстрый способ, если вы можете войти в приложение {quotedAppName}.</Text>
+        <Text style={styles.sectionTitle}>{t("Удалить аккаунт в приложении")}</Text>
+        <Text style={styles.body}>{"" + t("Это самый быстрый способ, если вы можете войти в приложение") + " "}{quotedAppName}.</Text>
         {deletionSteps.map((step, index) => (
           <View key={step} style={styles.stepRow}>
             <View style={styles.stepNumber}>
               <Text style={styles.stepNumberText}>{index + 1}</Text>
             </View>
-            <Text style={styles.step}>{step}</Text>
+            <Text style={styles.step}>{t(step)}</Text>
           </View>
         ))}
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Запросить удаление без доступа к приложению</Text>
+        <Text style={styles.sectionTitle}>{t("Запросить удаление без доступа к приложению")}</Text>
         <Text style={styles.body}>
-          Напишите с адреса, который использовался для регистрации. В теме письма укажите «Удаление аккаунта „{appName}“». Мы можем запросить подтверждение владения аккаунтом, но пароль сообщать не нужно.
-        </Text>
+          {isEnglish()
+            ? `Write from the email address you used to register. Use “Account deletion ${appName}” as the subject. We may ask you to verify account ownership, but you do not need to share your password.`
+            : `Напишите с адреса, который использовался для регистрации. В теме письма укажите «Удаление аккаунта „${appName}“». Мы можем запросить подтверждение владения аккаунтом, но пароль сообщать не нужно.`}</Text>
         <Text style={styles.body}>
-          После подтверждения владения аккаунтом запрос будет выполнен не позднее 30 календарных дней. Когда удаление завершится, мы ответим на ваше письмо.
-        </Text>
+          {t("После подтверждения владения аккаунтом запрос будет выполнен не позднее 30 календарных дней. Когда удаление завершится, мы ответим на ваше письмо.")}</Text>
         <Text style={styles.securityNote}>
-          Никому не отправляйте пароль или код подтверждения входа.
-        </Text>
+          {t("Никому не отправляйте пароль или код подтверждения входа.")}</Text>
         {supportEmail ? (
           <Pressable
             accessibilityRole="link"
-            accessibilityLabel={`Запросить удаление через ${supportEmail}`}
+            accessibilityLabel={`${translatePair("Запросить удаление через", "Request deletion via")} ${supportEmail}`}
             onPress={() => void Linking.openURL(
-              `mailto:${supportEmail}?subject=${encodeURIComponent(`Удаление аккаунта ${quotedAppName}`)}&body=${encodeURIComponent(deletionEmailBody)}`,
+              `mailto:${supportEmail}?subject=${encodeURIComponent(`${translatePair("Удаление аккаунта", "Account deletion")} ${quotedAppName}`)}&body=${encodeURIComponent(deletionEmailBody())}`,
             )}
             style={({ pressed }) => [styles.emailButton, pressed && styles.pressed]}
           >
             <View style={styles.emailButtonCopy}>
-              <Text style={styles.emailButtonText}>Написать в поддержку</Text>
+              <Text style={styles.emailButtonText}>{t("Написать в поддержку")}</Text>
               <Text style={styles.emailButtonAddress}>{supportEmail}</Text>
             </View>
             <Text style={styles.emailButtonArrow}>→</Text>
           </Pressable>
         ) : (
-          <Text style={styles.missingContact}>Email поддержки будет указан до публикации приложения.</Text>
+          <Text style={styles.missingContact}>{t("Email поддержки будет указан до публикации приложения.")}</Text>
         )}
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Какие данные удаляются</Text>
+        <Text style={styles.sectionTitle}>{t("Какие данные удаляются")}</Text>
         {deletedData.map((item) => (
           <View key={item} style={styles.bulletRow}>
             <Text style={styles.bullet}>•</Text>
-            <Text style={styles.bulletText}>{item}</Text>
+            <Text style={styles.bulletText}>{t(item)}</Text>
           </View>
         ))}
-        <Text style={styles.retentionTitle}>Какие данные могут сохраниться и как долго</Text>
+        <Text style={styles.retentionTitle}>{t("Какие данные могут сохраниться и как долго")}</Text>
         {retainedData.map((item) => (
           <View key={item} style={styles.bulletRow}>
             <Text style={styles.bullet}>•</Text>
-            <Text style={styles.bulletText}>{item}</Text>
+            <Text style={styles.bulletText}>{t(item)}</Text>
           </View>
         ))}
         <Text style={styles.body}>
-          Чтобы совместный материал не остался у партнёра, удалите его в приложении до удаления аккаунта.
-        </Text>
+          {t("Чтобы совместный материал не остался у партнёра, удалите его в приложении до удаления аккаунта.")}</Text>
       </View>
 
       <Pressable
         accessibilityRole="link"
-        accessibilityLabel="Открыть политику конфиденциальности"
+        accessibilityLabel={t("Открыть политику конфиденциальности")}
         onPress={() => router.push('/privacy' as Href)}
         style={({ pressed }) => [styles.privacyLink, pressed && styles.pressed]}
       >
         <View style={styles.privacyLinkCopy}>
-          <Text style={styles.privacyLinkLabel}>Подробнее об обработке данных</Text>
-          <Text style={styles.privacyLinkText}>Политика конфиденциальности {quotedAppName}</Text>
+          <Text style={styles.privacyLinkLabel}>{t("Подробнее об обработке данных")}</Text>
+          <Text style={styles.privacyLinkText}>{"" + t("Политика конфиденциальности") + " "}{quotedAppName}</Text>
         </View>
         <Text style={styles.privacyLinkArrow}>→</Text>
       </Pressable>

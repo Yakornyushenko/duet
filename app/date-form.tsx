@@ -1,3 +1,6 @@
+import { showNotificationPermissionDialog } from '@/utils/notificationPermissionDialog';
+import { useLocale } from '@/context/LocaleContext';
+import { t, isEnglish } from '@/i18n';
 import { useEffect, useState } from 'react';
 import { AppIcon } from '@/components/AppIcon';
 import * as Haptics from 'expo-haptics';
@@ -23,6 +26,7 @@ import { DateCategory, EntityIcon, DateRecurrence } from '@/types/domain';
 import { formatRelationshipDate, getNextOccurrence, parseDateOnly, toDateOnly } from '@/utils/dates';
 
 export default function DateFormScreen() {
+  useLocale();
   const params = useLocalSearchParams<{ id?: string | string[]; category?: string; date?: string | string[] }>();
   const eventId = Array.isArray(params.id) ? params.id[0] : params.id;
   const requestedDate = Array.isArray(params.date) ? params.date[0] : params.date;
@@ -74,15 +78,7 @@ export default function DateFormScreen() {
   }, [existingEvent?.id, remindersInitializing]);
 
   const showNotificationSettingsDialog = () => {
-    showDialog({
-      title: 'Разрешите уведомления',
-      message: `Включите уведомления для приложения ${quotedAppName} в настройках телефона.`,
-      tone: 'warning',
-      actions: [
-        { label: 'Открыть настройки', onPress: openSystemSettings },
-        { label: 'Отмена', variant: 'ghost' },
-      ],
-    });
+    showNotificationPermissionDialog(showDialog, openSystemSettings);
   };
 
   const changeReminderEnabled = async (enabled: boolean) => {
@@ -106,16 +102,16 @@ export default function DateFormScreen() {
   const save = async () => {
     if (title.trim().length < 2 || !/^\d{4}-\d{2}-\d{2}$/.test(eventDate)) {
       showDialog({
-        title: 'Проверьте дату',
-        message: 'Добавьте название и выберите корректную дату.',
+        title: t("Проверьте дату"),
+        message: t("Добавьте название и выберите корректную дату."),
         tone: 'warning',
       });
       return;
     }
     if (reminderEnabled && notifications.length === 0) {
       showDialog({
-        title: 'Когда напомнить?',
-        message: 'Настройте хотя бы одно уведомление.',
+        title: t("Когда напомнить?"),
+        message: t("Настройте хотя бы одно уведомление."),
         tone: 'warning',
       });
       return;
@@ -123,21 +119,21 @@ export default function DateFormScreen() {
     if (reminderEnabled && notifications.some((item) => item.date > deadline
       || new Date(`${item.date}T${item.time}:00`) <= new Date())) {
       showDialog({
-        title: 'Проверьте уведомления',
-        message: 'Выберите будущее время не позже дня события.',
+        title: t("Проверьте уведомления"),
+        message: t("Выберите будущее время не позже дня события."),
         tone: 'warning',
       });
       return;
     }
     if (reminderEnabled && new Set(notifications.map((item) => `${item.date}T${item.time}`)).size !== notifications.length) {
-      showDialog({ title: 'Одинаковые уведомления', message: 'Выберите разное время для каждого уведомления.', tone: 'warning' });
+      showDialog({ title: t("Одинаковые уведомления"), message: t("Выберите разное время для каждого уведомления."), tone: 'warning' });
       return;
     }
 
     try {
       setLoading(true);
       if (!categories.some((item) => item.value === category)) {
-        showDialog({ title: 'Выберите категорию', message: 'Добавьте категорию через меню «…» на главном экране раздела «Даты», затем выберите её для даты.' });
+        showDialog({ title: t("Выберите категорию"), message: t("Добавьте категорию через меню «…» на главном экране раздела «Даты», затем выберите её для даты.") });
         return;
       }
       const input = { title: title.trim(), description: description.trim(), eventDate, recurrence, icon, category };
@@ -154,8 +150,8 @@ export default function DateFormScreen() {
       router.back();
     } catch (error) {
       showDialog({
-        title: 'Не получилось сохранить',
-        message: error instanceof Error ? error.message : 'Попробуйте ещё раз.',
+        title: t("Не получилось сохранить"),
+        message: error instanceof Error ? error.message : t("Попробуйте ещё раз."),
         tone: 'danger',
       });
     } finally {
@@ -168,12 +164,12 @@ export default function DateFormScreen() {
       return;
     }
     showDialog({
-      title: 'Удалить дату?',
-      message: 'Она исчезнет из общего календаря у обоих партнёров.',
+      title: t("Удалить дату?"),
+      message: t("Она исчезнет из общего календаря у обоих партнёров."),
       tone: 'danger',
       actions: [
         {
-          label: 'Удалить',
+          label: t("Удалить"),
           variant: 'danger',
           onPress: async () => {
             try {
@@ -182,14 +178,14 @@ export default function DateFormScreen() {
               router.dismissTo('/(tabs)/dates');
             } catch (error) {
               showDialog({
-                title: 'Не получилось удалить',
-                message: error instanceof Error ? error.message : 'Попробуйте ещё раз.',
+                title: t("Не получилось удалить"),
+                message: error instanceof Error ? error.message : t("Попробуйте ещё раз."),
                 tone: 'danger',
               });
             }
           },
         },
-        { label: 'Отмена', variant: 'ghost' },
+        { label: t("Отмена"), variant: 'ghost' },
       ],
     });
   };
@@ -198,14 +194,14 @@ export default function DateFormScreen() {
     <AppScreen>
       <View style={styles.header}>
         <BackButton onPress={() => router.back()} />
-        <Text style={styles.headerTitle}>{existingEvent ? 'Редактирование даты' : 'Новая дата'}</Text>
+        <Text style={styles.headerTitle}>{existingEvent ? t("Редактирование даты") : t("Новая дата")}</Text>
         <View style={styles.headerSpacer} />
       </View>
 
       <View style={styles.form}>
         <AppInput
-          label="Название"
-          placeholder="Например, наша годовщина"
+          label={t("Название")}
+          placeholder={t("Например, наша годовщина")}
           value={title}
           onChangeText={setTitle}
           autoCapitalize="sentences"
@@ -213,8 +209,8 @@ export default function DateFormScreen() {
         />
 
         <AppInput
-          label="Описание"
-          placeholder="Добавьте детали, планы или важное напоминание"
+          label={t("Описание")}
+          placeholder={t("Добавьте детали, планы или важное напоминание")}
           value={description}
           onChangeText={setDescription}
           autoCapitalize="sentences"
@@ -224,7 +220,7 @@ export default function DateFormScreen() {
         />
 
         <View style={styles.field}>
-          <Text style={styles.label}>Дата</Text>
+          <Text style={styles.label}>{t("Дата")}</Text>
           <AppButton
             label={formatRelationshipDate(eventDate)}
             variant="secondary"
@@ -233,44 +229,44 @@ export default function DateFormScreen() {
           <AppDatePicker
             visible={showDatePicker}
             value={eventDate}
-            title="Дата события"
+            title={t("Дата события")}
             onSelect={setEventDate}
             onClose={() => setShowDatePicker(false)}
           />
         </View>
 
         <View style={styles.field}>
-          <Text style={styles.label}>Повторение</Text>
+          <Text style={styles.label}>{t("Повторение")}</Text>
           <SegmentedControl
             value={recurrence}
             onChange={setRecurrence}
             options={[
-              { label: 'Один раз', value: 'none' },
-              { label: 'Каждый год', value: 'yearly' },
+              { label: t("Один раз"), value: 'none' },
+              { label: t("Каждый год"), value: 'yearly' },
             ]}
           />
         </View>
 
         <View style={styles.field}>
-          <Text style={styles.label}>Категория</Text>
+          <Text style={styles.label}>{t("Категория")}</Text>
           <DateCategoryPicker value={category} onChange={setCategory} />
         </View>
 
         <EntityIconPicker kind="date" value={icon} onChange={(value) => { setIcon(value); void Haptics.selectionAsync(); }} />
 
         <View style={styles.field}>
-          <Text style={styles.label}>Напоминания</Text>
+          <Text style={styles.label}>{t("Напоминания")}</Text>
           <View style={styles.reminderCard}>
             <View style={styles.reminderHeader}>
               <View style={styles.reminderIcon}>
                 <AppIcon name="notifications-outline" size={21} color={colors.primary} />
               </View>
               <View style={styles.reminderCopy}>
-                <Text style={styles.reminderTitle}>Напомнить об этой дате</Text>
-                <Text style={styles.reminderSubtitle}>Уведомления придут на это устройство</Text>
+                <Text style={styles.reminderTitle}>{t("Напомнить об этой дате")}</Text>
+                <Text style={styles.reminderSubtitle}>{t("Уведомления придут на это устройство")}</Text>
               </View>
               <Switch
-                accessibilityLabel="Напомнить об этой дате"
+                accessibilityLabel={t("Напомнить об этой дате")}
                 value={reminderEnabled}
                 disabled={remindersInitializing}
                 onValueChange={(value) => void changeReminderEnabled(value)}
@@ -280,13 +276,13 @@ export default function DateFormScreen() {
             </View>
 
             <AnimatedCollapsible expanded={reminderEnabled} style={styles.reminderOptions}>
-                <Text style={styles.reminderOptionsLabel}>Когда напомнить</Text>
+                <Text style={styles.reminderOptionsLabel}>{t("Когда напомнить")}</Text>
                 {notifications.map((item, index) => (
                   <View key={index} style={styles.field}>
                     <AppInput
                       label=""
-                      accessibilityLabel={`Текст уведомления ${index + 1}`}
-                      placeholder="Текст уведомления"
+                      accessibilityLabel={`${t('Текст уведомления')} ${index + 1}`}
+                      placeholder={t("Текст уведомления")}
                       value={item.text ?? ''}
                       maxLength={200}
                       autoCapitalize="sentences"
@@ -303,12 +299,12 @@ export default function DateFormScreen() {
                       variant="secondary"
                       onPress={() => { setEditingReminder(index); setShowTimePicker(true); }}
                     />
-                    <AppButton label="Удалить уведомление" variant="ghost"
+                    <AppButton label={t("Удалить уведомление")} variant="ghost"
                       onPress={() => setNotifications((current) => current.filter((_, position) => position !== index))} />
                   </View>
                 ))}
                 {notifications.length < 4 ? (
-                  <AppButton label="Настроить день" variant="secondary" onPress={() => {
+                  <AppButton label={t("Настроить день")} variant="secondary" onPress={() => {
                     setEditingReminder(notifications.length);
                     setNotifications((current) => [...current, { date: deadline, time: '10:00' }]);
                     setReminderDatePicker(true);
@@ -316,7 +312,7 @@ export default function DateFormScreen() {
                 ) : null}
                 <AppDatePicker
                   visible={reminderDatePicker}
-                  title="День уведомления"
+                  title={t("День уведомления")}
                   maximumDate={deadline}
                   value={notifications[editingReminder ?? -1]?.date ?? deadline}
                   onSelect={(date) => {
@@ -336,12 +332,12 @@ export default function DateFormScreen() {
         </View>
 
         <AppButton
-          label={existingEvent ? 'Сохранить изменения' : 'Добавить дату'}
+          label={existingEvent ? t("Сохранить изменения") : t("Добавить дату")}
           onPress={() => void save()}
           loading={loading}
           disabled={remindersInitializing}
         />
-        {existingEvent ? <AppButton label="Удалить дату" variant="danger" onPress={confirmDelete} /> : null}
+        {existingEvent ? <AppButton label={t("Удалить дату")} variant="danger" onPress={confirmDelete} /> : null}
       </View>
     </AppScreen>
   );

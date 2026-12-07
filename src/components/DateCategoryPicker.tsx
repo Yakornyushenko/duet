@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t, isEnglish } from '@/i18n';
 import { AppIcon } from '@/components/AppIcon';
 import { PencilIcon } from '@/components/PencilIcon';
 import { useState } from 'react';
@@ -14,6 +16,7 @@ import { colors, createThemedStyles, radii, spacing, typography } from '@/theme/
 export function DateCategoryPicker({ value, onChange, includeAll = false, editable = false }: {
   value: string; onChange: (value: string) => void; includeAll?: boolean; editable?: boolean;
 }) {
+  useLocale();
   const { categories, couple, refreshWorkspace } = useApp();
   const { showDialog } = useDialog();
   const { largeModalMaxWidth } = useResponsiveLayout();
@@ -37,9 +40,9 @@ export function DateCategoryPicker({ value, onChange, includeAll = false, editab
       setEditor(null);
     } catch (cause) {
       const message = (cause as { code?: string })?.code === '23505'
-        ? 'Категория с таким названием уже есть.'
-        : 'Не удалось обновить категории. Проверьте подключение и попробуйте ещё раз.';
-      if (action === 'delete') showDialog({ title: 'Не удалось удалить категорию', message, tone: 'danger' });
+        ? t("Категория с таким названием уже есть.")
+        : t("Не удалось обновить категории. Проверьте подключение и попробуйте ещё раз.");
+      if (action === 'delete') showDialog({ title: t("Не удалось удалить категорию"), message, tone: 'danger' });
       else setError(message);
     } finally {
       setBusy(false);
@@ -48,8 +51,8 @@ export function DateCategoryPicker({ value, onChange, includeAll = false, editab
 
   return <>
     {editable && <View style={styles.header}>
-      <Text style={styles.fieldLabel}>Категории</Text>
-      <Pressable accessibilityRole="button" accessibilityLabel="Управление категориями"
+      <Text style={styles.fieldLabel}>{t("Категории")}</Text>
+      <Pressable accessibilityRole="button" accessibilityLabel={t("Управление категориями")}
         style={styles.edit} disabled={busy} onPress={() => setManagerVisible(true)}>
         <AppIcon name="ellipsis-horizontal" size={22} color={colors.primary} />
       </Pressable>
@@ -57,12 +60,12 @@ export function DateCategoryPicker({ value, onChange, includeAll = false, editab
     <View style={styles.grid}>
       {includeAll && <Pressable accessibilityRole="button" onPress={() => onChange('all')}
         style={[styles.chip, value === 'all' && styles.selected]}>
-        <Text style={[styles.label, value === 'all' && styles.selectedLabel]}>Все</Text>
+        <Text style={[styles.label, value === 'all' && styles.selectedLabel]}>{t("Все")}</Text>
       </Pressable>}
       {categories.map((category) => <View key={category.value} style={[styles.group, value === category.value && styles.selected]}>
         <Pressable accessibilityRole="button" accessibilityState={{ selected: value === category.value }}
           onPress={() => onChange(category.value)} style={styles.chip}>
-          <Text style={[styles.label, value === category.value && styles.selectedLabel]}>{category.label}</Text>
+          <Text style={[styles.label, value === category.value && styles.selectedLabel]}>{t(category.label)}</Text>
         </Pressable>
       </View>)}
     </View>
@@ -77,40 +80,40 @@ export function DateCategoryPicker({ value, onChange, includeAll = false, editab
           contentContainerStyle={styles.dialogContent}
         >
           {!editor ? <>
-            <Text style={styles.heading}>Категории</Text>
+            <Text style={styles.heading}>{t("Категории")}</Text>
             {categories.map((category) => <Pressable key={category.value}
-              accessibilityRole="button" accessibilityLabel={`Изменить категорию ${category.label}`}
+              accessibilityRole="button" accessibilityLabel={`${t("Изменить категорию")} ${category.label}`}
               disabled={busy} style={styles.categoryRow} onPress={() => {
                 setName(category.label); setError(''); setEditor({ category });
               }}>
-              <Text style={styles.categoryName}>{category.label}</Text>
+              <Text style={styles.categoryName}>{t(category.label)}</Text>
               <PencilIcon />
             </Pressable>)}
             {categories.length < 6 &&
-              <AppButton label="Добавить категорию" disabled={busy} onPress={() => {
+              <AppButton label={t("Добавить категорию")} disabled={busy} onPress={() => {
                 setName(''); setError(''); setEditor({});
               }} />}
-            <AppButton label="Готово" variant="ghost" disabled={busy} onPress={() => setManagerVisible(false)} />
+            <AppButton label={t("Готово")} variant="ghost" disabled={busy} onPress={() => setManagerVisible(false)} />
           </> : <>
-          <Text style={styles.heading}>{editor?.category ? 'Изменить категорию' : 'Новая категория'}</Text>
-          <AppInput label="Название" value={name} onChangeText={setName} maxLength={40} editable={!busy} error={error} />
+          <Text style={styles.heading}>{editor?.category ? t("Изменить категорию") : t("Новая категория")}</Text>
+          <AppInput label={t("Название")} value={name} onChangeText={setName} maxLength={40} editable={!busy} error={error} />
           <Text style={styles.notice}>{editor.category
-            ? 'Новое название появится и в статистике у обоих партнёров. Даты и накопленные результаты сохранятся.'
-            : 'Категория появится в статистике у обоих партнёров. Её сегмент в кольце появится, когда вы отметите первую состоявшуюся дату.'}</Text>
-          <AppButton label="Сохранить" loading={busy} disabled={!name.trim()}
+            ? t("Новое название появится и в статистике у обоих партнёров. Даты и накопленные результаты сохранятся.")
+            : t("Категория появится в статистике у обоих партнёров. Её сегмент в кольце появится, когда вы отметите первую состоявшуюся дату.")}</Text>
+          <AppButton label={t("Сохранить")} loading={busy} disabled={!name.trim()}
             onPress={() => void save(editor?.category ? 'rename' : 'add', editor?.category)} />
-          {editor?.category && <AppButton label="Удалить категорию" variant="danger" disabled={busy} onPress={() => {
+          {editor?.category && <AppButton label={t("Удалить категорию")} variant="danger" disabled={busy} onPress={() => {
             const category = editor.category!;
             setEditor(null);
             setManagerVisible(false);
-            showDialog({ title: `Удалить «${category.label}»?`,
-              message: 'Категория, все даты в ней и отметки об их выполнении будут удалены у обоих партнёров. Эти события больше не будут учитываться в статистике: общий итог уменьшится на количество удалённых состоявшихся событий, а кольцо пересчитается. Восстановить данные нельзя.',
+            showDialog({ title: isEnglish() ? `Delete “${category.label}”?` : `Удалить «${category.label}»?`,
+              message: t("Категория, все даты в ней и отметки об их выполнении будут удалены у обоих партнёров. Эти события больше не будут учитываться в статистике: общий итог уменьшится на количество удалённых состоявшихся событий, а кольцо пересчитается. Восстановить данные нельзя."),
               tone: 'warning', actions: [
-                { label: 'Отмена', variant: 'ghost' },
-                { label: 'Удалить категорию и даты', variant: 'danger', onPress: () => save('delete', category) },
+                { label: t("Отмена"), variant: 'ghost' },
+                { label: t("Удалить категорию и даты"), variant: 'danger', onPress: () => save('delete', category) },
               ] });
           }} />}
-          <AppButton label="Отмена" variant="ghost" disabled={busy} onPress={() => setEditor(null)} />
+          <AppButton label={t("Отмена")} variant="ghost" disabled={busy} onPress={() => setEditor(null)} />
           </>}
         </ScrollView></View>
       </KeyboardAvoidingView>

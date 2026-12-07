@@ -1,4 +1,5 @@
 import { AppIcon } from '@/components/AppIcon';
+import { t, translatePair } from '@/i18n';
 import { Href, router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Image, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -12,6 +13,7 @@ import { AppScreen } from '@/components/AppScreen';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { useApp } from '@/context/AppContext';
 import { useDialog } from '@/context/DialogContext';
+import { useLocale } from '@/context/LocaleContext';
 import { useThemeImage } from '@/theme/images';
 import { colors, createThemedStyles, radii, shadow, spacing, typography } from '@/theme/tokens';
 import { isEmailNotConfirmedError } from '@/utils/authErrors';
@@ -19,6 +21,7 @@ import { isEmailNotConfirmedError } from '@/utils/authErrors';
 type AuthMode = 'signin' | 'signup';
 
 export default function AuthScreen() {
+  useLocale();
   const duetLogo = useThemeImage('birds');
   const { modalMaxWidth } = useResponsiveLayout();
   const { user, signIn, signUp, resendSignUpConfirmation } = useApp();
@@ -52,9 +55,9 @@ export default function AuthScreen() {
       }
 
       await resendSignUpConfirmation(email);
-      setConfirmationStatus('Новое письмо отправлено. Проверьте входящие и папку «Спам».');
+      setConfirmationStatus(translatePair('Новое письмо отправлено. Проверьте входящие и папку «Спам».', 'A new email was sent. Check your inbox and spam folder.'));
     } catch (error) {
-      setConfirmationStatus(error instanceof Error ? error.message : 'Не получилось отправить письмо. Попробуйте ещё раз.');
+      setConfirmationStatus(error instanceof Error ? error.message : translatePair('Не получилось отправить письмо. Попробуйте ещё раз.', 'Could not send the email. Please try again.'));
     } finally {
       setLoading(false);
     }
@@ -63,8 +66,8 @@ export default function AuthScreen() {
   const submit = async () => {
     if (!email.includes('@') || password.length < 6 || (mode === 'signup' && name.trim().length < 2)) {
       showDialog({
-        title: 'Проверьте данные',
-        message: 'Укажите имя, корректную почту и пароль не короче 6 символов.',
+        title: t("Проверьте данные"),
+        message: translatePair('Укажите имя, корректную почту и пароль не короче 6 символов.', 'Enter your name, a valid email address and a password of at least 6 characters.'),
         tone: 'warning',
       });
       return;
@@ -83,12 +86,12 @@ export default function AuthScreen() {
       }
     } catch (error) {
       if (isEmailNotConfirmedError(error)) {
-        setConfirmationStatus('Почта пока не подтверждена. Запросите новое письмо и откройте в нём самую свежую ссылку.');
+        setConfirmationStatus(translatePair('Почта пока не подтверждена. Запросите новое письмо и откройте в нём самую свежую ссылку.', 'Your email is not verified yet. Request a new message and open the latest link.'));
         setConfirmationVisible(true);
       } else {
         showDialog({
-          title: mode === 'signin' ? 'Не получилось войти' : 'Не получилось создать аккаунт',
-          message: error instanceof Error ? error.message : 'Попробуйте ещё раз.',
+          title: mode === 'signin' ? t("Не получилось войти") : translatePair('Не получилось создать аккаунт', 'Could not create an account'),
+          message: error instanceof Error ? error.message : translatePair('Попробуйте ещё раз.', 'Please try again.'),
           tone: 'danger',
         });
       }
@@ -102,7 +105,7 @@ export default function AuthScreen() {
       <Image source={duetLogo} resizeMode="contain" style={styles.brandLogo} accessible={false} />
       <View style={styles.heading}>
         <Text style={styles.brand}>{appName}</Text>
-        <Text style={styles.subtitle}>Место для ваших общих воспоминаний и важных дат</Text>
+        <Text style={styles.subtitle}>{translatePair('Место для ваших общих воспоминаний и важных дат', 'A place for your shared memories and special days')}</Text>
       </View>
 
       <View style={styles.formCard}>
@@ -110,14 +113,14 @@ export default function AuthScreen() {
           value={mode}
           onChange={setMode}
           options={[
-            { label: 'Войти', value: 'signin' },
-            { label: 'Создать аккаунт', value: 'signup' },
+            { label: t("Войти"), value: 'signin' },
+            { label: t("Создать аккаунт"), value: 'signup' },
           ]}
         />
         {mode === 'signup' ? (
           <AppInput
-            label="Как вас зовут"
-            placeholder="Саша"
+            label={translatePair('Как вас зовут', 'Your name')}
+            placeholder={translatePair('Саша', 'Alex')}
             autoCapitalize="words"
             value={name}
             onChangeText={setName}
@@ -135,8 +138,8 @@ export default function AuthScreen() {
           textContentType="emailAddress"
         />
         <AppInput
-          label="Пароль"
-          placeholder="Минимум 6 символов"
+          label={t("Пароль")}
+          placeholder={translatePair('Минимум 6 символов', 'At least 6 characters')}
           secureTextEntry={!passwordVisible}
           value={password}
           onChangeText={setPassword}
@@ -145,7 +148,7 @@ export default function AuthScreen() {
           rightElement={
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={passwordVisible ? 'Скрыть пароль' : 'Показать пароль'}
+              accessibilityLabel={passwordVisible ? t("Скрыть пароль") : t("Показать пароль")}
               accessibilityState={{ checked: passwordVisible }}
               hitSlop={8}
               style={styles.passwordVisibilityButton}
@@ -160,20 +163,20 @@ export default function AuthScreen() {
           }
         />
         <AppButton
-          label={mode === 'signin' ? 'Войти' : 'Создать аккаунт'}
+          label={mode === 'signin' ? t("Войти") : t("Создать аккаунт")}
           onPress={() => void submit()}
           loading={loading}
         />
       </View>
 
       <View style={styles.privacyNotice}>
-        <Text style={styles.privacy}>Создавая аккаунт, вы принимаете</Text>
+        <Text style={styles.privacy}>{translatePair('Создавая аккаунт, вы принимаете', 'By creating an account, you accept the')}</Text>
         <Pressable
           accessibilityRole="link"
-          accessibilityLabel="Открыть политику конфиденциальности"
+          accessibilityLabel={t("Открыть политику конфиденциальности")}
           onPress={() => router.push('/privacy' as Href)}
         >
-          <Text style={styles.privacyLink}>Политику конфиденциальности</Text>
+          <Text style={styles.privacyLink}>{t("Политику конфиденциальности")}</Text>
         </Pressable>
       </View>
 
@@ -187,7 +190,7 @@ export default function AuthScreen() {
         <SafeAreaView style={styles.modalBackdrop}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Закрыть окно подтверждения"
+            accessibilityLabel={translatePair('Закрыть окно подтверждения', 'Close verification dialog')}
             style={StyleSheet.absoluteFill}
             onPress={() => setConfirmationVisible(false)}
           />
@@ -196,27 +199,27 @@ export default function AuthScreen() {
               <AppIcon name="mail-open-outline" size={32} color={colors.primary} />
             </View>
             <View style={styles.modalCopy}>
-              <Text style={styles.modalTitle}>Подтвердите почту</Text>
+              <Text style={styles.modalTitle}>{translatePair('Подтвердите почту', 'Verify your email')}</Text>
               <Text style={styles.modalText}>
-                Мы отправили ссылку на <Text style={styles.modalEmail}>{email.trim()}</Text>. Подтвердите почту, затем войдите с вашим email и паролем.
+                {translatePair('Мы отправили ссылку на ', 'We sent a link to ')}<Text style={styles.modalEmail}>{email.trim()}</Text>{translatePair('. Подтвердите почту, затем войдите с вашим email и паролем.', '. Verify your email, then sign in with your email address and password.')}
               </Text>
               {confirmationStatus ? <Text style={styles.modalStatus}>{confirmationStatus}</Text> : null}
             </View>
             <View style={styles.modalActions}>
               <AppButton
-                label="Перейти ко входу"
+                label={t("Перейти ко входу")}
                 onPress={() => {
                   setConfirmationVisible(false);
                   setMode('signin');
                 }}
               />
               <AppButton
-                label="Отправить ещё раз"
+                label={translatePair('Отправить ещё раз', 'Resend email')}
                 variant="secondary"
                 loading={loading}
                 onPress={() => void resendConfirmation()}
               />
-              <AppButton label="Закрыть" variant="ghost" onPress={() => setConfirmationVisible(false)} />
+              <AppButton label={t("Закрыть")} variant="ghost" onPress={() => setConfirmationVisible(false)} />
             </View>
           </View>
         </SafeAreaView>

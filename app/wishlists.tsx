@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t } from '@/i18n';
 import { AppIcon } from '@/components/AppIcon';
 import { Href, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
@@ -19,6 +21,7 @@ import { colors, createThemedStyles, radii, spacing, typography } from '@/theme/
 import { canManageWishlist, Wishlist, getWishlists } from '@/utils/wishlists';
 
 export default function WishlistsScreen() {
+  useLocale();
   const params = useLocalSearchParams<{ list?: string }>();
   const { user, couple } = useApp();
   const wishlists = getWishlists(user, couple);
@@ -88,7 +91,7 @@ export default function WishlistsScreen() {
     }
     void load();
     void ensurePushPermission().catch((permissionError) => {
-      console.warn('Не удалось запросить разрешение на уведомления', permissionError);
+      console.warn(t("Не удалось запросить разрешение на уведомления"), permissionError);
     });
 
     const channel = client
@@ -116,7 +119,7 @@ export default function WishlistsScreen() {
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={wish.title}
-      accessibilityHint="Открыть желание"
+      accessibilityHint={t("Открыть желание")}
       onPress={() => router.push(`/wish?id=${wish.id}` as Href)}
       style={({ pressed }) => [styles.card, styles.wishCard, isDesktop && styles.desktopWishCard, pressed && styles.pressed]}
     >
@@ -150,17 +153,17 @@ export default function WishlistsScreen() {
         ListHeaderComponent={<>
       <View style={styles.header}>
         <BackButton onPress={() => router.back()} />
-        <Text style={styles.heading}>{couple?.partnerName ? 'Наши желания' : 'Желания'}</Text>
+        <Text style={styles.heading}>{couple?.partnerName ? t("Наши желания") : t("Желания")}</Text>
         {canManageCurrentList ? <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Добавить желание"
+          accessibilityLabel={t("Добавить желание")}
           onPress={() => router.push(`/wish-edit?list=${list}` as Href)}
           style={styles.icon}
         >
           <AppIcon name="add" size={26} color={colors.primary} />
         </Pressable> : null}
       </View>
-      <Text style={styles.subtitle}>Маленькие радости и большие мечты</Text>
+      <Text style={styles.subtitle}>{t("Маленькие радости и большие мечты")}</Text>
       <View style={styles.tabs}>
         {wishlists.map((item) => {
           const selected = list === item.value;
@@ -170,7 +173,7 @@ export default function WishlistsScreen() {
             <Pressable
               key={item.value}
               accessibilityRole="tab"
-              accessibilityHint={readOnly ? 'Можно просматривать и комментировать' : undefined}
+              accessibilityHint={readOnly ? t("Можно просматривать и комментировать") : undefined}
               accessibilityState={{ selected }}
               onPress={() => setList(item.value)}
               style={[styles.tab, selected && styles.selected, readOnly && styles.readOnlyTab,
@@ -187,18 +190,18 @@ export default function WishlistsScreen() {
 
       {error && (
         <View style={styles.card}>
-          <Text style={styles.body}>Не удалось загрузить желания. Попробуйте ещё раз.</Text>
-          <AppButton label="Повторить" onPress={() => setRevision((current) => current + 1)} />
+          <Text style={styles.body}>{t("Не удалось загрузить желания. Попробуйте ещё раз.")}</Text>
+          <AppButton label={t("Повторить")} onPress={() => setRevision((current) => current + 1)} />
         </View>
       )}
       {loading ? (
-        <Text style={styles.subtitle}>Загружаем желания…</Text>
+        <Text style={styles.subtitle}>{t("Загружаем желания…")}</Text>
       ) : (
         <>
           {!error && !visible.length ? (
             <Text style={styles.empty}>{canManageCurrentList
-              ? 'Здесь найдётся место каждой мечте. Добавьте первое желание ♥'
-              : 'Партнёр пока не добавил сюда желания.'}</Text>
+              ? t("Здесь найдётся место каждой мечте. Добавьте первое желание ♥")
+              : t("Партнёр пока не добавил сюда желания.")}</Text>
           ) : null}
 
         </>

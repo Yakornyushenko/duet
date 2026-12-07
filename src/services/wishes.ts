@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { dataCacheKey, loadWithCache, removeCachedData, updateCachedData, writeCachedData } from '@/lib/dataCache';
@@ -52,7 +53,7 @@ type CommentRow = {
 
 function getClient() {
   if (!supabase) {
-    throw new Error('Supabase не настроен');
+    throw new Error(t("Supabase не настроен"));
   }
   return supabase;
 }
@@ -290,7 +291,7 @@ export async function pickAndUploadWishPhoto(coupleId: string, userId: string): 
   const ImagePicker = await import('expo-image-picker');
   const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
   if (!permission.granted) {
-    throw new Error('Нужен доступ к фотографиям');
+    throw new Error(t("Нужен доступ к фотографиям"));
   }
 
   const result = await ImagePicker.launchImageLibraryAsync({

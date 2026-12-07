@@ -1,3 +1,4 @@
+import { t, localizedDateLocale, isEnglish } from '@/i18n';
 import { DateEvent } from '@/types/domain';
 
 const dayInMilliseconds = 86_400_000;
@@ -31,7 +32,7 @@ export type RelationshipDuration = {
 
 export function getRelationshipDuration(startDate: string, now = new Date()): RelationshipDuration {
   const days = getDaysTogether(startDate, now);
-  const formattedDays = new Intl.NumberFormat('ru-RU').format(days);
+  const formattedDays = new Intl.NumberFormat(localizedDateLocale()).format(days);
   if (days < 10_000) {
     return { valueLabel: formattedDays, unitLabel: pluralizeDays(days), detailLabel: null };
   }
@@ -83,7 +84,7 @@ export function getUpcomingEvents(events: DateEvent[], now = new Date()): DateEv
 }
 
 export function formatEventDate(event: DateEvent, now = new Date()): string {
-  return new Intl.DateTimeFormat('ru-RU', {
+  return new Intl.DateTimeFormat(localizedDateLocale(), {
     day: 'numeric',
     month: 'long',
     ...(event.recurrence === 'none' ? { year: 'numeric' as const } : {}),
@@ -91,7 +92,7 @@ export function formatEventDate(event: DateEvent, now = new Date()): string {
 }
 
 export function formatRelationshipDate(value: string): string {
-  return new Intl.DateTimeFormat('ru-RU', {
+  return new Intl.DateTimeFormat(localizedDateLocale(), {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -99,31 +100,33 @@ export function formatRelationshipDate(value: string): string {
 }
 
 export function pluralizeDays(value: number): string {
+  if (isEnglish()) return value === 1 ? 'day' : 'days';
   const lastTwoDigits = value % 100;
   const lastDigit = value % 10;
   if (lastTwoDigits >= 11 && lastTwoDigits <= 14) {
-    return 'дней';
+    return t("дней");
   }
   if (lastDigit === 1) {
-    return 'день';
+    return t("день");
   }
   if (lastDigit >= 2 && lastDigit <= 4) {
-    return 'дня';
+    return t("дня");
   }
-  return 'дней';
+  return t("дней");
 }
 
 export function pluralizeYears(value: number): string {
+  if (isEnglish()) return value === 1 ? 'year' : 'years';
   const lastTwoDigits = value % 100;
   const lastDigit = value % 10;
   if (lastTwoDigits >= 11 && lastTwoDigits <= 14) {
-    return 'лет';
+    return t("лет");
   }
   if (lastDigit === 1) {
-    return 'год';
+    return t("год");
   }
   if (lastDigit >= 2 && lastDigit <= 4) {
-    return 'года';
+    return t("года");
   }
-  return 'лет';
+  return t("лет");
 }

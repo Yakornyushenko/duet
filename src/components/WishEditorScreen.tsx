@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t, isEnglish } from '@/i18n';
 import { AppIcon } from '@/components/AppIcon';
 import { Href, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
@@ -50,6 +52,7 @@ function getTitleInputHeight(value: string, width: number) {
 }
 
 export function WishEditorScreen() {
+  useLocale();
   const isFocused = useIsFocused();
   const params = useLocalSearchParams<{ id?: string | string[]; list?: string | string[] }>();
   const wishId = Array.isArray(params.id) ? params.id[0] : params.id;
@@ -135,7 +138,7 @@ export function WishEditorScreen() {
     ?? wishlists.find((item) => item.value === requestedList)?.value
     ?? wishlists[0]?.value
     ?? 'together';
-  const listLabel = wishlists.find((item) => item.value === list)?.label ?? 'Список';
+  const listLabel = wishlists.find((item) => item.value === list)?.label ?? t("Список");
   const canEdit = canManageWishlist(user, couple, list);
   const titleInputWidth = Math.min(width, contentMaxWidth) - horizontalPadding * 2 - spacing.lg * 4;
   const titleInputHeight = getTitleInputHeight(title, titleInputWidth);
@@ -167,15 +170,15 @@ export function WishEditorScreen() {
       return;
     }
     showDialog({
-      title: 'Выйти без сохранения?',
+      title: t("Выйти без сохранения?"),
       message: isCreating
-        ? 'Если выйти сейчас, новое желание не сохранится.'
-        : 'Если выйти сейчас, изменения в желании не сохранятся.',
+        ? t("Если выйти сейчас, новое желание не сохранится.")
+        : t("Если выйти сейчас, изменения в желании не сохранятся."),
       tone: 'warning',
       dismissible: false,
       actions: [
-        { label: 'Продолжить редактирование', variant: 'secondary' },
-        { label: 'Выйти без сохранения', variant: 'danger', onPress: leaveWish },
+        { label: t("Продолжить редактирование"), variant: 'secondary' },
+        { label: t("Выйти без сохранения"), variant: 'danger', onPress: leaveWish },
       ],
     });
   }, [busy, hasUnsavedChanges, isCreating, leaveWish, showDialog]);
@@ -203,10 +206,10 @@ export function WishEditorScreen() {
         router.back();
       }
     } catch (saveError) {
-      console.warn('Не удалось сохранить желание', saveError);
+      console.warn(t("Не удалось сохранить желание"), saveError);
       showDialog({
-        title: 'Не получилось сохранить',
-        message: 'Проверьте подключение и попробуйте ещё раз.',
+        title: t("Не получилось сохранить"),
+        message: t("Проверьте подключение и попробуйте ещё раз."),
         tone: 'danger',
       });
     } finally {
@@ -227,10 +230,10 @@ export function WishEditorScreen() {
         return;
       }
       showDialog({
-        title: 'Не удалось добавить фото',
-        message: uploadError instanceof Error && uploadError.message === 'Нужен доступ к фотографиям'
-          ? 'Разрешите доступ к галерее в настройках телефона.'
-          : 'Проверьте подключение и попробуйте ещё раз.',
+        title: t("Не удалось добавить фото"),
+        message: uploadError instanceof Error && uploadError.message === t("Нужен доступ к фотографиям")
+          ? t("Разрешите доступ к галерее в настройках телефона.")
+          : t("Проверьте подключение и попробуйте ещё раз."),
         tone: 'danger',
       });
     } finally {
@@ -263,12 +266,12 @@ export function WishEditorScreen() {
       return;
     }
     showDialog({
-      title: 'Удалить желание?',
-      message: 'Оно исчезнет из списка у вас обоих.',
+      title: t("Удалить желание?"),
+      message: t("Оно исчезнет из списка у вас обоих."),
       tone: 'warning',
       actions: [
         {
-          label: 'Удалить',
+          label: t("Удалить"),
           variant: 'danger',
           onPress: async () => {
             setBusy(true);
@@ -277,8 +280,8 @@ export function WishEditorScreen() {
               router.dismissTo(`/wishlists?list=${list}` as Href);
             } catch {
               showDialog({
-                title: 'Не удалось удалить',
-                message: 'Проверьте подключение и попробуйте ещё раз.',
+                title: t("Не удалось удалить"),
+                message: t("Проверьте подключение и попробуйте ещё раз."),
                 tone: 'danger',
               });
             } finally {
@@ -286,7 +289,7 @@ export function WishEditorScreen() {
             }
           },
         },
-        { label: 'Отмена', variant: 'ghost' },
+        { label: t("Отмена"), variant: 'ghost' },
       ],
     });
   };
@@ -296,9 +299,9 @@ export function WishEditorScreen() {
       <AppScreen>
         <View style={styles.header}>
           <BackButton onPress={handleBack} />
-          <Text style={styles.heading}>Желание</Text>
+          <Text style={styles.heading}>{t("Желание")}</Text>
         </View>
-        <Text style={styles.muted}>Загружаем…</Text>
+        <Text style={styles.muted}>{t("Загружаем…")}</Text>
       </AppScreen>
     );
   }
@@ -308,11 +311,11 @@ export function WishEditorScreen() {
       <AppScreen>
         <View style={styles.header}>
           <BackButton onPress={handleBack} />
-          <Text style={styles.heading}>{isCreating ? 'Новое желание' : 'Желание'}</Text>
+          <Text style={styles.heading}>{isCreating ? t("Новое желание") : t("Желание")}</Text>
         </View>
         <View style={styles.card}>
-          <Text style={styles.body}>Не удалось открыть желание.</Text>
-          <AppButton label="Повторить" onPress={() => setRevision((current) => current + 1)} />
+          <Text style={styles.body}>{t("Не удалось открыть желание.")}</Text>
+          <AppButton label={t("Повторить")} onPress={() => setRevision((current) => current + 1)} />
         </View>
       </AppScreen>
     );
@@ -323,11 +326,11 @@ export function WishEditorScreen() {
       <AppScreen>
         <View style={styles.header}>
           <BackButton onPress={() => router.back()} />
-          <Text style={styles.heading}>Редактирование</Text>
+          <Text style={styles.heading}>{t("Редактирование")}</Text>
         </View>
         <View style={styles.card}>
-          <Text style={styles.body}>Желания в личном списке партнёра можно только просматривать и комментировать.</Text>
-          {wishId ? <AppButton label="Открыть желание" onPress={() => router.replace(`/wish?id=${wishId}` as Href)} /> : null}
+          <Text style={styles.body}>{t("Желания в личном списке партнёра можно только просматривать и комментировать.")}</Text>
+          {wishId ? <AppButton label={t("Открыть желание")} onPress={() => router.replace(`/wish?id=${wishId}` as Href)} /> : null}
         </View>
       </AppScreen>
     );
@@ -338,14 +341,14 @@ export function WishEditorScreen() {
       <View style={styles.header}>
         <BackButton onPress={handleBack} disabled={busy} />
         <View style={styles.headerCopy}>
-          <Text style={styles.heading} numberOfLines={1}>{isCreating ? 'Новое желание' : 'Редактирование'}</Text>
+          <Text style={styles.heading} numberOfLines={1}>{isCreating ? t("Новое желание") : t("Редактирование")}</Text>
           <Text style={styles.listLabel} numberOfLines={1}>{listLabel}</Text>
         </View>
       </View>
 
       <View style={styles.card}>
         <AppInput
-          label="Название"
+          label={t("Название")}
           value={title}
           onChangeText={setTitle}
           maxLength={200}
@@ -355,25 +358,25 @@ export function WishEditorScreen() {
         />
         <EntityIconPicker kind="wish" value={icon} onChange={setIcon} disabled={busy} />
         <AppInput
-          label="Описание"
+          label={t("Описание")}
           value={description}
           onChangeText={setDescription}
           maxLength={2000}
           multiline
           style={styles.description}
-          placeholder="Всё, что поможет исполнить желание, например ссылки"
+          placeholder={t("Всё, что поможет исполнить желание, например ссылки")}
         />
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.sectionTitle}>Фотографии</Text>
+        <Text style={styles.sectionTitle}>{t("Фотографии")}</Text>
         <View style={styles.photos}>
           {photos.map((path) => (
             <View key={path} style={[styles.photoFrame, { width: mediaThumbnailSize, height: mediaThumbnailSize }]}>
               {isFocused && photoUrls[path] ? (
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Открыть фото"
+                  accessibilityLabel={t("Открыть фото")}
                   onPress={() => setPreviewUrl(photoUrls[path])}
                   style={styles.photo}
                 >
@@ -386,7 +389,7 @@ export function WishEditorScreen() {
               )}
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Удалить фото"
+                accessibilityLabel={t("Удалить фото")}
                 onPress={() => void removePhoto(path)}
                 style={styles.photoRemove}
               >
@@ -397,13 +400,13 @@ export function WishEditorScreen() {
           {photos.length < maxPhotos ? (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Добавить фото"
+              accessibilityLabel={t("Добавить фото")}
               disabled={busy}
               onPress={() => void addPhoto()}
               style={[styles.addPhoto, { width: mediaThumbnailSize, height: mediaThumbnailSize }]}
             >
               <AppIcon name="camera-outline" size={24} color={colors.primary} />
-              <Text style={styles.addPhotoLabel}>Добавить</Text>
+              <Text style={styles.addPhotoLabel}>{t("Добавить")}</Text>
             </Pressable>
           ) : null}
         </View>
@@ -412,8 +415,8 @@ export function WishEditorScreen() {
       {!isCreating ? (
         <Pressable
           accessibilityRole="switch"
-          accessibilityLabel={`Статус желания: ${fulfilled ? 'исполнено' : 'не исполнено'}`}
-          accessibilityHint="Изменить статус желания"
+          accessibilityLabel={`${t("Статус желания")}: ${fulfilled ? t("исполнено") : t("не исполнено")}`}
+          accessibilityHint={t("Изменить статус желания")}
           accessibilityState={{ checked: fulfilled, disabled: busy }}
           disabled={busy}
           onPress={() => setFulfilled((current) => !current)}
@@ -430,9 +433,9 @@ export function WishEditorScreen() {
             color={fulfilled ? colors.primary : colors.secondary}
           />
           <View style={styles.statusCopy}>
-            <Text style={styles.statusLabel}>Статус желания</Text>
+            <Text style={styles.statusLabel}>{t("Статус желания")}</Text>
             <Text style={[styles.statusValue, fulfilled && styles.statusValueFulfilled]}>
-              {fulfilled ? 'Исполнено' : 'Не исполнено'}
+              {fulfilled ? t("Исполнено") : t("Не исполнено")}
             </Text>
           </View>
           <Switch
@@ -455,14 +458,14 @@ export function WishEditorScreen() {
         <SafeAreaView style={styles.previewBackdrop}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Закрыть фото"
+            accessibilityLabel={t("Закрыть фото")}
             style={StyleSheet.absoluteFill}
             onPress={() => setPreviewUrl(null)}
           />
           <View style={[styles.previewCard, { maxWidth: largeModalMaxWidth }]} pointerEvents="box-none">
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Закрыть"
+              accessibilityLabel={t("Закрыть")}
               onPress={() => setPreviewUrl(null)}
               style={styles.previewClose}
             >
@@ -475,12 +478,12 @@ export function WishEditorScreen() {
         </SafeAreaView>
       </Modal>
 
-      <AppButton label="Сохранить" loading={busy} disabled={!title.trim()} onPress={() => void saveWish()} />
+      <AppButton label={t("Сохранить")} loading={busy} disabled={!title.trim()} onPress={() => void saveWish()} />
 
       {!isCreating ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Удалить желание"
+          accessibilityLabel={t("Удалить желание")}
           accessibilityState={{ disabled: busy }}
           disabled={busy}
           onPress={confirmDelete}
@@ -491,7 +494,7 @@ export function WishEditorScreen() {
           ]}
         >
           <AppIcon name="trash-outline" size={18} color={colors.danger} />
-          <Text style={styles.deleteActionText}>Удалить желание</Text>
+          <Text style={styles.deleteActionText}>{t("Удалить желание")}</Text>
         </Pressable>
       ) : null}
     </AppScreen>

@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import { AppIcon, AppIconName } from '@/components/AppIcon';
 import { createContext, PropsWithChildren, useCallback, useContext, useMemo, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -49,7 +50,7 @@ export function DialogProvider({ children }: PropsWithChildren) {
     danger: colors.danger,
     success: colors.success,
   };
-  const actions = dialog?.actions?.length ? dialog.actions : [{ label: 'Хорошо' }];
+  const actions = dialog?.actions?.length ? dialog.actions : [{ label: t("Хорошо") }];
 
   return (
     <DialogContext.Provider value={value}>
@@ -69,7 +70,7 @@ export function DialogProvider({ children }: PropsWithChildren) {
           {dialog?.dismissible !== false ? (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Закрыть окно"
+              accessibilityLabel={t("Закрыть окно")}
               style={StyleSheet.absoluteFill}
               onPress={hideDialog}
             />
@@ -105,7 +106,7 @@ export function DialogProvider({ children }: PropsWithChildren) {
 export function useDialog() {
   const context = useContext(DialogContext);
   if (!context) {
-    throw new Error('useDialog должен использоваться внутри DialogProvider');
+    throw new Error(t("useDialog должен использоваться внутри DialogProvider"));
   }
   return context;
 }

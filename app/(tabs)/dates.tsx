@@ -1,3 +1,5 @@
+import { useLocale } from '@/context/LocaleContext';
+import { t, isEnglish } from '@/i18n';
 import { AppIcon } from '@/components/AppIcon';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -16,6 +18,7 @@ import { DateCategory } from '@/types/domain';
 import { getUpcomingEvents, sortByNextOccurrence } from '@/utils/dates';
 
 export default function DatesScreen() {
+  useLocale();
   const { events, categories } = useApp();
   const { plannedReminders } = useReminders();
   const { isDesktop } = useResponsiveLayout();
@@ -32,12 +35,12 @@ export default function DatesScreen() {
     <AppScreen wide>
       <View style={styles.header}>
         <View style={styles.headingCopy}>
-          <Text style={styles.title}>Наши даты</Text>
-          <Text style={styles.subtitle}>{events.length ? `${events.length} в вашем календаре` : 'Ваш общий календарь'}</Text>
+          <Text style={styles.title}>{t("Наши даты")}</Text>
+          <Text style={styles.subtitle}>{events.length ? isEnglish() ? `${events.length} in your calendar` : `${events.length} в вашем календаре` : t("Ваш общий календарь")}</Text>
         </View>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Добавить дату"
+          accessibilityLabel={t("Добавить дату")}
           onPress={() => router.push({ pathname: '/date-form', params: { category } })}
           style={styles.addButton}
         >
@@ -54,14 +57,14 @@ export default function DatesScreen() {
           <View style={styles.emptyIcon}>
             <AppIcon name="calendar-outline" size={34} color={colors.primary} />
           </View>
-          <Text style={styles.emptyTitle}>{category === 'all' ? 'Здесь появятся ваши даты' : 'В этой категории пока нет дат'}</Text>
-          <Text style={styles.emptyText}>Добавьте годовщину, дни рождения и будущие совместные планы.</Text>
-          <AppButton label="Добавить дату" onPress={() => router.push({ pathname: '/date-form', params: { category } })} />
+          <Text style={styles.emptyTitle}>{category === 'all' ? t("Здесь появятся ваши даты") : t("В этой категории пока нет дат")}</Text>
+          <Text style={styles.emptyText}>{t("Добавьте годовщину, дни рождения и будущие совместные планы.")}</Text>
+          <AppButton label={t("Добавить дату")} onPress={() => router.push({ pathname: '/date-form', params: { category } })} />
         </View>
       ) : (
         <>
           {upcoming.length ? <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Ближайшие</Text>
+            <Text style={styles.sectionTitle}>{t("Ближайшие")}</Text>
             <View style={[styles.list, isDesktop && styles.desktopList]}>
               {upcoming.map((event) => (
                 <View key={event.id} style={isDesktop && styles.desktopListItem}>
@@ -76,7 +79,7 @@ export default function DatesScreen() {
           </View> : null}
           {past.length ? (
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>Прошедшие</Text>
+              <Text style={styles.sectionTitle}>{t("Прошедшие")}</Text>
               <View style={[styles.list, isDesktop && styles.desktopList]}>
                 {past.map((event) => (
                   <View key={event.id} style={isDesktop && styles.desktopListItem}>
