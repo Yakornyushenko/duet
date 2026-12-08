@@ -108,6 +108,19 @@ export default function MoreScreen() {
       </Pressable>
       <Pressable
         accessibilityRole="button"
+        accessibilityLabel={t("Оформление")}
+        onPress={() => router.push('/appearance')}
+        style={({ pressed }) => [styles.card, isDesktop && styles.desktopCard, pressed && styles.pressed]}
+      >
+        <View style={styles.icon}><AppIcon name="sparkles-outline" size={24} color={colors.primary} /></View>
+        <View style={styles.copy}>
+          <Text style={styles.label}>{t("Оформление")}</Text>
+          <Text style={styles.description}>{translatePair('Тема и фон приложения', 'App theme and background')}</Text>
+        </View>
+        <AppIcon name="chevron-forward" size={20} color={colors.muted} />
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
         accessibilityLabel={t("Открыть профиль")}
         onPress={() => router.push('/profile')}
         style={({ pressed }) => [styles.card, isDesktop && styles.desktopCard, pressed && styles.pressed]}

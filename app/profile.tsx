@@ -1,15 +1,13 @@
 import { showNotificationPermissionDialog } from '@/utils/notificationPermissionDialog';
-import { t, isEnglish, translatePair } from '@/i18n';
+import { t, translatePair } from '@/i18n';
 import { AppIcon } from '@/components/AppIcon';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
 import { Href, router } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppButton } from '@/components/AppButton';
-import { AppBackground } from '@/components/AppBackground';
 import { AppInput } from '@/components/AppInput';
 import { AppScreen } from '@/components/AppScreen';
 import { BackButton } from '@/components/BackButton';
@@ -21,101 +19,15 @@ import { IntimateQuestionSettings } from '@/components/IntimateQuestionSettings'
 import { RelationshipDateEditor } from '@/components/RelationshipDateEditor';
 import { useApp } from '@/context/AppContext';
 import { useLocale } from '@/context/LocaleContext';
-import { type BackgroundPattern, useBackground } from '@/context/BackgroundContext';
 import { useDialog } from '@/context/DialogContext';
 import { useReminders } from '@/context/ReminderContext';
-import { useTheme } from '@/context/ThemeContext';
-import { colors, createThemedStyles, radii, spacing, type AppColors, type ThemeName, themePalettes, typography } from '@/theme/tokens';
+import { colors, createThemedStyles, radii, spacing, typography } from '@/theme/tokens';
 import { formatRelationshipDate } from '@/utils/dates';
-
-type ThemeOptionButtonProps = {
-  label: string;
-  palette: AppColors;
-  selected: boolean;
-  disabled: boolean;
-  onPress: () => void;
-};
-
-type BackgroundOptionButtonProps = {
-  label: string;
-  pattern: BackgroundPattern;
-  selected: boolean;
-  disabled: boolean;
-  onPress: () => void;
-};
-
-const themeLabels: Record<ThemeName, string> = {
-  rose: 'Розовая',
-  emerald: 'Изумрудная',
-  honey: 'Медовая',
-  sapphire: 'Сапфировая',
-  terracotta: 'Терракотовая',
-  graphite: 'Графитовая',
-};
-
-const backgroundLabels: Record<BackgroundPattern, string> = {
-  solid: 'Без узора',
-  hearts: 'Сердечки',
-  stars: 'Звёзды',
-  constellation: 'Созвездие',
-  heartsSparkles: 'Сердца и искры',
-};
-
-let profileScrollOffsetToRestore: number | null = null;
-const PROFILE_THEME_SCROLL_STORAGE_KEY = 'duet:profile-theme-scroll-offset';
-
-function ThemeOptionButton({ label, palette, selected, disabled, onPress }: ThemeOptionButtonProps) {
-  useLocale();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={isEnglish() ? `Select ${label} theme` : `Выбрать тему «${label}»`}
-      accessibilityState={{ selected, disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.themeOptionButton,
-        { backgroundColor: pressed ? palette.primaryPressed : palette.primary },
-        disabled && styles.themeOptionButtonDisabled,
-      ]}
-    >
-      <Text style={[styles.themeOptionLabel, { color: palette.onPrimary }]}>{label}</Text>
-      {selected ? <AppIcon name="checkmark-circle" size={22} color={palette.onPrimary} /> : null}
-    </Pressable>
-  );
-}
-
-function BackgroundOptionButton({ label, pattern, selected, disabled, onPress }: BackgroundOptionButtonProps) {
-  useLocale();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={isEnglish() ? `Select ${label} background` : `Выбрать фон «${label}»`}
-      accessibilityState={{ selected, disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.backgroundOptionButton,
-        selected && styles.backgroundOptionButtonSelected,
-        pressed && styles.backgroundOptionButtonPressed,
-        disabled && styles.themeOptionButtonDisabled,
-      ]}
-    >
-      <View style={styles.backgroundOptionPreview}>
-        <AppBackground pattern={pattern} />
-      </View>
-      <Text style={styles.backgroundOptionLabel}>{label}</Text>
-      {selected ? <AppIcon name="checkmark-circle" size={22} color={colors.primary} /> : null}
-    </Pressable>
-  );
-}
 
 export default function ProfileScreen() {
   const { language, setLanguage, storageWarning } = useLocale();
   const { user, couple, signOut, deleteAccount, updateDisplayName } = useApp();
   const { showDialog } = useDialog();
-  const { theme, setTheme, iconSyncFailed } = useTheme();
-  const { backgroundPattern, setBackgroundPattern } = useBackground();
   const {
     enabled: remindersEnabled,
     initializing: remindersInitializing,
@@ -125,42 +37,11 @@ export default function ProfileScreen() {
   const [displayName, setDisplayName] = useState(user?.displayName ?? '');
   const [nameSaving, setNameSaving] = useState(false);
   const [photoPickerVisible, setPhotoPickerVisible] = useState(false);
-  const [themeSaving, setThemeSaving] = useState(false);
-  const [themePickerVisible, setThemePickerVisible] = useState(false);
-  const [backgroundSaving, setBackgroundSaving] = useState(false);
-  const [backgroundPickerVisible, setBackgroundPickerVisible] = useState(false);
+  const [languagePickerVisible, setLanguagePickerVisible] = useState(false);
+  const [selectedLanguage, setSelectedLanguage] = useState<typeof language>(language);
+  const [languageSaving, setLanguageSaving] = useState(false);
   const [accountDeleting, setAccountDeleting] = useState(false);
   const [relationshipDateEditorVisible, setRelationshipDateEditorVisible] = useState(false);
-  const profileScrollOffset = useRef(0);
-  const [initialScrollOffset, setInitialScrollOffset] = useState<number>();
-  const [scrollOffsetReady, setScrollOffsetReady] = useState(false);
-
-  useEffect(() => {
-    const offset = profileScrollOffsetToRestore;
-    profileScrollOffsetToRestore = null;
-
-    if (offset !== null) {
-      setInitialScrollOffset(offset);
-      setScrollOffsetReady(true);
-      return;
-    }
-
-    let cancelled = false;
-    void AsyncStorage.getItem(PROFILE_THEME_SCROLL_STORAGE_KEY)
-      .then((storedOffset) => {
-        if (cancelled) return;
-        const parsedOffset = storedOffset === null ? undefined : Number(storedOffset);
-        setInitialScrollOffset(Number.isFinite(parsedOffset) ? parsedOffset : undefined);
-        void AsyncStorage.removeItem(PROFILE_THEME_SCROLL_STORAGE_KEY);
-      })
-      .finally(() => {
-        if (!cancelled) setScrollOffsetReady(true);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   useEffect(() => {
     setDisplayName(user?.displayName ?? '');
@@ -202,62 +83,12 @@ export default function ProfileScreen() {
     }
   };
 
-  const changeTheme = async (nextTheme: ThemeName) => {
-    if (nextTheme === theme) {
-      setThemePickerVisible(false);
-      return;
-    }
-
-    try {
-      setThemeSaving(true);
-      profileScrollOffsetToRestore = profileScrollOffset.current;
-      await AsyncStorage.setItem(PROFILE_THEME_SCROLL_STORAGE_KEY, String(profileScrollOffset.current));
-      await setTheme(nextTheme);
-      setThemePickerVisible(false);
-    } catch (error) {
-      profileScrollOffsetToRestore = null;
-      void AsyncStorage.removeItem(PROFILE_THEME_SCROLL_STORAGE_KEY);
-      showDialog({
-        title: t("Не получилось изменить тему"),
-        message: error instanceof Error ? error.message : t("Попробуйте ещё раз."),
-        tone: 'danger',
-      });
-    } finally {
-      setThemeSaving(false);
-    }
-  };
-
-  const changeBackground = async (nextPattern: BackgroundPattern) => {
-    if (nextPattern === backgroundPattern) {
-      setBackgroundPickerVisible(false);
-      return;
-    }
-
-    try {
-      setBackgroundSaving(true);
-      await setBackgroundPattern(nextPattern);
-      await Haptics.selectionAsync();
-      setBackgroundPickerVisible(false);
-    } catch (error) {
-      showDialog({
-        title: t("Не получилось изменить фон"),
-        message: error instanceof Error ? error.message : t("Попробуйте ещё раз."),
-        tone: 'danger',
-      });
-    } finally {
-      setBackgroundSaving(false);
-    }
-  };
-
-  if (!user || !couple || !scrollOffsetReady) {
+  if (!user || !couple) {
     return null;
   }
 
   return (
-    <AppScreen
-      initialScrollOffset={initialScrollOffset}
-      onScrollOffsetChange={(offset) => { profileScrollOffset.current = offset; }}
-    >
+    <AppScreen>
       <View style={styles.header}>
         <BackButton accessibilityLabel={t("Назад в Ещё")}
           onPress={() => router.canGoBack() ? router.back() : router.replace('/more')} />
@@ -342,29 +173,8 @@ export default function ProfileScreen() {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>{t("Оформление")}</Text>
+        <Text style={styles.sectionTitle}>{t("Фото профиля")}</Text>
         <View style={styles.detailsCard}>
-          <View style={styles.detailRow}>
-            <View style={styles.detailIcon}><AppIcon name="language-outline" size={20} color={colors.primary} /></View>
-            <View style={styles.detailCopy}>
-              <Text style={styles.detailValue}>{language === 'en' ? 'Language' : t("Язык")}</Text>
-              <Text style={styles.detailLabel}>{language === 'en' ? 'English' : t("Русский")}</Text>
-            </View>
-          </View>
-          <View style={styles.detailRow}>
-            {(['ru', 'en'] as const).map((option) => (
-              <Pressable key={option} accessibilityRole="button" accessibilityState={{ selected: language === option }}
-                onPress={() => void setLanguage(option)} style={{ paddingHorizontal: spacing.lg, paddingVertical: spacing.sm }}>
-                <Text style={{ color: language === option ? colors.primary : colors.text }}>
-                  {option === 'ru' ? t("Русский") : 'English'}{language === option ? ' ✓' : ''}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
-          {storageWarning ? <Text accessibilityRole="alert" style={styles.detailLabel}>
-            {translatePair("Язык изменён, но настройку не удалось сохранить. После перезапуска она может сброситься.", "Language changed, but could not be saved. It may reset when you reopen the app.")}
-          </Text> : null}
-          <View style={styles.separator} />
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={t("Фото профиля")}
@@ -382,174 +192,10 @@ export default function ProfileScreen() {
             </View>
             <AppIcon name="chevron-forward" size={20} color={colors.muted} />
           </Pressable>
-          <View style={styles.separator} />
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t("Тема приложения")}
-            accessibilityHint={t("Открыть выбор темы")}
-            accessibilityState={{ expanded: themePickerVisible }}
-            onPress={() => setThemePickerVisible(true)}
-            style={({ pressed }) => [styles.detailRow, pressed && styles.pressed]}
-          >
-            <View style={styles.detailIcon}>
-              <AppIcon name="sparkles-outline" size={20} color={colors.primary} />
-            </View>
-            <View style={styles.detailCopy}>
-              <Text style={styles.detailValue}>{t("Тема приложения")}</Text>
-              <Text style={styles.detailLabel}>{t(themeLabels[theme])}</Text>
-            </View>
-            <AppIcon name="chevron-forward" size={20} color={colors.muted} />
-          </Pressable>
-          <View style={styles.separator} />
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t("Фон приложения")}
-            accessibilityHint={t("Открыть выбор фонового узора")}
-            accessibilityState={{ expanded: backgroundPickerVisible }}
-            onPress={() => setBackgroundPickerVisible(true)}
-            style={({ pressed }) => [styles.detailRow, pressed && styles.pressed]}
-          >
-            <View style={styles.detailIcon}>
-              <AppIcon name="image-outline" size={20} color={colors.primary} />
-            </View>
-            <View style={styles.detailCopy}>
-              <Text style={styles.detailValue}>{t("Фон приложения")}</Text>
-              <Text style={styles.detailLabel}>{t(backgroundLabels[backgroundPattern])}</Text>
-            </View>
-            <AppIcon name="chevron-forward" size={20} color={colors.muted} />
-          </Pressable>
         </View>
       </View>
 
       <ProfilePhotoModal visible={photoPickerVisible} onClose={() => setPhotoPickerVisible(false)} />
-
-      <Modal
-        transparent
-        animationType="fade"
-        visible={themePickerVisible}
-        statusBarTranslucent
-        onRequestClose={() => {
-          if (!themeSaving) setThemePickerVisible(false);
-        }}
-      >
-        <SafeAreaView style={styles.themeModalBackdrop}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t("Закрыть выбор темы")}
-            style={StyleSheet.absoluteFill}
-            disabled={themeSaving}
-            onPress={() => setThemePickerVisible(false)}
-          />
-          <View style={styles.themeModalCard}>
-            <View style={styles.themeModalHeader}>
-              <Text style={styles.themeModalTitle}>{t("Тема приложения")}</Text>
-              <Text style={styles.themeModalSubtitle}>{t("Выберите настроение интерфейса")}</Text>
-            </View>
-            <View style={styles.themeRestartNote}>
-              <AppIcon name="refresh-outline" size={20} color={colors.secondary} />
-              <Text style={styles.themeRestartNoteText}>
-                {t("После смены темы приложение перезапустится")}</Text>
-            </View>
-            {iconSyncFailed ? <Text style={[styles.themeRestartNoteText, { color: colors.danger }]}>
-              {translatePair('Тема изменена, но иконку не удалось обновить. Установите новую версию приложения и попробуйте снова.', 'The theme changed, but the app icon could not be updated. Install the latest version and try again.')}
-            </Text> : null}
-            <View style={styles.themeOptions}>
-              <ThemeOptionButton
-                label={t("Розовая")}
-                palette={themePalettes.rose}
-                selected={theme === 'rose'}
-                disabled={themeSaving}
-                onPress={() => void changeTheme('rose')}
-              />
-              <ThemeOptionButton
-                label={t("Изумрудная")}
-                palette={themePalettes.emerald}
-                selected={theme === 'emerald'}
-                disabled={themeSaving}
-                onPress={() => void changeTheme('emerald')}
-              />
-              <ThemeOptionButton
-                label={t("Медовая")}
-                palette={themePalettes.honey}
-                selected={theme === 'honey'}
-                disabled={themeSaving}
-                onPress={() => void changeTheme('honey')}
-              />
-              <ThemeOptionButton
-                label={t("Сапфировая")}
-                palette={themePalettes.sapphire}
-                selected={theme === 'sapphire'}
-                disabled={themeSaving}
-                onPress={() => void changeTheme('sapphire')}
-              />
-              <ThemeOptionButton
-                label={t("Терракотовая")}
-                palette={themePalettes.terracotta}
-                selected={theme === 'terracotta'}
-                disabled={themeSaving}
-                onPress={() => void changeTheme('terracotta')}
-              />
-              <ThemeOptionButton
-                label={t("Графитовая")}
-                palette={themePalettes.graphite}
-                selected={theme === 'graphite'}
-                disabled={themeSaving}
-                onPress={() => void changeTheme('graphite')}
-              />
-            </View>
-            <AppButton
-              label={t("Отмена")}
-              variant="ghost"
-              disabled={themeSaving}
-              onPress={() => setThemePickerVisible(false)}
-            />
-          </View>
-        </SafeAreaView>
-      </Modal>
-
-      <Modal
-        transparent
-        animationType="fade"
-        visible={backgroundPickerVisible}
-        statusBarTranslucent
-        onRequestClose={() => {
-          if (!backgroundSaving) setBackgroundPickerVisible(false);
-        }}
-      >
-        <SafeAreaView style={styles.themeModalBackdrop}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t("Закрыть выбор фона")}
-            style={StyleSheet.absoluteFill}
-            disabled={backgroundSaving}
-            onPress={() => setBackgroundPickerVisible(false)}
-          />
-          <View style={styles.themeModalCard}>
-            <View style={styles.themeModalHeader}>
-              <Text style={styles.themeModalTitle}>{t("Фон приложения")}</Text>
-              <Text style={styles.themeModalSubtitle}>{t("Выберите декоративный узор")}</Text>
-            </View>
-            <View style={styles.themeOptions}>
-              {(Object.entries(backgroundLabels) as [BackgroundPattern, string][]).map(([pattern, label]) => (
-                <BackgroundOptionButton
-                  key={pattern}
-                  label={t(label)}
-                  pattern={pattern}
-                  selected={backgroundPattern === pattern}
-                  disabled={backgroundSaving}
-                  onPress={() => void changeBackground(pattern)}
-                />
-              ))}
-            </View>
-            <AppButton
-              label={t("Отмена")}
-              variant="ghost"
-              disabled={backgroundSaving}
-              onPress={() => setBackgroundPickerVisible(false)}
-            />
-          </View>
-        </SafeAreaView>
-      </Modal>
 
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>{t("Настройки аккаунта")}</Text>
@@ -574,6 +220,24 @@ export default function ProfileScreen() {
               thumbColor={colors.white}
             />
           </View>
+          <View style={styles.separator} />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={translatePair('Выбрать язык приложения', 'Choose app language')}
+            accessibilityState={{ expanded: languagePickerVisible }}
+            onPress={() => { setSelectedLanguage(language); setLanguagePickerVisible(true); }}
+            style={({ pressed }) => [styles.detailRow, pressed && styles.pressed]}
+          >
+            <View style={styles.detailIcon}><AppIcon name="language-outline" size={20} color={colors.primary} /></View>
+            <View style={styles.detailCopy}>
+              <Text style={styles.detailValue}>{language === 'en' ? 'Language' : t("Язык")}</Text>
+              <Text style={styles.detailLabel}>{language === 'en' ? 'English' : t("Русский")}</Text>
+            </View>
+            <AppIcon name="chevron-forward" size={20} color={colors.muted} />
+          </Pressable>
+          {storageWarning ? <Text accessibilityRole="alert" style={styles.detailLabel}>
+            {translatePair("Язык изменён, но настройку не удалось сохранить. После перезапуска она может сброситься.", "Language changed, but could not be saved. It may reset when you reopen the app.")}
+          </Text> : null}
           <View style={styles.separator} />
           <Pressable
             accessibilityRole="button"
@@ -608,6 +272,55 @@ export default function ProfileScreen() {
           </Pressable>
         </View>
       </View>
+
+      <Modal
+        transparent
+        animationType="fade"
+        visible={languagePickerVisible}
+        statusBarTranslucent
+        onRequestClose={() => { if (!languageSaving) setLanguagePickerVisible(false); }}
+      >
+        <SafeAreaView style={styles.themeModalBackdrop}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={translatePair('Закрыть выбор языка', 'Close language selection')}
+            style={StyleSheet.absoluteFill}
+            disabled={languageSaving}
+            onPress={() => setLanguagePickerVisible(false)}
+          />
+          <View style={styles.themeModalCard}>
+            <Text style={styles.themeModalTitle}>{translatePair('Язык приложения', 'App language')}</Text>
+            <View style={styles.languageOptions}>
+              {(['ru', 'en'] as const).map((option) => (
+                <Pressable
+                  key={option}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: selectedLanguage === option }}
+                  disabled={languageSaving}
+                  onPress={() => setSelectedLanguage(option)}
+                  style={({ pressed }) => [styles.languageOption, selectedLanguage === option && styles.languageOptionSelected, pressed && styles.pressed]}
+                >
+                  <Text style={styles.detailValue}>{option === 'ru' ? 'Русский' : 'English'}</Text>
+                  {selectedLanguage === option ? <AppIcon name="checkmark-circle" size={22} color={colors.primary} /> : null}
+                </Pressable>
+              ))}
+            </View>
+            <AppButton
+              label={translatePair('Сохранить', 'Save')}
+              loading={languageSaving}
+              onPress={async () => {
+                setLanguageSaving(true);
+                try {
+                  await setLanguage(selectedLanguage);
+                  setLanguagePickerVisible(false);
+                } finally {
+                  setLanguageSaving(false);
+                }
+              }}
+            />
+          </View>
+        </SafeAreaView>
+      </Modal>
 
       <View style={styles.logoutButton}>
         <AppButton
@@ -794,77 +507,25 @@ const styles = createThemedStyles({
     borderRadius: radii.xl,
     backgroundColor: colors.surface,
   },
-  themeModalHeader: {
-    gap: spacing.xs,
-  },
   themeModalTitle: {
     ...typography.sectionTitle,
     color: colors.text,
   },
-  themeModalSubtitle: {
-    ...typography.body,
-    color: colors.muted,
-  },
-  themeRestartNote: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  languageOptions: {
     gap: spacing.sm,
-    padding: spacing.md,
-    borderRadius: radii.sm,
-    backgroundColor: colors.softAccent,
   },
-  themeRestartNoteText: {
-    ...typography.label,
-    flex: 1,
-    color: colors.secondary,
-  },
-  themeOptions: {
-    gap: spacing.md,
-  },
-  themeOptionButton: {
-    minHeight: 54,
+  languageOption: {
+    minHeight: 56,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: spacing.lg,
-    borderRadius: radii.md,
-  },
-  themeOptionButtonDisabled: {
-    opacity: 0.55,
-  },
-  themeOptionLabel: {
-    ...typography.body,
-    fontWeight: '700',
-  },
-  backgroundOptionButton: {
-    minHeight: 62,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    padding: spacing.sm,
-    paddingRight: spacing.lg,
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radii.md,
-    backgroundColor: colors.surface,
   },
-  backgroundOptionButtonSelected: {
+  languageOptionSelected: {
     borderColor: colors.primary,
-  },
-  backgroundOptionButtonPressed: {
     backgroundColor: colors.softAccent,
-  },
-  backgroundOptionPreview: {
-    width: 82,
-    height: 46,
-    overflow: 'hidden',
-    borderRadius: radii.sm,
-    backgroundColor: colors.background,
-  },
-  backgroundOptionLabel: {
-    ...typography.body,
-    flex: 1,
-    color: colors.text,
-    fontWeight: '600',
   },
 });
