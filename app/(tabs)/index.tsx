@@ -1,10 +1,11 @@
 import { useLocale } from '@/context/LocaleContext';
-import { t } from '@/i18n';
+import { t, translatePair } from '@/i18n';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AppIcon } from '@/components/AppIcon';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useIsFocused } from 'expo-router';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppButton } from '@/components/AppButton';
 import { AppScreen } from '@/components/AppScreen';
@@ -19,6 +20,7 @@ import { quotedAppName } from '@/config/app';
 import { useReminders } from '@/context/ReminderContext';
 import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
 import { getPlannedReminderLabel } from '@/services/reminders';
+import { DailyQuestionState, questionRequest } from '@/services/dailyQuestions';
 import { useThemeImage } from '@/theme/images';
 import { colors, createThemedStyles, radii, shadow, spacing, typography } from '@/theme/tokens';
 import { formatRelationshipDate, getRelationshipDuration, getUpcomingEvents } from '@/utils/dates';
@@ -29,7 +31,10 @@ export default function HomeScreen() {
   const { user, couple, events, welcomePending, dismissWelcome } = useApp();
   const { showDialog } = useDialog();
   const welcomeShown = useRef<string | null>(null);
-  const { plannedReminders } = useReminders();
+  const notificationOfferStarted = useRef<string | null>(null);
+  const intimateOfferStarted = useRef<string | null>(null);
+  const [welcomeAcknowledgedFor, setWelcomeAcknowledgedFor] = useState<string | null>(null);
+  const { plannedReminders, initializing: remindersInitializing, enabled: remindersEnabled, permissionStatus, setEnabled: setRemindersEnabled } = useReminders();
   const [relationshipDateEditorVisible, setRelationshipDateEditorVisible] = useState(false);
   const [photoPickerVisible, setPhotoPickerVisible] = useState(false);
   const [openingReminders, setOpeningReminders] = useState(false);
@@ -37,6 +42,88 @@ export default function HomeScreen() {
   const reminderTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const focused = useIsFocused();
   const { isDesktop } = useResponsiveLayout();
+
+  const offerIntimateQuestions = async () => {
+    if (!user || Platform.OS === 'web' || intimateOfferStarted.current === user.id) return;
+    intimateOfferStarted.current = user.id;
+    const key = `duet:intimate-question-onboarding:${user.id}`;
+    try {
+      if (await AsyncStorage.getItem(key)) return;
+      const state = await questionRequest<DailyQuestionState>('daily_question_state');
+      if (state.preferences.intimate) {
+        await AsyncStorage.setItem(key, '1');
+        return;
+      }
+      showDialog({
+        title: translatePair('Вопросы для взрослых 18+', 'Intimate questions 18+'),
+        message: translatePair(
+          'Хотите получать личные вопросы в «Вопросе дня»? Они доступны только совершеннолетним и появятся, если оба партнёра подтвердят согласие. Если уведомления разрешены, в них не будет текста личного вопроса. Вы сможете отключить эту категорию в любой момент.',
+          'Would you like intimate questions in the daily question? They are only for adults and appear only after both partners consent. If notifications are allowed, they never show the intimate question text. You can turn this category off at any time.',
+        ),
+        dismissible: false,
+        actions: [
+          { label: translatePair('Мне есть 18, включить', 'I am 18+, enable'), onPress: async () => {
+            try {
+              await questionRequest('set_question_preferences', {
+                p_patch: { intimate: true, adult_confirmed: true, enabled: true, introduced: true },
+              });
+              await AsyncStorage.setItem(key, '1');
+            } catch (error) {
+              intimateOfferStarted.current = null;
+              showDialog({
+                title: translatePair('Не удалось сохранить согласие', 'Could not save consent'),
+                message: error instanceof Error ? error.message : translatePair('Попробуйте ещё раз позже.', 'Please try again later.'),
+              });
+            }
+          } },
+          { label: translatePair('Не сейчас', 'Not now'), variant: 'ghost', onPress: () => {
+            void AsyncStorage.setItem(key, '1').catch(error => console.warn('Could not save intimate question onboarding choice:', error));
+          } },
+        ],
+      });
+    } catch (error) {
+      intimateOfferStarted.current = null;
+      console.warn('Could not load intimate question onboarding state:', error);
+    }
+  };
+
+  const offerNotifications = async () => {
+    if (!user || Platform.OS === 'web' || remindersInitializing || notificationOfferStarted.current === user.id) return;
+    notificationOfferStarted.current = user.id;
+    const key = `duet:notification-onboarding:${user.id}`;
+    try {
+      if (await AsyncStorage.getItem(key) || remindersEnabled || permissionStatus === 'denied' || permissionStatus === 'unavailable') {
+        await offerIntimateQuestions();
+        return;
+      }
+      showDialog({
+        showIcon: false,
+        message: translatePair(
+          'Для работы всех функций приложения требуется разрешение на отправку уведомлений.',
+          'Permission to send notifications is required for all app features to work.',
+        ),
+        dismissible: false,
+        actions: [
+          { label: translatePair('Хорошо', 'OK'), onPress: async () => {
+            try {
+              await setRemindersEnabled(true);
+              await AsyncStorage.setItem(key, '1');
+              await offerIntimateQuestions();
+            } catch (error) {
+              notificationOfferStarted.current = null;
+              showDialog({
+                title: translatePair('Не удалось включить уведомления', 'Could not enable notifications'),
+                message: error instanceof Error ? error.message : translatePair('Попробуйте ещё раз позже.', 'Please try again later.'),
+              });
+            }
+          } },
+        ],
+      });
+    } catch (error) {
+      notificationOfferStarted.current = null;
+      console.warn('Could not load notification onboarding state:', error);
+    }
+  };
 
   useEffect(() => {
     if (!focused || !user || !couple || !welcomePending || welcomeShown.current === user.id) return;
@@ -47,11 +134,12 @@ export default function HomeScreen() {
       message: 'Загляните в «Ещё» → «Профиль»: там можно добавить фото, настроить уведомления и их звук, выбрать оформление приложения.\n\nВ «Вопросе дня» есть личные вопросы 18+. Они включаются отдельно и доступны только с согласия обоих совершеннолетних партнёров.',
       dismissible: false,
       actions: [
-        { label: 'Открыть профиль', onPress: () => router.push('/profile') },
-        { label: 'Понятно', variant: 'ghost' },
+        { label: 'Открыть профиль', onPress: () => { setWelcomeAcknowledgedFor(user.id); void offerNotifications(); router.push('/profile'); } },
+        { label: 'Понятно', variant: 'ghost', onPress: () => { setWelcomeAcknowledgedFor(user.id); } },
         { label: 'Больше не показывать', variant: 'ghost', onPress: async () => {
           try {
             await dismissWelcome();
+            setWelcomeAcknowledgedFor(user.id);
           } catch {
             showDialog({
               title: 'Не удалось сохранить настройку',
@@ -63,6 +151,10 @@ export default function HomeScreen() {
       ],
     });
   }, [focused, user, couple, welcomePending, dismissWelcome, showDialog]);
+
+  useEffect(() => {
+    if (focused && user && couple && (!welcomePending || welcomeAcknowledgedFor === user.id) && !remindersInitializing) void offerNotifications();
+  }, [focused, user?.id, couple?.id, welcomePending, welcomeAcknowledgedFor, remindersInitializing, remindersEnabled, permissionStatus]);
 
   useEffect(() => {
     setOpeningReminders(false);

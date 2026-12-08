@@ -3,7 +3,7 @@ import { t } from '@/i18n';
 import { AppIcon } from '@/components/AppIcon';
 import { Href, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { FlatList, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppScreen } from '@/components/AppScreen';
 import { AppButton } from '@/components/AppButton';
@@ -12,10 +12,6 @@ import { entityIcons } from '@/utils/entityIcons';
 import { useApp } from '@/context/AppContext';
 import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
 import { supabase } from '@/lib/supabase';
-import {
-  getNotificationPermission,
-  requestNotificationPermission,
-} from '@/services/notificationApi';
 import { listWishes, Wish } from '@/services/wishes';
 import { colors, createThemedStyles, radii, spacing, typography } from '@/theme/tokens';
 import { canManageWishlist, Wishlist, getWishlists } from '@/utils/wishlists';
@@ -49,18 +45,6 @@ export default function WishlistsScreen() {
     let request = 0;
     let controller: AbortController | undefined;
 
-    // Ask for permission so the partner gets notified about wish changes.
-    // Device token registration itself happens centrally in ReminderProvider.
-    const ensurePushPermission = async () => {
-      if (Platform.OS === 'web') {
-        return;
-      }
-      const permission = await getNotificationPermission();
-      if (!permission.granted && permission.canAskAgain) {
-        await requestNotificationPermission();
-      }
-    };
-
     const load = async () => {
       const current = ++request;
       controller?.abort();
@@ -90,9 +74,6 @@ export default function WishlistsScreen() {
       setLoading(true);
     }
     void load();
-    void ensurePushPermission().catch((permissionError) => {
-      console.warn(t("Не удалось запросить разрешение на уведомления"), permissionError);
-    });
 
     const channel = client
       .channel(`wishes:${couple.id}`)

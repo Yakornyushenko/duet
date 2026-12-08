@@ -16,7 +16,7 @@ type DialogAction = {
 };
 
 type DialogOptions = {
-  title: string;
+  title?: string;
   message: string;
   tone?: DialogTone;
   actions?: DialogAction[];
@@ -81,7 +81,7 @@ export function DialogProvider({ children }: PropsWithChildren) {
               <AppIcon name={toneIcons[tone]} size={32} color={toneColors[tone]} />
             </View> : null}
             <View style={styles.copy}>
-              <Text style={styles.title}>{dialog?.title}</Text>
+              {dialog?.title ? <Text style={styles.title}>{dialog.title}</Text> : null}
               <Text style={styles.message}>{dialog?.message}</Text>
             </View>
             <View style={styles.actions}>
